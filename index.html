@@ -118,6 +118,7 @@ button, .filebtn {
   text-align: center;
   font-size: 14px;
   transition: .2s;
+  margin-top: 0;
 }
 button:hover, .filebtn:hover {
   transform: translateY(-2px);
@@ -128,6 +129,15 @@ button.secondary, .filebtn {
   background: rgba(255,255,255,.08);
   color: var(--gold-soft);
   border-color: var(--border);
+}
+.filebtn.cam-fallback {
+  background: linear-gradient(135deg, #0f8a4b, #0a5c32);
+  color: #fff;
+  border-color: #38e57d;
+}
+.filebtn.disabled-btn {
+  opacity: .45;
+  pointer-events: none;
 }
 button:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
 
@@ -492,11 +502,15 @@ center { font-size: 14px; color: white; }
       <p id="scanStatusHint">يتم اختيار الوجبة المفتوحة حاليًا تلقائيًا.</p>
       <select id="mealSelect" disabled></select>
       <div class="camera">
-        <video id="video" playsinline muted></video>
+        <video id="video" playsinline webkit-playsinline autoplay muted></video>
         <div id="cameraMsg">جاري التحقق من موعد الوجبة...</div>
       </div>
       <div class="actions">
-        <button id="startCamera">تشغيل الكاميرا</button>
+        <button id="startCamera">تشغيل الكاميرا المباشرة</button>
+        <label id="nativeCamLabel" class="filebtn cam-fallback">
+          📷 تصوير QR بالكاميرا (للـ APK)
+          <input type="file" id="nativeCameraInput" accept="image/*" capture="environment">
+        </label>
         <button id="stopCamera" class="secondary">إيقاف</button>
       </div>
       <div id="scanResult" class="notice">بانتظار موعد وجبة مفتوحة.</div>
@@ -537,7 +551,6 @@ center { font-size: 14px; color: white; }
       <p class="muted">الإرسال التلقائي معطّل بالكامل؛ يتم الإرسال فقط عند الضغط على أزرار الإرسال اليدوية. في أيام <b>الأحد – الأربعاء</b> يعرض الغياب، وفي أيام <b>الخميس – السبت</b> يعرض الحضور.</p>
 
       <div class="bot-grid">
-        <!-- إعدادات تيليجرام -->
         <div class="bot-box">
           <h3>🤖 بوت تيليجرام (إرسال يدوي)</h3>
           <label>توكن البوت (Bot Token من @BotFather)</label>
@@ -546,7 +559,6 @@ center { font-size: 14px; color: white; }
           <input id="tgChatIdInput" placeholder="-1001234567890 أو 123456789" dir="ltr">
         </div>
 
-        <!-- إعدادات واتساب -->
         <div class="bot-box">
           <h3>💬 بوت واتساب (UltraMsg — إرسال يدوي)</h3>
           <label>رقم الواتساب المستلم (بالكود الدولي)</label>
@@ -614,7 +626,6 @@ const STORAGE_KEY = 'atomers_cloud_url_v2';
 const PIN_CACHE_KEY = 'atomers_cached_pin_v2';
 const DESIGNER_PIN_CACHE_KEY = 'atomers_cached_designer_pin_v2';
 
-// إعدادات UltraMsg الافتراضية المطلوبة
 const ULTRAMSG_DEFAULTS = {
   instanceId: 'instance198485',
   token: '31bx0dgylxzax07j',
@@ -752,7 +763,6 @@ function normalizeState(raw) {
     if (found) forced = found;
   }
 
-  // الإرسال التلقائي معطّل دائمًا في هذه النسخة
   const cleanTg = {
     enabled: false,
     botToken: raw?.telegram?.botToken ? String(raw.telegram.botToken).trim() : '',
@@ -961,13 +971,11 @@ function day() {
 function stamp() { return new Date().toISOString(); }
 function timeNow() { return new Date().toTimeString().slice(0, 5); }
 
-// يوم الأسبوع بتوقيت القاهرة (0 = الأحد ... 3 = الأربعاء، 4 = الخميس، 5 = الجمعة، 6 = السبت)
 function getCairoDayOfWeek() {
   const cairoNow = new Date(new Date().toLocaleString('en-US', { timeZone: ULTRAMSG_DEFAULTS.timeZone }));
   return cairoNow.getDay();
 }
 
-// الخميس (4) والجمعة (5) والسبت (6) بتوقيت القاهرة: يُرسل الحضور ويكون الإجمالي عدد الحضور
 function isThuFriOrSatCairo() {
   const w = getCairoDayOfWeek();
   return w === 4 || w === 5 || w === 6;
@@ -1019,7 +1027,6 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-/* ===== منطق البوت اليدوي عبر UltraMsg وتيليجرام (بدون إرسال تلقائي) ===== */
 function buildMealReportMessage(mealKey, targetDay = day(), customLabel = '') {
   const rowsForDay = attendanceArray().filter(x => x.day === targetDay);
   const sendPresentMode = isThuFriOrSatCairo();
@@ -1669,9 +1676,11 @@ function renderMealSelect() {
     sel.disabled = true;
     $('scanStatusHint').textContent = `الوجبة المفتوحة حاليًا: ${mealName(openKey)}`;
     $('startCamera').disabled = false;
+    $('nativeCameraInput').disabled = false;
+    $('nativeCamLabel').classList.remove('disabled-btn');
     $('manualSearch').disabled = false;
     if (!stream) {
-      $('cameraMsg').textContent = 'اضغط تشغيل الكاميرا لبدء المسح';
+      $('cameraMsg').textContent = 'اضغط "تشغيل الكاميرا المباشرة" أو استخدم زر "تصوير QR بالكاميرا (للـ APK)"';
       setNotice(`جاهز للمسح في وجبة ${mealName(openKey)}.`, 'good');
     }
   } else {
@@ -1680,6 +1689,8 @@ function renderMealSelect() {
     sel.disabled = true;
     $('scanStatusHint').textContent = 'التسجيل غير متاح الآن — بانتظار موعد وجبة مفتوحة.';
     $('startCamera').disabled = true;
+    $('nativeCameraInput').disabled = true;
+    $('nativeCamLabel').classList.add('disabled-btn');
     $('manualSearch').disabled = true;
     $('manualResults').innerHTML = '';
     stopCamera();
@@ -1736,6 +1747,20 @@ $('manualSearch').oninput = () => {
   document.querySelectorAll('[data-manual]').forEach(b => b.onclick = () => record(b.dataset.manual, currentOpenMealKey()));
 };
 
+async function processDecodedQrText(raw) {
+  if (!raw) return false;
+  const cleanRaw = String(raw).trim();
+  if (cleanRaw.startsWith('ATOMERS:')) {
+    await record(cleanRaw.slice(8), currentOpenMealKey());
+    return true;
+  } else {
+    setNotice('رمز QR غير تابع لنظام Atomers.', 'bad');
+    showCenterFeedback(false, 'رمز غير صحيح');
+    return false;
+  }
+}
+
+/* ===== تشغيل الكاميرا المباشرة مع تدرج الصلاحيات للـ WebView / APK ===== */
 async function startCamera() {
   const openKey = currentOpenMealKey();
   if (!openKey) {
@@ -1743,9 +1768,42 @@ async function startCamera() {
     showCenterFeedback(false, 'لا توجد وجبة مفتوحة');
     return;
   }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    setNotice('متصفح التطبيق (APK) لا يدعم البث المباشر — استخدم زر "تصوير QR بالكاميرا (للـ APK)" الأخضر بالأسفل.', 'bad');
+    return;
+  }
+
+  stopCamera();
+
+  const constraintsList = [
+    { video: { facingMode: { ideal: 'environment' } }, audio: false },
+    { video: { facingMode: 'environment' }, audio: false },
+    { video: true, audio: false }
+  ];
+
+  let lastErr = null;
+  for (const constraints of constraintsList) {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia(constraints);
+      if (stream) break;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+
+  if (!stream) {
+    const errDetail = lastErr ? `${lastErr.name || 'Error'}` : 'Blocked';
+    setNotice(`تعذر البث المباشر (${errDetail}) لأن أداة تحويل APK تحظر البث الداخلي — اضغط على الزر الأخضر "تصوير QR بالكاميرا (للـ APK)" وسيعمل فوراً.`, 'bad');
+    showCenterFeedback(false, 'استخدم زر الكاميرا الأخضر');
+    return;
+  }
+
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
     const video = $('video');
+    video.setAttribute('playsinline', 'true');
+    video.setAttribute('webkit-playsinline', 'true');
+    video.muted = true;
     video.srcObject = stream;
     video.hidden = false;
     $('cameraMsg').hidden = true;
@@ -1777,8 +1835,7 @@ async function startCamera() {
 
         if (raw) {
           scanBusy = true;
-          if (raw.startsWith('ATOMERS:')) await record(raw.slice(8), currentOpenMealKey());
-          else { setNotice('رمز QR غير تابع لنظام Atomers.', 'bad'); showCenterFeedback(false, 'رمز غير صحيح'); }
+          await processDecodedQrText(raw);
           setTimeout(() => { scanBusy = false; }, 1500);
         }
       }
@@ -1786,10 +1843,79 @@ async function startCamera() {
     }
     loop();
   } catch (e) {
-    setNotice('تعذر تشغيل الكاميرا. تأكد من منح الإذن وفتح الموقع عبر رابط HTTPS.', 'bad');
-    showCenterFeedback(false, 'تعذر فتح الكاميرا');
+    stopCamera();
+    setNotice('حدث خطأ في عرض الفيديو — استخدم الزر الأخضر "تصوير QR بالكاميرا (للـ APK)".', 'bad');
   }
 }
+
+/* ===== قراءة QR من كاميرا الهاتف الأصلية (تعمل في جميع تطبيقات APK) ===== */
+$('nativeCameraInput').onchange = async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  if (!currentOpenMealKey()) {
+    setNotice('لا توجد وجبة مفتوحة حاليًا.', 'bad');
+    e.target.value = '';
+    return;
+  }
+
+  setNotice('جاري قراءة رمز QR من الصورة...', '');
+
+  try {
+    const imgUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = async () => {
+      try {
+        const canvas = document.createElement('canvas');
+        const maxDim = 1200;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let raw = null;
+        if ('BarcodeDetector' in window) {
+          try {
+            const detector = new BarcodeDetector({ formats: ['qr_code'] });
+            const codes = await detector.detect(canvas);
+            if (codes.length) raw = codes[0].rawValue;
+          } catch {}
+        }
+
+        if (!raw && window.jsQR) {
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'attemptBoth' });
+          if (code) raw = code.data;
+        }
+
+        if (raw) {
+          await processDecodedQrText(raw);
+        } else {
+          setNotice('لم يتم العثور على رمز QR واضح في الصورة، حاول التقاط الصورة بوضوح أكبر.', 'bad');
+          showCenterFeedback(false, 'QR غير واضح');
+        }
+      } finally {
+        URL.revokeObjectURL(imgUrl);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(imgUrl);
+      setNotice('تعذر قراءة الصورة الملتقطة.', 'bad');
+    };
+    img.src = imgUrl;
+  } catch {
+    setNotice('حدث خطأ أثناء معالجة صورة الكاميرا.', 'bad');
+  }
+
+  e.target.value = '';
+};
 
 function stopCamera() {
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
