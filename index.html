@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ATOMERS">
 <title>Atomers Meal Attendance — El Dabaa Nuclear School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #040c1f;
@@ -388,9 +391,181 @@ center { font-size: 14px; color: white; }
   nav { flex-wrap: wrap; }
   .tab { min-width: 44%; }
 }
+
+/* =====================================================
+   MODERN 3D THEME — طبقة التصميم الجديد (Glass + 3D)
+   ===================================================== */
+:root {
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+  --glass: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.03));
+  --glass-b: rgba(160,190,255,.24);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 700px at 8% -10%, rgba(30,91,255,.34), transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, rgba(139,92,246,.24), transparent 55%),
+    linear-gradient(170deg, #0a1230, #030816 70%) fixed;
+  overflow-x: hidden;
+}
+#bg3d {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  z-index: 0; pointer-events: none; opacity: .95;
+}
+header, main, footer { position: relative; z-index: 1; }
+
+header, .panel {
+  background: var(--glass);
+  border-color: var(--glass-b);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 24px 60px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.panel { border-radius: 26px; }
+
+h1 {
+  background: linear-gradient(90deg, var(--gold), #fff 55%, var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.brand {
+  background: linear-gradient(90deg, #ffd978, #ffffff, #22d3ee, #ffd978);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: brandShine 6s linear infinite;
+  text-shadow: 0 0 30px rgba(245,184,46,.25);
+}
+.brand span { color: transparent; }
+@keyframes brandShine { to { background-position: 300% 0; } }
+
+.header-logo { animation: logoGlow 3.5s ease-in-out infinite; }
+@keyframes logoGlow {
+  0%,100% { box-shadow: 0 0 14px rgba(30,91,255,.55), 0 0 0 0 rgba(245,184,46,.0); }
+  50%     { box-shadow: 0 0 28px rgba(34,211,238,.7), 0 0 0 8px rgba(245,184,46,.08); }
+}
+
+/* ذرة 3D بـ CSS في الهيدر */
+.atom3d { width: 70px; height: 70px; position: relative; perspective: 420px; flex-shrink: 0; }
+.atom3d .core { position: absolute; inset: 0; transform-style: preserve-3d; animation: atomSpin 10s linear infinite; }
+.atom3d .nuc {
+  position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; margin: -7.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, var(--gold) 45%, #b36b00);
+  box-shadow: 0 0 20px var(--gold), 0 0 40px rgba(245,184,46,.45);
+}
+.atom3d .ring {
+  position: absolute; inset: 3px; border-radius: 50%;
+  border: 1.5px solid rgba(122,168,255,.75);
+  transform-style: preserve-3d;
+  transform: var(--b) rotateZ(0deg);
+  animation: ringSpin 2.6s linear infinite;
+}
+.atom3d .ring::after {
+  content: ''; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px;
+  border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan), 0 0 24px var(--cyan);
+}
+.atom3d .r1 { --b: rotateX(72deg); }
+.atom3d .r2 { --b: rotateY(72deg) rotateX(18deg); animation-duration: 3.4s; }
+.atom3d .r3 { --b: rotateX(-58deg) rotateY(52deg); animation-duration: 4.3s; }
+@keyframes ringSpin { to { transform: var(--b) rotateZ(360deg); } }
+@keyframes atomSpin { to { transform: rotateY(360deg); } }
+
+/* أزرار حديثة مع لمعة */
+button, .filebtn { position: relative; overflow: hidden; border-radius: 14px; }
+button { background: linear-gradient(135deg, #2a6bff, #6a3df0); border-color: rgba(255,255,255,.22); }
+button::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.3) 50%, transparent 70%);
+  transform: translateX(-130%); transition: transform .7s ease;
+}
+button:hover::after { transform: translateX(130%); }
+button:active { transform: translateY(0) scale(.97); }
+
+input, select, textarea {
+  background: rgba(6,16,45,.55);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.tab { border-radius: 14px; }
+.tab.active {
+  background: linear-gradient(135deg, var(--gold), #ffcf5a);
+  box-shadow: 0 10px 26px rgba(245,184,46,.38);
+}
+
+/* كروت 3D (ميل مع حركة الماوس) */
+.counter-card, .meal, .bot-box, #login {
+  position: relative; overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .2s ease, border-color .2s, box-shadow .25s;
+  will-change: transform;
+}
+.counter-card:hover, .meal:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) scale(1.02);
+}
+.counter-card::after, .meal::after, .bot-box::after, #login::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.17), transparent 60%);
+  opacity: 0; transition: opacity .25s;
+}
+.counter-card:hover::after, .meal:hover::after, .bot-box:hover::after, #login:hover::after { opacity: 1; }
+.counter-card::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--c, var(--gold)), transparent);
+}
+.present-box { --c: #4f8bff; }
+.absent-box  { --c: #ff5c6c; }
+.other-box   { --c: var(--gold); }
+
+.counter-main {
+  font-size: 36px; display: inline-block;
+  text-shadow: 0 0 20px rgba(34,211,238,.5);
+}
+.counter-main.pop { animation: numPop .6s cubic-bezier(.2,1.6,.4,1); }
+@keyframes numPop { 0% { transform: scale(1.7); color: var(--gold-soft); } 100% { transform: scale(1); } }
+
+.progress-fill {
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--gold), var(--cyan));
+  background-size: 300% 100%;
+  animation: barFlow 3s linear infinite;
+  box-shadow: 0 0 12px rgba(34,211,238,.6);
+}
+@keyframes barFlow { to { background-position: 300% 0; } }
+.bar-fill { background-size: 300% 100%; animation: barFlow 3s linear infinite; }
+
+.pill.online::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #25d366; margin-inline-end: 6px; animation: livePing 1.4s infinite;
+}
+@keyframes livePing {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,.7); }
+  100% { box-shadow: 0 0 0 10px rgba(37,211,102,0); }
+}
+
+.student { transition: background .2s, transform .2s; border-radius: 10px; }
+.student:hover { background: rgba(255,255,255,.05); transform: translateX(-3px); }
+
+/* ظهور النتيجة بقلب 3D */
+#centerFeedback.show .feedback-box { animation: fbFlip .55s cubic-bezier(.2,1.4,.4,1); }
+@keyframes fbFlip {
+  0% { transform: perspective(600px) rotateY(-90deg) scale(.6); }
+  100% { transform: perspective(600px) rotateY(0) scale(1); }
+}
+
+/* دخول الأقسام */
+.page, #login { animation: riseIn .6s ease both; }
+@keyframes riseIn { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+
+@media (max-width: 550px) { .counter-main { font-size: 30px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
 </style>
 </head>
 <body>
+<canvas id="bg3d" aria-hidden="true"></canvas>
 <div id="centerFeedback" aria-hidden="true">
   <div id="feedbackBox" class="feedback-box ok">
     <div id="feedbackSymbol" class="feedback-symbol">✓</div>
@@ -403,6 +578,12 @@ center { font-size: 14px; color: white; }
   <div class="header-titles">
     <div class="brand"> <span>ATOMERS</span></div>
     <div class="sub">El Dabaa Nuclear School</div>
+  </div>
+  <div class="atom3d" aria-hidden="true">
+    <div class="core">
+      <i class="nuc"></i>
+      <b class="ring r1"></b><b class="ring r2"></b><b class="ring r3"></b>
+    </div>
   </div>
 </header>
 
@@ -630,6 +811,7 @@ Tarek Ibraheem<br/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
 const DEFAULT_CLOUD_URL = "https://zaki-3e902-default-rtdb.europe-west1.firebasedatabase.app";
@@ -1894,6 +2076,249 @@ document.addEventListener('visibilitychange', () => {
 
 $('today').textContent = 'التاريخ: ' + day();
 $('video').hidden = true;
+</script>
+
+<!-- ============ 3D LIVE LAYER (Three.js atom + tilt + live reactions) ============ -->
+<script>
+(function () {
+  /* ---------- 1) ميل 3D للكروت مع الماوس ---------- */
+  const TILT_SEL = '.counter-card, .meal, .bot-box, #login';
+  let cur = null;
+  function resetTilt(el) {
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  }
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const t = e.target.closest ? e.target.closest(TILT_SEL) : null;
+    if (cur && cur !== t) resetTilt(cur);
+    cur = t;
+    if (!t) return;
+    const r = t.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    t.style.setProperty('--ry', ((px - .5) * 14).toFixed(2) + 'deg');
+    t.style.setProperty('--rx', ((.5 - py) * 14).toFixed(2) + 'deg');
+    t.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+    t.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { if (cur) { resetTilt(cur); cur = null; } }, true);
+
+  /* ---------- 2) نبضة عند تغيّر أي عدّاد ---------- */
+  const mo = new MutationObserver(list => {
+    list.forEach(m => {
+      const el = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (!el || !el.classList || !el.classList.contains('counter-main')) return;
+      const v = el.textContent;
+      if (el.dataset.v === v) return;
+      el.dataset.v = v;
+      el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    });
+  });
+  document.querySelectorAll('.counter-main').forEach(el =>
+    mo.observe(el, { childList: true, characterData: true, subtree: true }));
+
+  /* ---------- 3) ربط التسجيل بالذرة: كل تسجيل = انفجار طاقة ---------- */
+  const _sf = window.showCenterFeedback;
+  if (typeof _sf === 'function') {
+    window.showCenterFeedback = function (ok, text) {
+      _sf(ok, text);
+      try { if (window.atomBurst) window.atomBurst(ok); } catch (e) {}
+    };
+  }
+
+  /* ---------- 4) ذرة Three.js الحية في الخلفية ---------- */
+  const canvas = document.getElementById('bg3d');
+  if (!canvas || !window.THREE) { if (canvas) canvas.remove(); return; }
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: innerWidth > 700, powerPreference: 'low-power' });
+  } catch (e) { canvas.remove(); return; }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = innerWidth < 700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  camera.position.z = 11;
+
+  scene.add(new THREE.AmbientLight(0x6688ff, 0.7));
+  const pl1 = new THREE.PointLight(0xffd978, 2.4, 40); pl1.position.set(4, 4, 8); scene.add(pl1);
+  const pl2 = new THREE.PointLight(0x1e5bff, 2.2, 40); pl2.position.set(-6, -3, 6); scene.add(pl2);
+
+  const root = new THREE.Group(); scene.add(root);
+  const atom = new THREE.Group(); root.add(atom);
+
+  // نسيج توهج
+  const gc = document.createElement('canvas'); gc.width = gc.height = 128;
+  const g2 = gc.getContext('2d');
+  const grad = g2.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(.25, 'rgba(255,255,255,.55)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g2.fillStyle = grad; g2.fillRect(0, 0, 128, 128);
+  const glowTex = new THREE.CanvasTexture(gc);
+
+  // النواة: بروتونات (ذهبي) ونيوترونات (أزرق)
+  const nucleus = new THREE.Group(); atom.add(nucleus);
+  const sg = new THREE.SphereGeometry(0.28, 20, 20);
+  const mP = new THREE.MeshStandardMaterial({ color: 0xf5b82e, emissive: 0xb06a00, emissiveIntensity: .7, metalness: .3, roughness: .35 });
+  const mN = new THREE.MeshStandardMaterial({ color: 0x1e5bff, emissive: 0x0a2a99, emissiveIntensity: .8, metalness: .3, roughness: .35 });
+  function randDir() {
+    const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+    return new THREE.Vector3(s * Math.cos(t), s * Math.sin(t), u);
+  }
+  for (let i = 0; i < 12; i++) {
+    const m = new THREE.Mesh(sg, i % 2 ? mP : mN);
+    m.position.copy(randDir().multiplyScalar(0.22 + Math.random() * 0.32));
+    nucleus.add(m);
+  }
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffb347, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: .85 }));
+  halo.scale.set(3.4, 3.4, 1); nucleus.add(halo);
+
+  // المدارات والإلكترونات
+  const R = 3.4, TRAIL = small ? 24 : 40;
+  const orbitCfg = [
+    { rx: 1.1, rz: 0.0, speed: 1.6, color: 0x22d3ee, n: 2 },
+    { rx: 0.4, rz: 1.05, speed: 1.2, color: 0xf5b82e, n: 1 },
+    { rx: -0.85, rz: 2.1, speed: 0.95, color: 0xff6b78, n: 2 }
+  ];
+  const electrons = [];
+  orbitCfg.forEach(cfg => {
+    const og = new THREE.Group();
+    og.rotation.set(cfg.rx, 0, cfg.rz);
+    atom.add(og);
+    og.add(new THREE.Mesh(
+      new THREE.TorusGeometry(R, 0.012, 8, 128),
+      new THREE.MeshBasicMaterial({ color: 0x7aa8ff, transparent: true, opacity: .42 })
+    ));
+    for (let k = 0; k < cfg.n; k++) {
+      const body = new THREE.Mesh(
+        new THREE.SphereGeometry(0.15, 16, 16),
+        new THREE.MeshBasicMaterial({ color: cfg.color })
+      );
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: cfg.color, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
+      glow.scale.set(1.1, 1.1, 1); body.add(glow);
+      og.add(body);
+
+      const pos = new Float32Array(TRAIL * 3), col = new Float32Array(TRAIL * 3);
+      const c = new THREE.Color(cfg.color);
+      for (let i = 0; i < TRAIL; i++) {
+        const f = Math.pow(1 - i / TRAIL, 2);
+        col[i * 3] = c.r * f; col[i * 3 + 1] = c.g * f; col[i * 3 + 2] = c.b * f;
+      }
+      const tg = new THREE.BufferGeometry();
+      tg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      tg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const trail = new THREE.Points(tg, new THREE.PointsMaterial({
+        size: .16, map: glowTex, vertexColors: true, transparent: true,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      og.add(trail);
+      electrons.push({ body, trail, pos, a: Math.random() * 6.28 + k * Math.PI, speed: cfg.speed });
+    }
+  });
+
+  // غبار نجمي
+  const DUST = small ? 160 : 380;
+  const dp = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) {
+    const d = randDir().multiplyScalar(7 + Math.random() * 9);
+    dp[i * 3] = d.x; dp[i * 3 + 1] = d.y; dp[i * 3 + 2] = d.z;
+  }
+  const dg = new THREE.BufferGeometry();
+  dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({
+    size: .07, map: glowTex, color: 0x9fb7ff, transparent: true, opacity: .75,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  }));
+  scene.add(dust);
+
+  // التخطيط
+  function layout() {
+    const w = innerWidth, h = innerHeight, asp = w / h;
+    renderer.setSize(w, h, false);
+    camera.aspect = asp; camera.updateProjectionMatrix();
+    const halfW = Math.tan(25 * Math.PI / 180) * 11 * asp;
+    if (w > 1100) { root.position.set(halfW * 0.72, 0, 0); root.scale.setScalar(1); }
+    else if (w > 700) { root.position.set(0, 0, -1); root.scale.setScalar(.85); }
+    else { root.position.set(0, 0.5, -2); root.scale.setScalar(.65); }
+  }
+  layout();
+  addEventListener('resize', layout);
+
+  // موجات الصدمة
+  const shocks = [];
+  function shock(color) {
+    const m = new THREE.Mesh(
+      new THREE.RingGeometry(0.5, 0.56, 64),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
+    );
+    m.position.copy(root.position); m.userData.t = 0;
+    scene.add(m); shocks.push(m);
+  }
+
+  let base = 0.9, boost = 0, pulse = 0, tx = 0, ty = 0, last = performance.now(), time = 0;
+  window.atomBurst = function (ok) {
+    boost = Math.min(boost + 8, 14); pulse = 1;
+    shock(ok ? 0x38e57d : 0xff4d5e);
+  };
+
+  // الذرة "تصحى" لما تكون وجبة مفتوحة
+  setInterval(() => {
+    try { base = (typeof currentOpenMealKey === 'function' && currentOpenMealKey()) ? 1.9 : 0.8; } catch (e) {}
+  }, 1000);
+
+  addEventListener('pointermove', e => {
+    tx = (e.clientX / innerWidth - .5) * 2;
+    ty = (e.clientY / innerHeight - .5) * 2;
+  }, { passive: true });
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now; time += dt;
+
+    boost *= Math.pow(.18, dt);
+    pulse *= Math.pow(.05, dt);
+    const sp = (base + boost) * (reduce ? .2 : 1);
+
+    electrons.forEach(e => {
+      e.a += e.speed * sp * dt;
+      const x = Math.cos(e.a) * R, y = Math.sin(e.a) * R;
+      e.body.position.set(x, y, 0);
+      const step = 0.05 * (0.6 + Math.min(sp, 4) * .25);
+      for (let i = 0; i < TRAIL; i++) {
+        const a = e.a - i * step;
+        e.pos[i * 3] = Math.cos(a) * R; e.pos[i * 3 + 1] = Math.sin(a) * R; e.pos[i * 3 + 2] = 0;
+      }
+      e.trail.geometry.attributes.position.needsUpdate = true;
+    });
+
+    atom.rotation.y += (0.14 + boost * .04) * dt;
+    atom.rotation.x = Math.sin(time * .25) * .25;
+    nucleus.rotation.y -= .5 * dt; nucleus.rotation.x += .3 * dt;
+    nucleus.scale.setScalar(1 + pulse * .5 + Math.sin(time * 2.2) * .04);
+    halo.material.opacity = .7 + pulse * .3 + Math.sin(time * 2.2) * .08;
+
+    root.rotation.y += ((tx * .35) - root.rotation.y) * .04;
+    root.rotation.x += ((ty * .22) - root.rotation.x) * .04;
+    dust.rotation.y = time * .02 + scrollY * .0004;
+    dust.rotation.x = scrollY * .0002;
+
+    for (let i = shocks.length - 1; i >= 0; i--) {
+      const s = shocks[i]; s.userData.t += dt;
+      const k = s.userData.t / 1.1;
+      s.scale.setScalar(1 + k * 14);
+      s.material.opacity = Math.max(0, .9 * (1 - k));
+      s.lookAt(camera.position);
+      if (k >= 1) { scene.remove(s); s.geometry.dispose(); s.material.dispose(); shocks.splice(i, 1); }
+    }
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
