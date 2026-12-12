@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#040c1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ATOMERS">
+<title>Atomers Meal Attendance — El Dabaa Nuclear School</title>
+<style>
+:root {
+  --bg: #040c1f;
+  --bg2: #2f3746;
+  --blue: #1e5bff;
+  --gold: #f5b82e;
+  --gold-soft: #ffd978;
+  --red: #e63946;
+  --green: #25d366;
+  --silver: #b9c6dd;
+  --card: rgba(255,255,255,.06);
+  --border: rgba(185,198,221,.28);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(30,91,255,.35), transparent 45%),
+    radial-gradient(circle at 90% 100%, rgba(230,57,70,.16), transparent 40%),
+    linear-gradient(160deg, var(--bg2), var(--bg) 60%) fixed;
+}
+
+a { color: var(--gold); text-decoration: none; }
+h4 { color: gray; }
+
+header {
+  max-width: 940px;
+  margin: 0 auto 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 18px 22px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.header-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 16px rgba(30,91,255,.55);
+  background: rgba(4,12,31,.7);
+  flex-shrink: 0;
+}
+.header-titles { text-align: center; }
+.brand { font-size: 28px; font-weight: 900; letter-spacing: 2px; color: var(--gold); }
+.brand span { color: #fff; }
+.sub { font-size: 12px; letter-spacing: 2px; color: var(--gold-soft); margin-top: 6px; font-weight: bold; }
+
+main { max-width: 940px; margin: 0 auto; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 36px rgba(0,0,0,.32);
+  backdrop-filter: blur(8px);
+}
+
+h1 { font-size: 24px; color: var(--gold); margin-bottom: 8px; }
+h2 { font-size: 18px; color: var(--gold-soft); margin-top: 24px; margin-bottom: 10px; }
+p { color: var(--silver); line-height: 1.7; font-size: 14px; }
+label { display: block; color: var(--gold-soft); font-size: 13px; margin-top: 8px; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 7px 0;
+  font-size: 15px;
+  background: rgba(4,12,31,.65);
+  color: #fff;
+  font-family: inherit;
+  outline: none;
+  transition: .2s;
+}
+input::placeholder { color: rgba(185,198,221,.55); }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245,184,46,.16);
+}
+
+button, .filebtn {
+  border: 1px solid rgba(245,184,46,.45);
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, var(--blue), #1238a8);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 14px;
+  transition: .2s;
+}
+button:hover, .filebtn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 6px 20px rgba(30,91,255,.35);
+}
+button.secondary, .filebtn {
+  background: rgba(255,255,255,.08);
+  color: var(--gold-soft);
+  border-color: var(--border);
+}
+button:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+small, .muted { color: var(--silver); font-size: 12px; }
+
+#login { max-width: 440px; margin: 50px auto; }
+#login button { width: 100%; margin: 12px 0 4px; letter-spacing: 1px; }
+
+.headrow, .actions, .meals, .report-controls {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+}
+.student-toolbar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+}
+.headrow { justify-content: space-between; }
+.report-controls > div { flex: 1; min-width: 180px; }
+
+.pill {
+  background: rgba(245,184,46,.16);
+  border: 1px solid var(--gold);
+  color: var(--gold-soft);
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.pill.online { background: rgba(37,211,102,.16); border-color: #25d366; color: #8ef5b5; }
+.pill.offline { background: rgba(230,57,70,.18); border-color: var(--red); color: #ff9aa2; }
+
+.meal {
+  flex: 1;
+  min-width: 195px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+  background: rgba(255,255,255,.04);
+  transition: .2s;
+}
+.meal:hover { border-color: var(--gold); }
+.meal strong { display: block; font-size: 17px; color: var(--gold); margin-bottom: 4px; }
+.meal small { display: block; margin-top: 3px; color: var(--silver); }
+.meal-count {
+  margin-top: 9px;
+  background: rgba(30,91,255,.22);
+  border: 1px solid rgba(30,91,255,.45);
+  color: #dce8ff;
+  font-weight: bold;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.meal button { margin-top: 10px; width: 100%; }
+
+.counters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.counter-card {
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 128px;
+  transition: .2s;
+  cursor: pointer;
+  user-select: none;
+}
+.counter-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 6px 20px rgba(30,91,255,.28); }
+.counter-card.active-card { outline: 2px solid var(--gold); box-shadow: 0 0 22px rgba(245,184,46,.28); }
+.counter-card.present-box { background: linear-gradient(160deg, rgba(30,91,255,.24), rgba(255,255,255,.04)); border-color: rgba(30,91,255,.55); }
+.counter-card.absent-box { background: linear-gradient(160deg, rgba(230,57,70,.2), rgba(255,255,255,.04)); border-color: rgba(230,57,70,.5); }
+.counter-card.other-box { background: linear-gradient(160deg, rgba(245,184,46,.14), rgba(255,255,255,.04)); border-color: rgba(245,184,46,.38); }
+.counter-title { font-size: 12px; font-weight: bold; color: var(--gold-soft); }
+.counter-value-row { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 4px; }
+.counter-main { font-size: 28px; font-weight: 900; color: #fff; line-height: 1; }
+.counter-total { font-size: 13px; font-weight: bold; color: var(--silver); }
+.counter-sub { font-size: 11px; color: var(--silver); }
+.progress-track { width: 100%; height: 7px; background: rgba(255,255,255,.14); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--gold)); border-radius: 99px; transition: width .35s ease; }
+
+.counter-detail-panel {
+  margin-top: 14px;
+  background: rgba(4, 12, 31, .72);
+  border: 1px solid rgba(245, 184, 46, .42);
+  border-radius: 16px;
+  padding: 16px;
+}
+.counter-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(185,198,221,.18);
+}
+.counter-detail-title { font-size: 15px; font-weight: bold; color: var(--gold); }
+.detail-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 10px;
+  border-bottom: 1px solid rgba(185,198,221,.12);
+  font-size: 13px;
+}
+.detail-list-item:last-child { border-bottom: 0; }
+.detail-id-badge {
+  background: rgba(255,255,255,.08);
+  border: 1px solid var(--border);
+  color: var(--gold-soft);
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.bot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 10px;
+}
+.bot-box {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  background: rgba(255,255,255,.03);
+}
+.bot-box h3 { color: var(--gold); font-size: 16px; margin-bottom: 6px; }
+
+.tab { background: rgba(255,255,255,.06); color: var(--silver); border: 1px solid var(--border); flex: 1; }
+.tab.active { background: var(--gold); color: #1a1200; border-color: var(--gold); font-weight: bold; }
+nav { display: flex; gap: 8px; margin-bottom: 15px; }
+
+.camera {
+  background: #030917;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  min-height: 245px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  color: #fff;
+  margin: 10px 0;
+}
+video { width: 100%; max-height: 360px; object-fit: cover; }
+#cameraMsg { padding: 20px; text-align: center; color: var(--silver); }
+
+.notice {
+  padding: 14px 16px;
+  background: rgba(30,91,255,.18);
+  border: 1px solid rgba(30,91,255,.45);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  margin: 12px 0;
+  font-size: 14px;
+  color: #fff;
+}
+.notice.good { background: rgba(37,211,102,.16); border-color: #25d366; border-left-color: #25d366; color: #9bf7be; }
+.notice.bad { background: rgba(230,57,70,.18); border-color: var(--red); border-left-color: var(--red); color: #ffa5ad; }
+
+#centerFeedback {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 12, 31, .45);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+#centerFeedback.show { opacity: 1; }
+.feedback-box {
+  width: 230px;
+  padding: 28px 20px;
+  border-radius: 26px;
+  text-align: center;
+  border: 2px solid rgba(255,255,255,.25);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  transform: scale(.82);
+  transition: transform .22s ease;
+}
+#centerFeedback.show .feedback-box { transform: scale(1); }
+.feedback-box.ok { background: linear-gradient(160deg, rgba(16, 110, 58, .96), rgba(8, 52, 28, .98)); border-color: #38e57d; color: #b7ffd3; }
+.feedback-box.err { background: linear-gradient(160deg, rgba(155, 24, 36, .96), rgba(68, 8, 15, .98)); border-color: #ff6b78; color: #ffc2c7; }
+.feedback-symbol { font-size: 74px; line-height: 1; font-weight: 900; margin-bottom: 10px; }
+.feedback-text { font-size: 14px; font-weight: bold; line-height: 1.5; }
+
+.student {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(185,198,221,.15);
+  padding: 12px 4px;
+}
+.student:last-child { border: 0; }
+.student small { display: block; color: var(--silver); margin-top: 2px; }
+.student button { padding: 8px 12px; font-size: 12px; }
+
+.filebtn input { display: none; }
+.warning {
+  background: rgba(245,184,46,.14);
+  border: 1px solid rgba(245,184,46,.45);
+  border-left: 4px solid var(--gold);
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: var(--gold-soft);
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.bar-row { margin: 10px 0; font-size: 13px; color: var(--silver); }
+.bar-bg { background: rgba(255,255,255,.1); border-radius: 8px; height: 14px; overflow: hidden; margin-top: 5px; }
+.bar-fill { background: linear-gradient(90deg, var(--blue), var(--gold)); height: 100%; transition: width .3s; }
+
+footer { max-width: 940px; margin: 22px auto 10px; text-align: left; color: var(--silver); font-size: 16px; }
+center { font-size: 14px; color: white; }
+@media (max-width: 820px) {
+  .counters-grid { grid-template-columns: repeat(2, 1fr); }
+  .bot-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 550px) {
+  body { padding: 12px; }
+  header { padding: 16px; gap: 12px; }
+  .header-logo { width: 56px; height: 56px; }
+  .panel { padding: 15px; }
+  .actions > * { flex: 1; }
+  .student-toolbar > * { flex: 1; }
+  nav { flex-wrap: wrap; }
+  .tab { min-width: 44%; }
+}
+</style>
+</head>
+<body>
+<div id="centerFeedback" aria-hidden="true">
+  <div id="feedbackBox" class="feedback-box ok">
+    <div id="feedbackSymbol" class="feedback-symbol">✓</div>
+    <div id="feedbackText" class="feedback-text">تم التسجيل</div>
+  </div>
+</div>
+
+<header>
+  <img src="logo.png" alt="ATOMERS Logo" class="header-logo" onerror="this.style.display='none'">
+  <div class="header-titles">
+    <div class="brand"> <span>ATOMERS</span></div>
+    <div class="sub">El Dabaa Nuclear School</div>
+  </div>
+</header>
+
+<main>
+  <!-- شاشة الدخول -->
+  <section id="login" class="panel">
+    <h1 dir="ltr">Welcome!</h1>
+    <p>تسجيل الدخول</p>
+    <input id="pin" type="password" inputmode="numeric" placeholder="أدخل الباسورد">
+    <button id="loginBtn">ENTER</button>
+  </section>
+
+  <!-- التطبيق الرئيسي -->
+  <div id="app" hidden>
+    <div class="headrow" style="margin-bottom:12px">
+      <nav id="mainNav" style="margin-bottom:0;flex:1"></nav>
+      <button id="logoutBtn" class="secondary" style="padding:10px 14px;font-size:12px">خروج ↩</button>
+    </div>
+
+    <!-- لوحة الحضور -->
+    <section id="dashboard" class="panel page">
+      <div class="headrow">
+        <div>
+          <h1>لوحة الحضور</h1>
+          <p id="today"></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="refreshCloud" class="secondary" style="padding:7px 12px;font-size:12px">تحديث ↻</button>
+          <span id="net" class="pill">جاري الاتصال...</span>
+        </div>
+      </div>
+
+      <div class="meals" id="mealCards"></div>
+
+      <div class="counters-grid">
+        <div class="counter-card present-box" id="cardCurrentPresent" title="اضغط لعرض من سجل في هذه الوجبة">
+          <span class="counter-title" id="currentMealTitle">حضور الوجبة الحالية</span>
+          <div class="counter-value-row">
+            <span class="counter-main" id="currentMealPresent">0</span>
+            <span class="counter-total" id="currentMealOutOf">/ 0</span>
+          </div>
+          <span class="counter-sub" id="currentMealProgressText">0% من إجمالي الطلاب • اضغط للأسماء</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="currentMealBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="counter-card absent-box" id="cardCurrentAbsent" title="اضغط لعرض الغائبين">
+          <span class="counter-title" id="currentMealAbsentTitle">غياب الوجبة الحالية</span>
+          <div class="counter-value-row">
+            <span class="counter-main" id="currentMealAbsent">0</span>
+            <span class="counter-total">طالب</span>
+          </div>
+          <span class="counter-sub">لم يسجلوا • اضغط للأسماء والـ ID</span>
+        </div>
+
+        <div class="counter-card other-box" id="cardOther1" title="اضغط لعرض من سجل في هذه الوجبة">
+          <span class="counter-title" id="otherMeal1Title">الوجبة الأخرى الأولى</span>
+          <div class="counter-value-row">
+            <span class="counter-main" id="otherMeal1Count">0</span>
+            <span class="counter-total" id="otherMeal1OutOf">/ 0</span>
+          </div>
+          <span class="counter-sub" id="otherMeal1Sub">حضور اليوم • اضغط للأسماء</span>
+        </div>
+
+        <div class="counter-card other-box" id="cardOther2" title="اضغط لعرض من سجل في هذه الوجبة">
+          <span class="counter-title" id="otherMeal2Title">الوجبة الأخرى الثانية</span>
+          <div class="counter-value-row">
+            <span class="counter-main" id="otherMeal2Count">0</span>
+            <span class="counter-total" id="otherMeal2OutOf">/ 0</span>
+          </div>
+          <span class="counter-sub" id="otherMeal2Sub">حضور اليوم • اضغط للأسماء</span>
+        </div>
+      </div>
+
+      <div id="counterDetailBox" class="counter-detail-panel" hidden>
+        <div class="counter-detail-header">
+          <span id="counterDetailTitle" class="counter-detail-title">القائمة</span>
+          <button id="closeCounterDetail" class="secondary" style="padding:5px 10px;font-size:12px">إغلاق ✕</button>
+        </div>
+        <div id="counterDetailList"></div>
+      </div>
+
+      <h2>آخر التسجيلات</h2>
+      <div id="recent"></div>
+
+      <div class="report-block">
+        <h2>تقارير الحضور</h2>
+        <div class="report-controls">
+          <div><label for="reportDate">تحديد يوم التقرير</label><input type="date" id="reportDate"></div>
+        </div>
+        <div id="dailyReport"></div>
+        <div id="monthlyReport"></div>
+        <div id="monthChart"></div>
+        <button id="exportReport" class="secondary" style="margin-top:10px">تصدير التقرير المحدد CSV</button>
+      </div>
+    </section>
+
+    <!-- مسح QR -->
+    <section id="scan" class="panel page" hidden>
+      <h1>تسجيل حضور طالب</h1>
+      <p id="scanStatusHint">يتم اختيار الوجبة المفتوحة حاليًا تلقائيًا.</p>
+      <select id="mealSelect" disabled></select>
+      <div class="camera">
+        <video id="video" playsinline muted></video>
+        <div id="cameraMsg">جاري التحقق من موعد الوجبة...</div>
+      </div>
+      <div class="actions">
+        <button id="startCamera">تشغيل الكاميرا</button>
+        <button id="stopCamera" class="secondary">إيقاف</button>
+      </div>
+      <div id="scanResult" class="notice">بانتظار موعد وجبة مفتوحة.</div>
+
+      <p class="muted">تسجيل يدوي سريع بالاسم أو الكود (يعمل فقط أثناء فتح وجبة):</p>
+      <input id="manualSearch" placeholder="ابحث بالاسم أو رقم الطالب">
+      <div id="manualResults"></div>
+    </section>
+
+    <!-- إدارة الطلاب -->
+    <section id="students" class="panel page" hidden>
+      <h1>إدارة الطلاب</h1>
+      <div class="actions">
+        <input id="newName" placeholder="اسم الطالب">
+        <input id="newCode" placeholder="رقم الطالب / كود فريد">
+        <button id="addStudent">إضافة</button>
+      </div>
+      <div class="student-toolbar">
+        <button id="printAllCards">طباعة بطاقات QR للجميع</button>
+        <button id="exportStudents" class="secondary">تصدير الطلاب Excel</button>
+        <button id="exportAttendance" class="secondary">تصدير الحضور CSV</button>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <label class="filebtn">استيراد طلاب من Excel أو CSV <input type="file" id="importFile" accept=".xlsx,.xls,.csv,text/csv"></label>
+      </div>
+      <div id="importStatus" class="notice" hidden></div>
+      <p class="muted">العمود الأول: رقم الطالب (`student_id` أو `id`) — العمود الثاني: اسم الطالب (`name` أو `الاسم`)</p>
+      <div id="studentList"></div>
+    </section>
+
+    <!-- الإعدادات والسحابة -->
+    <section id="settings" class="panel page" hidden>
+      <h1>إعدادات الوجبات</h1>
+      <p>يُسمح بفتح وجبة واحدة فقط في أي وقت. أيام الجمعة والسبت: الفطار (09:00–10:00) والغداء (14:00–15:00) والعشاء (20:00–21:00).</p>
+      <div class="meals" id="mealSettings"></div>
+
+      <h2>إعدادات البوت اليدوي (تيليجرام + واتساب UltraMsg — بدون إرسال تلقائي)</h2>
+      <p class="muted">الإرسال التلقائي معطّل بالكامل؛ يتم الإرسال فقط عند الضغط على أزرار الإرسال اليدوية. في أيام <b>الأحد – الأربعاء</b> يعرض الغياب، وفي أيام <b>الخميس – السبت</b> يعرض الحضور.</p>
+
+      <div class="bot-grid">
+        <!-- إعدادات تيليجرام -->
+        <div class="bot-box">
+          <h3>🤖 بوت تيليجرام (إرسال يدوي)</h3>
+          <label>توكن البوت (Bot Token من @BotFather)</label>
+          <input id="tgTokenInput" placeholder="123456789:ABCdefGHI..." dir="ltr">
+          <label>معرّف المحادثة أو الجروب (Chat ID)</label>
+          <input id="tgChatIdInput" placeholder="-1001234567890 أو 123456789" dir="ltr">
+        </div>
+
+        <!-- إعدادات واتساب -->
+        <div class="bot-box">
+          <h3>💬 بوت واتساب (UltraMsg — إرسال يدوي)</h3>
+          <label>رقم الواتساب المستلم (بالكود الدولي)</label>
+          <input id="waPhoneInput" placeholder="201041270325" inputmode="tel" dir="ltr">
+          <label>Instance ID من UltraMsg</label>
+          <input id="waPhoneIdInput" placeholder="instance198485" dir="ltr">
+          <label>Token من UltraMsg</label>
+          <input id="waApiTokenInput" placeholder="31bx0dgylxzax07j" dir="ltr">
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:12px">
+        <button id="saveBotSettings">حفظ إعدادات البوت في السحابة</button>
+        <button id="testBotNow" class="secondary">ارسال كشف الغياب الفطار</button>
+        <button id="sendWaLunchNow" class="secondary">ارسال كشف الغياب الغداء</button>
+        <button id="sendWaDinnerNow" class="secondary">ارسال كشف الغياب العشاء</button>
+        <button id="sendCountsAllMealsNow" class="secondary">ارسال العدد في كل الوجبات</button>
+      </div>
+      <div id="waSettingsMsg" class="notice">الإرسال التلقائي معطّل — إعدادات UltraMsg جاهزة للإرسال اليدوي (instance198485 → 201041270325).</div>
+
+      <h2>إعدادات السحابة الخاصة (Firebase)</h2>
+      <p class="muted">المزامنة اللحظية المباشرة مفعّلة لنقل أي تعديل فورًا بين جميع الأجهزة.</p>
+      <label>رابط السحابة الخاصة (Firebase Realtime Database URL)</label>
+      <input id="cloudUrl" placeholder="https://zaki-3e902-default-rtdb.europe-west1.firebasedatabase.app" inputmode="url" dir="ltr">
+      <div class="actions">
+        <button id="saveCloudUrl">حفظ والاتصال بالسحابة</button>
+        <button id="pullFromCloud" class="secondary">تحديث من السحابة</button>
+        <button id="pushToCloud" class="secondary">رفع النسخة الحالية للسحابة</button>
+      </div>
+      <div id="cloudMessage" class="notice">المزامنة اللحظية المباشرة نشطة.</div>
+
+      <h2>الأمان والنسخ الاحتياطي</h2>
+      <label>تغيير باسورد المسؤول (يُحفظ في السحابة)</label>
+      <input id="newPin" type="password" inputmode="numeric" placeholder="باسورد جديد للمسؤول">
+      <button id="savePin">حفظ باسورد المسؤول</button>
+
+      <label style="margin-top:14px;display:block">تغيير باسورد المصممين (للطلاب والإعدادات)</label>
+      <input id="newDesignerPin" type="password" inputmode="numeric" placeholder="باسورد جديد للمصممين">
+      <button id="saveDesignerPin" class="secondary">حفظ باسورد المصممين</button>
+
+      <div class="actions" style="margin-top:14px">
+        <button id="backup" class="secondary">تنزيل نسخة احتياطية JSON</button>
+        <label class="filebtn">استعادة نسخة احتياطية <input id="restore" type="file" accept=".json"></label>
+      </div>
+      <p class="warning">النظام يعمل أونلاين بالكامل، وجميع التعديلات تتزامن لحظيًا في سحابتك الخاصة.</p>
+    </section>
+  </div>
+</main>
+
+<footer><center>:Nuclear Batch 10 | Dabaa Nuclear School © 2026 | Made by</center><br/>
+
+Mohamed Ahmed Sobhy<br/>
+Mohamed Zaki<br/>
+Magdy Ayman<br/>
+Tarek Ibraheem<br/>
+, for All Atomers ⚛</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+<script>
+const DEFAULT_CLOUD_URL = "https://zaki-3e902-default-rtdb.europe-west1.firebasedatabase.app";
+const STORAGE_KEY = 'atomers_cloud_url_v2';
+const PIN_CACHE_KEY = 'atomers_cached_pin_v2';
+const DESIGNER_PIN_CACHE_KEY = 'atomers_cached_designer_pin_v2';
+
+// إعدادات UltraMsg الافتراضية المطلوبة
+const ULTRAMSG_DEFAULTS = {
+  instanceId: 'instance198485',
+  token: '31bx0dgylxzax07j',
+  to: '201041270325',
+  timeZone: 'Africa/Cairo'
+};
+
+const defaults = {
+  students: {},
+  attendance: {},
+  pin: '1234',
+  designerPin: '9999',
+  forcedOpenMeal: null,
+  telegram: {
+    enabled: false,
+    botToken: '',
+    chatId: ''
+  },
+  whatsapp: {
+    phone: ULTRAMSG_DEFAULTS.to,
+    apiToken: ULTRAMSG_DEFAULTS.token,
+    phoneNumberId: ULTRAMSG_DEFAULTS.instanceId,
+    autoSendOnEnd: false
+  },
+  times: {
+    breakfast: { name: 'الفطار', start: '06:30', end: '07:30' },
+    lunch: { name: 'الغداء', start: '15:00', end: '16:30' },
+    dinner: { name: 'العشاء', start: '20:00', end: '21:00' }
+  }
+};
+
+let state = structuredClone(defaults);
+let stream = null, scanBusy = false, feedbackTimer = null;
+let cloudStream = null, reconnectTimer = null, scheduleWatchTimer = null, instantPollTimer = null;
+let role = null;
+let lastRenderedSignature = '';
+let lastOpenKeySnapshot = null;
+let activeCounterSelection = null;
+const $ = id => document.getElementById(id);
+
+function showCenterFeedback(isOk, text) {
+  const wrap = $('centerFeedback');
+  const box = $('feedbackBox');
+  const sym = $('feedbackSymbol');
+  const lbl = $('feedbackText');
+  if (!wrap || !box || !sym || !lbl) return;
+
+  box.className = 'feedback-box ' + (isOk ? 'ok' : 'err');
+  sym.textContent = isOk ? '✓' : '✕';
+  lbl.textContent = text;
+  wrap.classList.add('show');
+
+  if (feedbackTimer) clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(() => { wrap.classList.remove('show'); }, 2000);
+}
+
+function getCloudUrl() {
+  const saved = localStorage.getItem(STORAGE_KEY) || DEFAULT_CLOUD_URL || '';
+  return saved.trim().replace(/\/+$/, '');
+}
+
+function isCloudConfigured() {
+  return getCloudUrl().startsWith('https://');
+}
+
+function setCloudStatus(msg, type = '') {
+  const el = $('cloudMessage');
+  if (el) { el.textContent = msg; el.className = 'notice ' + type; }
+}
+
+function setWaStatus(msg, type = '') {
+  const el = $('waSettingsMsg');
+  if (el) { el.textContent = msg; el.className = 'notice ' + type; }
+}
+
+function setImportStatus(msg, type = '') {
+  const el = $('importStatus');
+  if (!el) return;
+  el.hidden = false;
+  el.textContent = msg;
+  el.className = 'notice ' + type;
+}
+
+function updateNetBadge(ok, text) {
+  const badge = $('net');
+  if (!badge) return;
+  badge.textContent = text;
+  badge.className = 'pill ' + (ok ? 'online' : 'offline');
+}
+
+function normalizeState(raw) {
+  const cleanTimes = structuredClone(defaults.times);
+  if (raw?.times && typeof raw.times === 'object') {
+    for (const k of Object.keys(cleanTimes)) {
+      if (raw.times[k] && typeof raw.times[k] === 'object') {
+        cleanTimes[k] = {
+          name: raw.times[k].name || cleanTimes[k].name,
+          start: raw.times[k].start || cleanTimes[k].start,
+          end: raw.times[k].end || cleanTimes[k].end
+        };
+      }
+    }
+  }
+
+  const cleanStudents = {};
+  if (raw?.students && typeof raw.students === 'object') {
+    for (const [k, v] of Object.entries(raw.students)) {
+      if (v && typeof v === 'object' && v.id && v.name) {
+        cleanStudents[String(v.id)] = { id: String(v.id), name: String(v.name) };
+      } else if (v && typeof v === 'object' && v.name) {
+        cleanStudents[String(k)] = { id: String(k), name: String(v.name) };
+      }
+    }
+  }
+
+  const cleanAttendance = {};
+  if (raw?.attendance && typeof raw.attendance === 'object') {
+    for (const [k, v] of Object.entries(raw.attendance)) {
+      if (v && typeof v === 'object' && v.day && v.studentId && v.meal) {
+        cleanAttendance[String(k)] = {
+          day: String(v.day),
+          studentId: String(v.studentId),
+          meal: String(v.meal),
+          at: v.at || new Date().toISOString()
+        };
+      }
+    }
+  }
+
+  let forced = null;
+  if (typeof raw?.forcedOpenMeal === 'string' && cleanTimes[raw.forcedOpenMeal]) {
+    forced = raw.forcedOpenMeal;
+  } else if (raw?.manual && typeof raw.manual === 'object') {
+    const found = Object.keys(cleanTimes).find(k => raw.manual[k] === true);
+    if (found) forced = found;
+  }
+
+  // الإرسال التلقائي معطّل دائمًا في هذه النسخة
+  const cleanTg = {
+    enabled: false,
+    botToken: raw?.telegram?.botToken ? String(raw.telegram.botToken).trim() : '',
+    chatId: raw?.telegram?.chatId ? String(raw.telegram.chatId).trim() : ''
+  };
+
+  const cleanWa = {
+    phone: raw?.whatsapp?.phone ? String(raw.whatsapp.phone).replace(/[^\d]/g, '') : ULTRAMSG_DEFAULTS.to,
+    apiToken: raw?.whatsapp?.apiToken ? String(raw.whatsapp.apiToken).trim() : ULTRAMSG_DEFAULTS.token,
+    phoneNumberId: raw?.whatsapp?.phoneNumberId ? String(raw.whatsapp.phoneNumberId).trim() : ULTRAMSG_DEFAULTS.instanceId,
+    autoSendOnEnd: false
+  };
+
+  return {
+    students: cleanStudents,
+    attendance: cleanAttendance,
+    pin: raw?.pin ? String(raw.pin) : '1234',
+    designerPin: raw?.designerPin ? String(raw.designerPin) : '9999',
+    forcedOpenMeal: forced,
+    telegram: cleanTg,
+    whatsapp: cleanWa,
+    times: cleanTimes
+  };
+}
+
+function applyRemoteSnapshot(rawData) {
+  const normalized = normalizeState(rawData || {});
+  const sig = JSON.stringify(normalized);
+  state = normalized;
+  localStorage.setItem(PIN_CACHE_KEY, state.pin);
+  localStorage.setItem(DESIGNER_PIN_CACHE_KEY, state.designerPin);
+  if (sig !== lastRenderedSignature) {
+    lastRenderedSignature = sig;
+    if (!$('app').hidden) render();
+  }
+}
+
+function applyStreamMutation(path, data) {
+  const cleanPath = String(path || '/').replace(/^\/+|\/+$/g, '');
+  if (!cleanPath) {
+    applyRemoteSnapshot(data);
+    return;
+  }
+
+  const parts = cleanPath.split('/').map(p => decodeURIComponent(p));
+  const rawTree = {
+    students: structuredClone(state.students),
+    attendance: structuredClone(state.attendance),
+    pin: state.pin,
+    designerPin: state.designerPin,
+    forcedOpenMeal: state.forcedOpenMeal,
+    telegram: structuredClone(state.telegram),
+    whatsapp: structuredClone(state.whatsapp),
+    times: structuredClone(state.times)
+  };
+
+  let cursor = rawTree;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const seg = parts[i];
+    if (!cursor[seg] || typeof cursor[seg] !== 'object') cursor[seg] = {};
+    cursor = cursor[seg];
+  }
+
+  const leaf = parts[parts.length - 1];
+  if (data === null) {
+    delete cursor[leaf];
+  } else {
+    cursor[leaf] = data;
+  }
+
+  applyRemoteSnapshot(rawTree);
+}
+
+function startRealtimeCloudStream() {
+  stopRealtimeCloudStream();
+  if (!navigator.onLine) {
+    updateNetBadge(false, 'لا يوجد اتصال بالإنترنت');
+    return;
+  }
+  if (!isCloudConfigured()) {
+    updateNetBadge(false, 'السحابة غير مربوطة');
+    return;
+  }
+
+  const streamUrl = `${getCloudUrl()}/atomers_data.json`;
+  try {
+    cloudStream = new EventSource(streamUrl);
+    cloudStream.onopen = () => { updateNetBadge(true, 'متصل لحظيًا ●'); };
+
+    cloudStream.addEventListener('put', (e) => {
+      try {
+        const msg = JSON.parse(e.data);
+        applyStreamMutation(msg.path, msg.data);
+        updateNetBadge(true, 'متصل لحظيًا ●');
+      } catch {}
+    });
+
+    cloudStream.addEventListener('patch', (e) => {
+      try {
+        const msg = JSON.parse(e.data);
+        if (msg && msg.data && typeof msg.data === 'object') {
+          const base = String(msg.path || '/').replace(/^\/+|\/+$/g, '');
+          for (const [k, v] of Object.entries(msg.data)) {
+            const fullPath = base ? `${base}/${k}` : k;
+            applyStreamMutation(fullPath, v);
+          }
+        }
+        updateNetBadge(true, 'متصل لحظيًا ●');
+      } catch {}
+    });
+
+    cloudStream.onerror = () => {
+      updateNetBadge(false, 'إعادة ربط البث...');
+      stopRealtimeCloudStream();
+      if (reconnectTimer) clearTimeout(reconnectTimer);
+      reconnectTimer = setTimeout(() => {
+        if (role && navigator.onLine) startRealtimeCloudStream();
+      }, 600);
+    };
+  } catch {
+    updateNetBadge(false, 'تعذر فتح البث اللحظي');
+  }
+}
+
+function stopRealtimeCloudStream() {
+  if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+  if (cloudStream) { try { cloudStream.close(); } catch {} cloudStream = null; }
+}
+
+async function cloudGet(path = '') {
+  const base = getCloudUrl();
+  const res = await fetch(`${base}/${path}.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return await res.json();
+}
+
+async function cloudPut(path, payload) {
+  const base = getCloudUrl();
+  const res = await fetch(`${base}/${path}.json`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return await res.json();
+}
+
+async function cloudDelete(path) {
+  const base = getCloudUrl();
+  const res = await fetch(`${base}/${path}.json`, { method: 'DELETE' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+}
+
+async function syncFromCloud(silent = false) {
+  if (!navigator.onLine) {
+    updateNetBadge(false, 'لا يوجد اتصال بالإنترنت');
+    if (!silent) setCloudStatus('أنت غير متصل بالإنترنت حالياً.', 'bad');
+    return false;
+  }
+  if (!isCloudConfigured()) {
+    updateNetBadge(false, 'السحابة غير مربوطة');
+    if (!silent) setCloudStatus('يرجى إدخال رابط Firebase الخاص بك في الإعدادات.', 'bad');
+    return false;
+  }
+  try {
+    if (!silent) setCloudStatus('جاري المزامنة مع السحابة...');
+    const remote = await cloudGet('atomers_data');
+    if (remote && typeof remote === 'object') {
+      applyRemoteSnapshot(remote);
+    } else {
+      state = normalizeState(state);
+      lastRenderedSignature = JSON.stringify(state);
+      await cloudPut('atomers_data', state);
+      if (!$('app').hidden) render();
+    }
+    updateNetBadge(true, 'متصل لحظيًا ●');
+    if (!silent) setCloudStatus('تمت المزامنة مع السحابة بنجاح.', 'good');
+    return true;
+  } catch (err) {
+    updateNetBadge(false, 'خطأ في اتصال السحابة');
+    if (!silent) setCloudStatus('تعذر الاتصال بالسحابة: ' + err.message, 'bad');
+    return false;
+  }
+}
+
+async function pushAllToCloud() {
+  if (!isCloudConfigured()) return setCloudStatus('أدخل رابط السحابة أولاً.', 'bad');
+  try {
+    setCloudStatus('جاري رفع البيانات إلى السحابة...');
+    state = normalizeState(state);
+    lastRenderedSignature = JSON.stringify(state);
+    await cloudPut('atomers_data', state);
+    setCloudStatus('تم رفع جميع البيانات إلى سحابتك الخاصة بنجاح.', 'good');
+    updateNetBadge(true, 'متصل لحظيًا ●');
+  } catch (err) {
+    setCloudStatus('فشل الرفع: ' + err.message, 'bad');
+  }
+}
+
+function studentsArray() { return Object.values(state.students || {}).filter(Boolean); }
+function attendanceArray() { return Object.values(state.attendance || {}).filter(Boolean); }
+function day() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function stamp() { return new Date().toISOString(); }
+function timeNow() { return new Date().toTimeString().slice(0, 5); }
+
+// يوم الأسبوع بتوقيت القاهرة (0 = الأحد ... 3 = الأربعاء، 4 = الخميس، 5 = الجمعة، 6 = السبت)
+function getCairoDayOfWeek() {
+  const cairoNow = new Date(new Date().toLocaleString('en-US', { timeZone: ULTRAMSG_DEFAULTS.timeZone }));
+  return cairoNow.getDay();
+}
+
+// الخميس (4) والجمعة (5) والسبت (6) بتوقيت القاهرة: يُرسل الحضور ويكون الإجمالي عدد الحضور
+function isThuFriOrSatCairo() {
+  const w = getCairoDayOfWeek();
+  return w === 4 || w === 5 || w === 6;
+}
+
+function isFriOrSat() {
+  const w = new Date().getDay();
+  return w === 5 || w === 6;
+}
+function mealName(k) { return state.times?.[k]?.name || k; }
+
+function getEffectiveSchedule(k) {
+  const base = state.times?.[k] || { name: k, start: '06:30', end: '07:30' };
+  if (isFriOrSat()) {
+    if (k === 'breakfast') return { name: base.name || 'الفطار', start: '09:00', end: '10:00' };
+    if (k === 'lunch') return { name: base.name || 'الغداء', start: '14:00', end: '15:00' };
+  }
+  return { name: base.name || k, start: base.start, end: base.end };
+}
+
+function currentOpenMealKey() {
+  const keys = Object.keys(state.times || {});
+  if (state.forcedOpenMeal && keys.includes(state.forcedOpenMeal)) return state.forcedOpenMeal;
+  const now = timeNow();
+  for (const k of keys) {
+    const t = getEffectiveSchedule(k);
+    if (t.start && t.end && now >= t.start && now <= t.end) return k;
+  }
+  return null;
+}
+
+function isOpen(k) { return currentOpenMealKey() === k; }
+function todayRows() { return attendanceArray().filter(x => x.day === day()); }
+function mealPresentIds(k, rows = todayRows()) {
+  if (!k) return new Set();
+  return new Set(rows.filter(x => x.meal === k).map(x => String(x.studentId)));
+}
+function mealPresentStudents(k, rows = todayRows()) {
+  const presentSet = mealPresentIds(k, rows);
+  return studentsArray().filter(s => presentSet.has(String(s.id)));
+}
+function mealAbsentStudents(k, rows = todayRows()) {
+  const presentSet = mealPresentIds(k, rows);
+  return studentsArray().filter(s => !presentSet.has(String(s.id)));
+}
+function mealTodayCount(k, rows = todayRows()) { return mealPresentIds(k, rows).size; }
+function setNotice(msg, type = '') { const e = $('scanResult'); e.textContent = msg; e.className = 'notice ' + type; }
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* ===== منطق البوت اليدوي عبر UltraMsg وتيليجرام (بدون إرسال تلقائي) ===== */
+function buildMealReportMessage(mealKey, targetDay = day(), customLabel = '') {
+  const rowsForDay = attendanceArray().filter(x => x.day === targetDay);
+  const sendPresentMode = isThuFriOrSatCairo();
+  const mTitle = customLabel || (sendPresentMode ? `كشف حضور ${mealName(mealKey)}` : `كشف غياب ${mealName(mealKey)}`);
+  const sched = getEffectiveSchedule(mealKey);
+
+  if (sendPresentMode) {
+    const presentList = mealPresentStudents(mealKey, rowsForDay);
+    let msg = `⚛️ ATOMERS — El Dabaa Nuclear School\n`;
+    msg += `📋 ${mTitle}\n`;
+    msg += `📅 التاريخ: ${targetDay} (${sched.start} – ${sched.end})\n`;
+    msg += `✅ إجمالي الحضور: ${presentList.length}\n\n`;
+
+    if (!presentList.length) {
+      msg += `لا يوجد حضور مسجل في هذه الوجبة حتى الآن.`;
+    } else {
+      msg += `أسماء الحاضرين:\n`;
+      presentList.forEach((s, i) => {
+        msg += `${i + 1}. ${s.name} — (ID: ${s.id})\n`;
+      });
+    }
+    return msg.trim();
+  }
+
+  const absentList = mealAbsentStudents(mealKey, rowsForDay);
+  let msg = `⚛️ ATOMERS — El Dabaa Nuclear School\n`;
+  msg += `📋 ${mTitle}\n`;
+  msg += `📅 التاريخ: ${targetDay} (${sched.start} – ${sched.end})\n`;
+  msg += `❌ عدد الغائبين: ${absentList.length}\n\n`;
+
+  if (!absentList.length) {
+    msg += `✅ لا يوجد غائبون، جميع الطلاب سجلوا حضورهم.`;
+  } else {
+    msg += `أسماء الغائبين:\n`;
+    absentList.forEach((s, i) => {
+      msg += `${i + 1}. ${s.name} — (ID: ${s.id})\n`;
+    });
+  }
+  return msg.trim();
+}
+
+function buildAllMealsCountsMessage(targetDay = day()) {
+  const rowsForDay = attendanceArray().filter(x => x.day === targetDay);
+  const totalStudents = studentsArray().length;
+  const mealKeys = ['breakfast', 'lunch', 'dinner'];
+  const sendPresentMode = isThuFriOrSatCairo();
+
+  if (sendPresentMode) {
+    let lines = '';
+    for (const k of mealKeys) {
+      const presentCount = mealTodayCount(k, rowsForDay);
+      lines += `• ${mealName(k)}: حضور (${presentCount})\n`;
+    }
+
+    let msg = `⚛️ ATOMERS — El Dabaa Nuclear School\n`;
+    msg += `📊 تقرير أعداد الحضور في كل الوجبات\n`;
+    msg += `📅 التاريخ: ${targetDay}\n\n`;
+    msg += lines;
+    return msg.trim();
+  }
+
+  let msg = `⚛️ ATOMERS — El Dabaa Nuclear School\n`;
+  msg += `📊 تقرير أعداد الحضور والغياب في كل الوجبات\n`;
+  msg += `📅 التاريخ: ${targetDay}\n\n`;
+
+  for (const k of mealKeys) {
+    const presentCount = mealTodayCount(k, rowsForDay);
+    const absentCount = Math.max(0, totalStudents - presentCount);
+    msg += `• ${mealName(k)}: حضور (${presentCount}) | غياب (${absentCount})\n`;
+  }
+
+  return msg.trim();
+}
+
+function getManualWhatsappPhone() {
+  const val = String(state.whatsapp?.phone || '').replace(/[^\d]/g, '');
+  return val || ULTRAMSG_DEFAULTS.to;
+}
+
+function getUltraMsgInstanceId() {
+  const val = String(state.whatsapp?.phoneNumberId || '').trim();
+  return val || ULTRAMSG_DEFAULTS.instanceId;
+}
+
+function getUltraMsgToken() {
+  const val = String(state.whatsapp?.apiToken || '').trim();
+  return val || ULTRAMSG_DEFAULTS.token;
+}
+
+async function sendUltraMsgDirect(messageText, targetPhone = getManualWhatsappPhone()) {
+  const instanceId = getUltraMsgInstanceId();
+  const token = getUltraMsgToken();
+  const to = String(targetPhone || '').replace(/[^\d]/g, '');
+
+  if (!instanceId || !token || !to || !messageText) {
+    return { ok: false, error: 'بيانات UltraMsg أو نص الرسالة ناقصة' };
+  }
+
+  try {
+    const endpoint = `https://api.ultramsg.com/${encodeURIComponent(instanceId)}/messages/chat`;
+    const params = new URLSearchParams({
+      token,
+      to,
+      body: messageText
+    });
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: params
+    });
+
+    const rawBody = await res.text();
+    return { ok: res.ok, status: res.status, body: rawBody };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
+async function sendDirectTelegramFromClient(text) {
+  const token = (state.telegram?.botToken || '').trim();
+  const chatId = (state.telegram?.chatId || '').trim();
+  if (!token || !chatId) return false;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text })
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function triggerMealReportBots(mealKey, customLabel = '') {
+  if (!state.times?.[mealKey]) return;
+
+  const targetDay = day();
+  const sendPresentMode = isThuFriOrSatCairo();
+  const resolvedLabel = customLabel || (sendPresentMode ? `كشف حضور ${mealName(mealKey)}` : `كشف غياب ${mealName(mealKey)}`);
+  const messageText = buildMealReportMessage(mealKey, targetDay, resolvedLabel);
+  const cleanPhone = getManualWhatsappPhone();
+
+  const ultraResult = await sendUltraMsgDirect(messageText, cleanPhone);
+  const tgSent = await sendDirectTelegramFromClient(messageText);
+
+  if (ultraResult.ok && tgSent) {
+    setWaStatus(`تم الإرسال يدويًا عبر UltraMsg إلى ${cleanPhone} ولبوت تيليجرام بنجاح.`, 'good');
+  } else if (ultraResult.ok) {
+    setWaStatus(`تم إرسال (${resolvedLabel}) يدويًا عبر UltraMsg إلى ${cleanPhone} بنجاح.`, 'good');
+  } else if (tgSent) {
+    setWaStatus(`تم إرسال (${resolvedLabel}) يدويًا إلى بوت تيليجرام بنجاح.`, 'good');
+  } else {
+    setWaStatus(`تعذر الإرسال عبر UltraMsg (${ultraResult.error || ultraResult.body || 'تحقق من حالة Instance'}).`, 'bad');
+  }
+}
+
+async function triggerAllMealsCountsBot() {
+  const targetDay = day();
+  const messageText = buildAllMealsCountsMessage(targetDay);
+  const cleanPhone = getManualWhatsappPhone();
+
+  const ultraResult = await sendUltraMsgDirect(messageText, cleanPhone);
+  const tgSent = await sendDirectTelegramFromClient(messageText);
+
+  if (ultraResult.ok && tgSent) {
+    setWaStatus(`تم إرسال الرسالة الإجمالية يدويًا عبر UltraMsg إلى ${cleanPhone} وتيليجرام بنجاح.`, 'good');
+  } else if (ultraResult.ok) {
+    setWaStatus(`تم إرسال الرسالة الإجمالية يدويًا عبر UltraMsg إلى ${cleanPhone} بنجاح.`, 'good');
+  } else if (tgSent) {
+    setWaStatus('تم إرسال الرسالة الإجمالية يدويًا إلى بوت تيليجرام بنجاح.', 'good');
+  } else {
+    setWaStatus(`تعذر الإرسال عبر UltraMsg (${ultraResult.error || ultraResult.body || 'تحقق من حالة Instance'}).`, 'bad');
+  }
+}
+
+function toggleCounterDetail(mode, mealKey, cardElId) {
+  if (!mealKey) return;
+  if (activeCounterSelection && activeCounterSelection.mode === mode && activeCounterSelection.mealKey === mealKey) {
+    activeCounterSelection = null;
+  } else {
+    activeCounterSelection = { mode, mealKey, cardElId };
+  }
+  renderCounterDetailPanel();
+}
+
+function renderCounterDetailPanel() {
+  document.querySelectorAll('.counter-card').forEach(el => el.classList.remove('active-card'));
+  const box = $('counterDetailBox');
+  if (!box) return;
+  if (!activeCounterSelection) { box.hidden = true; return; }
+
+  const { mode, mealKey, cardElId } = activeCounterSelection;
+  if (cardElId && $(cardElId)) $(cardElId).classList.add('active-card');
+
+  const allStudents = studentsArray();
+  const presentSet = mealPresentIds(mealKey, todayRows());
+  const labelMeal = mealName(mealKey);
+
+  const listStudents = mode === 'absent'
+    ? allStudents.filter(s => !presentSet.has(String(s.id)))
+    : allStudents.filter(s => presentSet.has(String(s.id)));
+
+  $('counterDetailTitle').textContent = `${mode === 'absent' ? `الغائبون في (${labelMeal})` : `الحاضرون في (${labelMeal})`} — (${listStudents.length})`;
+  $('counterDetailList').innerHTML = listStudents.length
+    ? listStudents.map((s, idx) => `<div class="detail-list-item"><span><b>${idx + 1}. ${esc(s.name)}</b></span><span class="detail-id-badge">ID: ${esc(s.id)}</span></div>`).join('')
+    : '<p class="muted">لا يوجد طلاب في هذه القائمة حاليًا.</p>';
+
+  box.hidden = false;
+}
+
+$('closeCounterDetail').onclick = () => { activeCounterSelection = null; renderCounterDetailPanel(); };
+
+function buildNavigation(defaultTab) {
+  const allowed = role === 'designer'
+    ? [{ id: 'students', label: 'الطلاب' }, { id: 'settings', label: 'الإعدادات والسحابة' }]
+    : [{ id: 'dashboard', label: 'الرئيسية' }, { id: 'scan', label: 'مسح QR' }];
+
+  $('mainNav').innerHTML = allowed.map(t => `<button class="tab" data-tab="${t.id}">${t.label}</button>`).join('');
+  document.querySelectorAll('#mainNav .tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+  switchTab(defaultTab || allowed[0].id);
+}
+
+function switchTab(tab) {
+  if (role === 'admin' && (tab === 'students' || tab === 'settings')) return;
+  if (role === 'designer' && (tab === 'dashboard' || tab === 'scan')) return;
+  document.querySelectorAll('.page').forEach(x => x.hidden = x.id !== tab);
+  document.querySelectorAll('#mainNav .tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+  if (tab !== 'scan') stopCamera();
+  render();
+}
+
+$('logoutBtn').onclick = () => {
+  stopCamera();
+  stopRealtimeCloudStream();
+  if (scheduleWatchTimer) clearInterval(scheduleWatchTimer);
+  if (instantPollTimer) clearInterval(instantPollTimer);
+  role = null;
+  activeCounterSelection = null;
+  $('pin').value = '';
+  $('app').hidden = true;
+  $('login').hidden = false;
+};
+
+$('loginBtn').onclick = async () => {
+  const entered = $('pin').value.trim();
+  if (!entered) return alert('أدخل الباسورد');
+  $('loginBtn').disabled = true;
+  $('loginBtn').textContent = '...';
+
+  if (isCloudConfigured() && navigator.onLine) {
+    await syncFromCloud(true);
+  } else {
+    state.pin = localStorage.getItem(PIN_CACHE_KEY) || state.pin || '1234';
+    state.designerPin = localStorage.getItem(DESIGNER_PIN_CACHE_KEY) || state.designerPin || '9999';
+  }
+
+  $('loginBtn').disabled = false;
+  $('loginBtn').textContent = 'ENTER';
+
+  if (entered === state.designerPin) role = 'designer';
+  else if (entered === state.pin) role = 'admin';
+  else return alert('الباسورد غير صحيح');
+
+  $('login').hidden = true;
+  $('app').hidden = false;
+  $('reportDate').value = day();
+  lastOpenKeySnapshot = currentOpenMealKey();
+  render();
+  buildNavigation(role === 'designer' ? 'students' : 'dashboard');
+  startRealtimeCloudStream();
+
+  if (instantPollTimer) clearInterval(instantPollTimer);
+  instantPollTimer = setInterval(() => {
+    if (navigator.onLine && isCloudConfigured() && document.visibilityState === 'visible') syncFromCloud(true);
+  }, 1500);
+
+  if (scheduleWatchTimer) clearInterval(scheduleWatchTimer);
+  scheduleWatchTimer = setInterval(() => {
+    const nowOpen = currentOpenMealKey();
+    if (nowOpen !== lastOpenKeySnapshot) {
+      lastOpenKeySnapshot = nowOpen;
+      render();
+    }
+  }, 1000);
+};
+
+$('refreshCloud').onclick = async () => { await syncFromCloud(false); startRealtimeCloudStream(); };
+
+function render() {
+  $('today').textContent = isFriOrSat() ? `التاريخ: ${day()} (الجمعة / السبت — مواعيد خاصة)` : `التاريخ: ${day()}`;
+
+  const rows = todayRows();
+  const totalStudents = studentsArray().length;
+  const mealKeys = Object.keys(state.times || {});
+  const openKey = currentOpenMealKey();
+  lastOpenKeySnapshot = openKey;
+  const displayCurrentKey = openKey || mealKeys[0] || 'breakfast';
+  const otherKeys = mealKeys.filter(k => k !== displayCurrentKey);
+
+  const currentPresent = mealTodayCount(displayCurrentKey, rows);
+  const currentAbsent = Math.max(0, totalStudents - currentPresent);
+  const pct = totalStudents > 0 ? Math.min(100, Math.round((currentPresent / totalStudents) * 100)) : 0;
+
+  $('currentMealTitle').textContent = openKey ? `حضور ${mealName(openKey)} (المفتوحة الآن)` : `حضور ${mealName(displayCurrentKey)} (مغلقة الآن)`;
+  $('currentMealPresent').textContent = currentPresent;
+  $('currentMealOutOf').textContent = `/ ${totalStudents}`;
+  $('currentMealProgressText').textContent = `${pct}% • اضغط لعرض المسجلين`;
+  $('currentMealBar').style.width = `${pct}%`;
+
+  $('currentMealAbsentTitle').textContent = `غياب ${mealName(displayCurrentKey)}`;
+  $('currentMealAbsent').textContent = currentAbsent;
+
+  $('cardCurrentPresent').onclick = () => toggleCounterDetail('present', displayCurrentKey, 'cardCurrentPresent');
+  $('cardCurrentAbsent').onclick = () => toggleCounterDetail('absent', displayCurrentKey, 'cardCurrentAbsent');
+
+  const other1 = otherKeys[0] || null;
+  const other2 = otherKeys[1] || null;
+
+  if (other1) {
+    $('otherMeal1Title').textContent = `وجبة ${mealName(other1)}`;
+    $('otherMeal1Count').textContent = mealTodayCount(other1, rows);
+    $('otherMeal1OutOf').textContent = `/ ${totalStudents}`;
+    $('otherMeal1Sub').textContent = `سجلوا في ${mealName(other1)} • اضغط للأسماء`;
+    $('cardOther1').onclick = () => toggleCounterDetail('present', other1, 'cardOther1');
+  }
+  if (other2) {
+    $('otherMeal2Title').textContent = `وجبة ${mealName(other2)}`;
+    $('otherMeal2Count').textContent = mealTodayCount(other2, rows);
+    $('otherMeal2OutOf').textContent = `/ ${totalStudents}`;
+    $('otherMeal2Sub').textContent = `سجلوا في ${mealName(other2)} • اضغط للأسماء`;
+    $('cardOther2').onclick = () => toggleCounterDetail('present', other2, 'cardOther2');
+  }
+
+  renderCounterDetailPanel();
+
+  $('mealCards').innerHTML = mealKeys.map(k => {
+    const t = getEffectiveSchedule(k);
+    const mCount = mealTodayCount(k, rows);
+    const opened = isOpen(k);
+    const isForced = state.forcedOpenMeal === k;
+    return `
+      <div class="meal">
+        <strong>${esc(mealName(k))}</strong>
+        <small>${esc(t.start)} – ${esc(t.end)}</small>
+        <small style="color:${opened ? '#8ef5b5' : '#ff9aa2'};font-weight:bold">${opened ? '● مفتوحة الآن' : '○ مغلقة الآن'}</small>
+        <div class="meal-count">حضور الوجبة: ${mCount} / ${totalStudents}</div>
+        <button data-toggle="${esc(k)}">${isForced ? 'إغلاق / العودة للجدول' : 'فتح هذه الوجبة فقط'}</button>
+      </div>
+    `;
+  }).join('');
+
+  document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.toggle;
+    state.forcedOpenMeal = (state.forcedOpenMeal === k) ? null : k;
+    lastRenderedSignature = JSON.stringify(state);
+    render();
+    if (isCloudConfigured()) await cloudPut('atomers_data/forcedOpenMeal', state.forcedOpenMeal).catch(() => {});
+  });
+
+  $('recent').innerHTML = rows
+    .sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')))
+    .slice(0, 8)
+    .map(r => {
+      const s = state.students?.[String(r.studentId)];
+      const timeLabel = r.at ? new Date(r.at).toLocaleTimeString('ar-EG') : '';
+      return `<div class="student"><div>${esc(s?.name || 'طالب (' + r.studentId + ')')}<small>${esc(mealName(r.meal))} • ${esc(timeLabel)}</small></div><span style="color:#8ef5b5;font-weight:bold">✓</span></div>`;
+    }).join('') || '<p>لا توجد تسجيلات اليوم.</p>';
+
+  renderStudents();
+  renderSettings();
+  renderMealSelect();
+  renderReports();
+}
+
+function renderStudents() {
+  const list = studentsArray();
+  $('studentList').innerHTML = list.map(s => `
+    <div class="student">
+      <div><b>${esc(s.name)}</b><small>رقم الطالب: ${esc(s.id)}</small></div>
+      <div>
+        <button data-qr="${esc(s.id)}" class="secondary">QR</button>
+        <button data-del="${esc(s.id)}" class="secondary">حذف</button>
+      </div>
+    </div>
+  `).join('') || '<p>لم تتم إضافة طلاب بعد.</p>';
+
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (role !== 'designer') return;
+    if (confirm('حذف الطالب؟ ستظل سجلات حضوره محفوظة.')) {
+      const delId = b.dataset.del;
+      delete state.students[delId];
+      lastRenderedSignature = JSON.stringify(state);
+      render();
+      if (isCloudConfigured()) await cloudDelete(`atomers_data/students/${encodeURIComponent(delId)}`).catch(() => {});
+    }
+  });
+
+  document.querySelectorAll('[data-qr]').forEach(b => b.onclick = () => showQR(b.dataset.qr));
+}
+
+function showQR(id) {
+  const s = state.students?.[String(id)];
+  if (!s) return;
+  const w = window.open('', '_blank', 'width=360,height=500');
+  if (!w) return alert('اسمح بفتح النوافذ المنبثقة لعرض QR');
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>QR ${esc(id)}</title></head><body style="font-family:Arial;text-align:center;padding:25px"><h2>${esc(s.name)}</h2><p>${esc(id)}</p><div id="q" style="display:inline-block;margin:15px auto"></div><p>ATOMERS MEAL ATTENDANCE</p><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script><script>new QRCode(document.getElementById('q'),{text:'ATOMERS:'+${JSON.stringify(String(id))},width:230,height:230});<\/script></body></html>`);
+  w.document.close();
+}
+
+$('printAllCards').onclick = () => {
+  const list = studentsArray();
+  if (!list.length) return alert('لا يوجد طلاب لطباعة بطاقاتهم');
+  const w = window.open('', '_blank');
+  if (!w) return alert('اسمح بفتح النوافذ المنبثقة للطباعة');
+  const cardsHtml = list.map((s, idx) => `
+    <div style="border:2px solid #040c1f;border-radius:12px;padding:15px;text-align:center;break-inside:avoid">
+      <div style="font-weight:bold;font-size:16px;margin-bottom:4px">${esc(s.name)}</div>
+      <div style="color:#64738a;font-size:13px;margin-bottom:10px">${esc(s.id)}</div>
+      <div id="qr_${idx}" style="display:inline-block"></div>
+      <div style="font-size:10px;color:#1e5bff;margin-top:8px">ATOMERS MEALS</div>
+    </div>
+  `).join('');
+  const scriptsHtml = list.map((s, idx) => `new QRCode(document.getElementById('qr_${idx}'),{text:'ATOMERS:'+${JSON.stringify(String(s.id))},width:130,height:130});`).join('\n');
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بطاقات الطلاب</title></head><body style="font-family:Arial;padding:20px"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px">${cardsHtml}</div><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script><script>${scriptsHtml};setTimeout(()=>window.print(),600);<\/script></body></html>`);
+  w.document.close();
+};
+
+$('addStudent').onclick = async () => {
+  const name = $('newName').value.trim(), id = $('newCode').value.trim();
+  if (!name || !id) return alert('أدخل الاسم ورقم الطالب');
+  if (state.students[id]) return alert('رقم الطالب موجود بالفعل');
+  const student = { id, name };
+  state.students[id] = student;
+  $('newName').value = '';
+  $('newCode').value = '';
+  lastRenderedSignature = JSON.stringify(state);
+  render();
+  if (isCloudConfigured()) await cloudPut(`atomers_data/students/${encodeURIComponent(id)}`, student).catch(() => {});
+};
+
+$('importFile').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    setImportStatus('جاري قراءة الملف وإضافة الطلاب...', '');
+    const buffer = await f.arrayBuffer();
+    const workbook = XLSX.read(buffer, { type: 'array' });
+    const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { header: 1, defval: '' });
+    if (!rows.length) { setImportStatus('الملف فارغ.', 'bad'); e.target.value = ''; return; }
+
+    let added = 0, updated = 0;
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      if (!Array.isArray(row) || row.length < 2) continue;
+      const rawId = String(row[0] ?? '').trim();
+      const rawName = String(row[1] ?? '').trim();
+      if (!rawId || !rawName) continue;
+      const lowerId = rawId.toLowerCase();
+      if (i === 0 && (lowerId === 'student_id' || lowerId === 'id' || lowerId === 'code' || rawId === 'الكود' || rawId === 'رقم الطالب')) continue;
+
+      if (!state.students[rawId]) { state.students[rawId] = { id: rawId, name: rawName }; added++; }
+      else if (state.students[rawId].name !== rawName) { state.students[rawId].name = rawName; updated++; }
+    }
+
+    lastRenderedSignature = JSON.stringify(state);
+    render();
+    if ((added > 0 || updated > 0) && isCloudConfigured()) {
+      await cloudPut('atomers_data/students', state.students);
+      setImportStatus(`تمت إضافة ${added} طالب وتحديث ${updated} ورفعهم على السحابة بنجاح.`, 'good');
+    } else if (added > 0 || updated > 0) {
+      setImportStatus(`تمت إضافة ${added} طالب وتحديث ${updated} محلياً.`, 'good');
+    } else {
+      setImportStatus('لم يتم العثور على طلاب جدد أو تغييرات في الملف.', '');
+    }
+  } catch (err) { setImportStatus('حدث خطأ أثناء قراءة الملف: ' + err.message, 'bad'); }
+  e.target.value = '';
+};
+
+function csv(x) { return '"' + String(x ?? '').replace(/"/g, '""') + '"'; }
+function download(name, content, type = 'text/csv;charset=utf-8') {
+  const a = document.createElement('a'), u = URL.createObjectURL(new Blob(['\uFEFF' + content], { type }));
+  a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
+}
+
+$('exportStudents').onclick = () => {
+  const rows = [['student_id', 'name'], ...studentsArray().map(s => [s.id, s.name])];
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Students');
+  XLSX.writeFile(wb, `atomers_students_${day()}.xlsx`);
+};
+
+$('exportAttendance').onclick = () => {
+  download('atomers_attendance.csv', 'date,student_id,name,meal,time\n' + attendanceArray().map(a => `${a.day},${csv(a.studentId)},${csv(state.students?.[a.studentId]?.name || '')},${csv(mealName(a.meal))},${a.at}`).join('\n'));
+};
+
+function renderReports() {
+  const dVal = $('reportDate').value || day();
+  const dRows = attendanceArray().filter(x => x.day === dVal);
+  const bCount = dRows.filter(x => x.meal === 'breakfast').length;
+  const lCount = dRows.filter(x => x.meal === 'lunch').length;
+  const dinnerCount = dRows.filter(x => x.meal === 'dinner').length;
+
+  $('dailyReport').innerHTML = `<div class="notice">تقرير يوم <b>${esc(dVal)}</b>: إجمالي التسجيلات <b>${dRows.length}</b> (فطار: ${bCount} | غداء: ${lCount} | عشاء: ${dinnerCount})</div>`;
+  $('monthlyReport').innerHTML = `<p class="muted">ملخص اليوم المحدد <b>${esc(dVal)}</b>: الفطار <b>${bCount}</b>، الغداء <b>${lCount}</b>، العشاء <b>${dinnerCount}</b>.</p>`;
+
+  const totalD = dRows.length || 1;
+  $('monthChart').innerHTML = [
+    { label: 'الفطار', count: bCount },
+    { label: 'الغداء', count: lCount },
+    { label: 'العشاء', count: dinnerCount }
+  ].map(item => `
+    <div class="bar-row">
+      <div style="display:flex;justify-content:space-between"><span>${item.label}</span><b>${item.count}</b></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${Math.round((item.count / totalD) * 100)}%"></div></div>
+    </div>
+  `).join('');
+}
+
+$('reportDate').onchange = renderReports;
+$('exportReport').onclick = () => {
+  const dVal = $('reportDate').value || day();
+  const rows = attendanceArray().filter(x => x.day === dVal);
+  download(`atomers_daily_report_${dVal}.csv`, 'date,student_id,name,meal,time\n' + rows.map(a => `${a.day},${csv(a.studentId)},${csv(state.students?.[a.studentId]?.name || '')},${csv(mealName(a.meal))},${a.at}`).join('\n'));
+};
+
+function renderSettings() {
+  $('mealSettings').innerHTML = Object.keys(state.times || {}).map(k => {
+    const t = state.times[k] || { start: '06:30', end: '07:30' };
+    return `
+      <div class="meal">
+        <strong>${esc(mealName(k))}</strong>
+        <label>من (الأيام العادية)</label><input type="time" id="${esc(k)}Start" value="${esc(t.start)}">
+        <label>إلى (الأيام العادية)</label><input type="time" id="${esc(k)}End" value="${esc(t.end)}">
+        <button data-time="${esc(k)}">حفظ الموعد</button>
+      </div>
+    `;
+  }).join('');
+
+  document.querySelectorAll('[data-time]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.time, a = $(k + 'Start').value, z = $(k + 'End').value;
+    if (!a || !z || a >= z) return alert('راجع وقت البداية والنهاية');
+    state.times[k] = { name: mealName(k), start: a, end: z };
+    lastRenderedSignature = JSON.stringify(state);
+    render();
+    if (isCloudConfigured()) await cloudPut(`atomers_data/times/${encodeURIComponent(k)}`, state.times[k]).catch(() => {});
+    alert('تم حفظ الموعد في السحابة');
+  });
+
+  if ($('tgTokenInput') && document.activeElement !== $('tgTokenInput')) $('tgTokenInput').value = state.telegram?.botToken || '';
+  if ($('tgChatIdInput') && document.activeElement !== $('tgChatIdInput')) $('tgChatIdInput').value = state.telegram?.chatId || '';
+
+  if ($('waPhoneInput') && document.activeElement !== $('waPhoneInput')) $('waPhoneInput').value = getManualWhatsappPhone();
+  if ($('waApiTokenInput') && document.activeElement !== $('waApiTokenInput')) $('waApiTokenInput').value = getUltraMsgToken();
+  if ($('waPhoneIdInput') && document.activeElement !== $('waPhoneIdInput')) $('waPhoneIdInput').value = getUltraMsgInstanceId();
+
+  if ($('cloudUrl') && document.activeElement !== $('cloudUrl')) $('cloudUrl').value = getCloudUrl();
+}
+
+$('saveBotSettings').onclick = async () => {
+  state.telegram = {
+    enabled: false,
+    botToken: ($('tgTokenInput').value || '').trim(),
+    chatId: ($('tgChatIdInput').value || '').trim()
+  };
+  state.whatsapp = {
+    phone: ($('waPhoneInput').value || '').replace(/[^\d]/g, '') || ULTRAMSG_DEFAULTS.to,
+    apiToken: ($('waApiTokenInput').value || '').trim() || ULTRAMSG_DEFAULTS.token,
+    phoneNumberId: ($('waPhoneIdInput').value || '').trim() || ULTRAMSG_DEFAULTS.instanceId,
+    autoSendOnEnd: false
+  };
+  lastRenderedSignature = JSON.stringify(state);
+  if (isCloudConfigured()) {
+    await Promise.all([
+      cloudPut('atomers_data/telegram', state.telegram),
+      cloudPut('atomers_data/whatsapp', state.whatsapp)
+    ]).catch(() => {});
+  }
+  setWaStatus('تم حفظ إعدادات UltraMsg وتيليجرام في السحابة (الإرسال التلقائي معطّل).', 'good');
+};
+
+$('testBotNow').onclick = () => triggerMealReportBots('breakfast');
+$('sendWaLunchNow').onclick = () => triggerMealReportBots('lunch');
+$('sendWaDinnerNow').onclick = () => triggerMealReportBots('dinner');
+$('sendCountsAllMealsNow').onclick = () => triggerAllMealsCountsBot();
+
+$('saveCloudUrl').onclick = async () => {
+  const url = $('cloudUrl').value.trim().replace(/\/+$/, '');
+  if (!url.startsWith('https://')) return alert('يجب أن يبدأ رابط السحابة بـ https://');
+  localStorage.setItem(STORAGE_KEY, url);
+  await syncFromCloud(false);
+  startRealtimeCloudStream();
+};
+
+$('pullFromCloud').onclick = () => syncFromCloud(false);
+$('pushToCloud').onclick = pushAllToCloud;
+
+$('savePin').onclick = async () => {
+  const p = $('newPin').value.trim();
+  if (p.length < 4) return alert('اجعل باسورد المسؤول 4 أرقام أو أكثر');
+  state.pin = p;
+  localStorage.setItem(PIN_CACHE_KEY, p);
+  $('newPin').value = '';
+  if (isCloudConfigured()) await cloudPut('atomers_data/pin', p).catch(() => {});
+  alert('تم تغيير باسورد المسؤول وتحديثه في السحابة');
+};
+
+$('saveDesignerPin').onclick = async () => {
+  const dp = $('newDesignerPin').value.trim();
+  if (dp.length < 4) return alert('اجعل باسورد المصممين 4 أرقام أو أكثر');
+  if (dp === state.pin) return alert('يفضل أن يختلف باسورد المصممين عن باسورد المسؤول');
+  state.designerPin = dp;
+  localStorage.setItem(DESIGNER_PIN_CACHE_KEY, dp);
+  $('newDesignerPin').value = '';
+  if (isCloudConfigured()) await cloudPut('atomers_data/designerPin', dp).catch(() => {});
+  alert('تم تغيير باسورد المصممين وتحديثه في السحابة');
+};
+
+$('backup').onclick = () => download('atomers-cloud-backup-' + day() + '.json', JSON.stringify(state, null, 2), 'application/json');
+
+$('restore').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const x = JSON.parse(await f.text());
+    if (!x || typeof x !== 'object') throw Error();
+    if (confirm('سيتم استبدال البيانات الحالية في السحابة. هل تريد المتابعة؟')) {
+      state = normalizeState(x);
+      localStorage.setItem(PIN_CACHE_KEY, state.pin);
+      localStorage.setItem(DESIGNER_PIN_CACHE_KEY, state.designerPin);
+      lastRenderedSignature = JSON.stringify(state);
+      render();
+      if (isCloudConfigured()) await pushAllToCloud();
+      alert('تمت الاستعادة بنجاح');
+    }
+  } catch { alert('ملف النسخة الاحتياطية غير صالح'); }
+  e.target.value = '';
+};
+
+function renderMealSelect() {
+  const sel = $('mealSelect');
+  const openKey = currentOpenMealKey();
+  if (openKey) {
+    sel.innerHTML = `<option value="${esc(openKey)}">${esc(mealName(openKey))} — مفتوحة الآن (تلقائي)</option>`;
+    sel.value = openKey;
+    sel.disabled = true;
+    $('scanStatusHint').textContent = `الوجبة المفتوحة حاليًا: ${mealName(openKey)}`;
+    $('startCamera').disabled = false;
+    $('manualSearch').disabled = false;
+    if (!stream) {
+      $('cameraMsg').textContent = 'اضغط تشغيل الكاميرا لبدء المسح';
+      setNotice(`جاهز للمسح في وجبة ${mealName(openKey)}.`, 'good');
+    }
+  } else {
+    sel.innerHTML = `<option value="">لا توجد وجبة مفتوحة في هذا الوقت</option>`;
+    sel.value = '';
+    sel.disabled = true;
+    $('scanStatusHint').textContent = 'التسجيل غير متاح الآن — بانتظار موعد وجبة مفتوحة.';
+    $('startCamera').disabled = true;
+    $('manualSearch').disabled = true;
+    $('manualResults').innerHTML = '';
+    stopCamera();
+    $('cameraMsg').textContent = 'لا توجد وجبة مفتوحة حاليًا';
+    setNotice('لا يمكن التسجيل الآن لأن الوقت الحالي خارج مواعيد الوجبات.', 'bad');
+  }
+}
+
+async function record(id, meal) {
+  const openKey = currentOpenMealKey();
+  if (!openKey || meal !== openKey) {
+    setNotice('التسجيل مغلق حاليًا — لا يوجد موعد وجبة مفتوحة.', 'bad');
+    showCenterFeedback(false, 'الوجبة مغلقة');
+    return;
+  }
+
+  const cleanId = String(id).trim();
+  const s = state.students?.[cleanId];
+  if (!s) {
+    setNotice('هذا الكود غير مسجل في قاعدة بيانات الطلاب.', 'bad');
+    showCenterFeedback(false, 'كود غير مسجل');
+    return;
+  }
+
+  const recordKey = `${day()}_${openKey}_${cleanId}`;
+  if (state.attendance?.[recordKey]) {
+    setNotice('تم تسجيل حضور هذا الطالب في هذه الوجبة من قبل.', 'bad');
+    showCenterFeedback(false, 'مسجل مسبقًا');
+    return;
+  }
+
+  const entry = { day: day(), studentId: cleanId, meal: openKey, at: stamp() };
+  state.attendance[recordKey] = entry;
+  lastRenderedSignature = JSON.stringify(state);
+  setNotice('تم تسجيل حضور ' + s.name + ' بنجاح — ' + mealName(openKey), 'good');
+  showCenterFeedback(true, `تم تسجيل ${s.name}`);
+  render();
+
+  if (isCloudConfigured()) {
+    cloudPut(`atomers_data/attendance/${encodeURIComponent(recordKey)}`, entry).catch(() => {
+      setNotice('تم التسجيل محلياً، تعذر الرفع الفوري للسحابة.', 'bad');
+    });
+  }
+}
+
+$('manualSearch').oninput = () => {
+  if (!currentOpenMealKey()) { $('manualResults').innerHTML = ''; return; }
+  const q = $('manualSearch').value.trim().toLowerCase();
+  $('manualResults').innerHTML = studentsArray()
+    .filter(s => (s.name + ' ' + s.id).toLowerCase().includes(q) && q)
+    .slice(0, 8)
+    .map(s => `<div class="student"><span>${esc(s.name)} <small>${esc(s.id)}</small></span><button data-manual="${esc(s.id)}">تسجيل</button></div>`)
+    .join('');
+  document.querySelectorAll('[data-manual]').forEach(b => b.onclick = () => record(b.dataset.manual, currentOpenMealKey()));
+};
+
+async function startCamera() {
+  const openKey = currentOpenMealKey();
+  if (!openKey) {
+    setNotice('لا توجد وجبة مفتوحة حاليًا لتشغيل الكاميرا.', 'bad');
+    showCenterFeedback(false, 'لا توجد وجبة مفتوحة');
+    return;
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    const video = $('video');
+    video.srcObject = stream;
+    video.hidden = false;
+    $('cameraMsg').hidden = true;
+    await video.play();
+    scanBusy = false;
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const nativeDetector = ('BarcodeDetector' in window) ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
+
+    async function loop() {
+      if (!stream) return;
+      if (!currentOpenMealKey()) { stopCamera(); renderMealSelect(); return; }
+      if (video.readyState === video.HAVE_ENOUGH_DATA && !scanBusy) {
+        let raw = null;
+        try {
+          if (nativeDetector) {
+            const codes = await nativeDetector.detect(video);
+            if (codes.length) raw = codes[0].rawValue;
+          } else if (window.jsQR) {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'dontInvert' });
+            if (code) raw = code.data;
+          }
+        } catch {}
+
+        if (raw) {
+          scanBusy = true;
+          if (raw.startsWith('ATOMERS:')) await record(raw.slice(8), currentOpenMealKey());
+          else { setNotice('رمز QR غير تابع لنظام Atomers.', 'bad'); showCenterFeedback(false, 'رمز غير صحيح'); }
+          setTimeout(() => { scanBusy = false; }, 1500);
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  } catch (e) {
+    setNotice('تعذر تشغيل الكاميرا. تأكد من منح الإذن وفتح الموقع عبر رابط HTTPS.', 'bad');
+    showCenterFeedback(false, 'تعذر فتح الكاميرا');
+  }
+}
+
+function stopCamera() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  $('video').srcObject = null;
+  $('video').hidden = true;
+  $('cameraMsg').hidden = false;
+}
+
+$('startCamera').onclick = startCamera;
+$('stopCamera').onclick = stopCamera;
+
+window.addEventListener('online', () => { syncFromCloud(true); if (role) startRealtimeCloudStream(); });
+window.addEventListener('offline', () => { stopRealtimeCloudStream(); updateNetBadge(false, 'لا يوجد اتصال بالإنترنت'); });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && role && navigator.onLine) {
+    syncFromCloud(true);
+    if (!cloudStream) startRealtimeCloudStream();
+  }
+});
+
+$('today').textContent = 'التاريخ: ' + day();
+$('video').hidden = true;
+</script>
+</body>
+</html>
