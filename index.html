@@ -118,7 +118,6 @@ button, .filebtn {
   text-align: center;
   font-size: 14px;
   transition: .2s;
-  margin-top: 0;
 }
 button:hover, .filebtn:hover {
   transform: translateY(-2px);
@@ -129,15 +128,6 @@ button.secondary, .filebtn {
   background: rgba(255,255,255,.08);
   color: var(--gold-soft);
   border-color: var(--border);
-}
-.filebtn.cam-fallback {
-  background: linear-gradient(135deg, #0f8a4b, #0a5c32);
-  color: #fff;
-  border-color: #38e57d;
-}
-.filebtn.disabled-btn {
-  opacity: .45;
-  pointer-events: none;
 }
 button:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
 
@@ -276,6 +266,21 @@ small, .muted { color: var(--silver); font-size: 12px; }
   background: rgba(255,255,255,.03);
 }
 .bot-box h3 { color: var(--gold); font-size: 16px; margin-bottom: 6px; }
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  color: var(--gold-soft);
+  font-size: 14px;
+}
+.check-row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  transform: scale(1.2);
+  accent-color: var(--gold);
+}
 
 .tab { background: rgba(255,255,255,.06); color: var(--silver); border: 1px solid var(--border); flex: 1; }
 .tab.active { background: var(--gold); color: #1a1200; border-color: var(--gold); font-weight: bold; }
@@ -502,15 +507,11 @@ center { font-size: 14px; color: white; }
       <p id="scanStatusHint">يتم اختيار الوجبة المفتوحة حاليًا تلقائيًا.</p>
       <select id="mealSelect" disabled></select>
       <div class="camera">
-        <video id="video" playsinline webkit-playsinline autoplay muted></video>
+        <video id="video" playsinline muted></video>
         <div id="cameraMsg">جاري التحقق من موعد الوجبة...</div>
       </div>
       <div class="actions">
-        <button id="startCamera">تشغيل الكاميرا المباشرة</button>
-        <label id="nativeCamLabel" class="filebtn cam-fallback">
-          📷 تصوير QR بالكاميرا (للـ APK)
-          <input type="file" id="nativeCameraInput" accept="image/*" capture="environment">
-        </label>
+        <button id="startCamera">تشغيل الكاميرا</button>
         <button id="stopCamera" class="secondary">إيقاف</button>
       </div>
       <div id="scanResult" class="notice">بانتظار موعد وجبة مفتوحة.</div>
@@ -547,26 +548,36 @@ center { font-size: 14px; color: white; }
       <p>يُسمح بفتح وجبة واحدة فقط في أي وقت. أيام الجمعة والسبت: الفطار (09:00–10:00) والغداء (14:00–15:00) والعشاء (20:00–21:00).</p>
       <div class="meals" id="mealSettings"></div>
 
-      <h2>إعدادات البوت اليدوي (تيليجرام + واتساب UltraMsg — بدون إرسال تلقائي)</h2>
-      <p class="muted">الإرسال التلقائي معطّل بالكامل؛ يتم الإرسال فقط عند الضغط على أزرار الإرسال اليدوية. في أيام <b>الأحد – الأربعاء</b> يعرض الغياب، وفي أيام <b>الخميس – السبت</b> يعرض الحضور.</p>
+      <h2>إعدادات البوت التلقائي (تيليجرام + واتساب UltraMsg)</h2>
+      <p class="muted">يرسل البوت الرسالة الإجمالية تلقائيًا بعد انتهاء وقت وجبة <b>العشاء</b> فقط: في أيام <b>الخميس – السبت</b> يرسل عدد الحضور في الفطار والغداء والعشاء، وفي باقي الأيام يرسل عدد الغياب في الفطار والغداء والعشاء.</p>
 
       <div class="bot-grid">
+        <!-- إعدادات تيليجرام -->
         <div class="bot-box">
-          <h3>🤖 بوت تيليجرام (إرسال يدوي)</h3>
+          <h3>🤖 بوت تيليجرام (مجاني وتلقائي)</h3>
           <label>توكن البوت (Bot Token من @BotFather)</label>
           <input id="tgTokenInput" placeholder="123456789:ABCdefGHI..." dir="ltr">
           <label>معرّف المحادثة أو الجروب (Chat ID)</label>
           <input id="tgChatIdInput" placeholder="-1001234567890 أو 123456789" dir="ltr">
+          <label class="check-row">
+            <input type="checkbox" id="tgEnabledToggle">
+            <span>تفعيل الإرسال التلقائي لتيليجرام</span>
+          </label>
         </div>
 
+        <!-- إعدادات واتساب -->
         <div class="bot-box">
-          <h3>💬 بوت واتساب (UltraMsg — إرسال يدوي)</h3>
+          <h3>💬 بوت واتساب (UltraMsg تلقائي)</h3>
           <label>رقم الواتساب المستلم (بالكود الدولي)</label>
           <input id="waPhoneInput" placeholder="201041270325" inputmode="tel" dir="ltr">
           <label>Instance ID من UltraMsg</label>
           <input id="waPhoneIdInput" placeholder="instance198485" dir="ltr">
           <label>Token من UltraMsg</label>
           <input id="waApiTokenInput" placeholder="31bx0dgylxzax07j" dir="ltr">
+          <label class="check-row">
+            <input type="checkbox" id="waAutoSendToggle">
+            <span>تفعيل الإرسال التلقائي لواتساب عبر UltraMsg</span>
+          </label>
         </div>
       </div>
 
@@ -577,7 +588,7 @@ center { font-size: 14px; color: white; }
         <button id="sendWaDinnerNow" class="secondary">ارسال كشف الغياب العشاء</button>
         <button id="sendCountsAllMealsNow" class="secondary">ارسال العدد في كل الوجبات</button>
       </div>
-      <div id="waSettingsMsg" class="notice">الإرسال التلقائي معطّل — إعدادات UltraMsg جاهزة للإرسال اليدوي (instance198485 → 201041270325).</div>
+      <div id="waSettingsMsg" class="notice">إعدادات UltraMsg جاهزة (instance198485 → 201041270325).</div>
 
       <h2>إعدادات السحابة الخاصة (Firebase)</h2>
       <p class="muted">المزامنة اللحظية المباشرة مفعّلة لنقل أي تعديل فورًا بين جميع الأجهزة.</p>
@@ -625,7 +636,9 @@ const DEFAULT_CLOUD_URL = "https://zaki-3e902-default-rtdb.europe-west1.firebase
 const STORAGE_KEY = 'atomers_cloud_url_v2';
 const PIN_CACHE_KEY = 'atomers_cached_pin_v2';
 const DESIGNER_PIN_CACHE_KEY = 'atomers_cached_designer_pin_v2';
+const WA_SENT_LOG_KEY = 'atomers_wa_sent_log_v1';
 
+// إعدادات UltraMsg الافتراضية المطلوبة
 const ULTRAMSG_DEFAULTS = {
   instanceId: 'instance198485',
   token: '31bx0dgylxzax07j',
@@ -640,7 +653,7 @@ const defaults = {
   designerPin: '9999',
   forcedOpenMeal: null,
   telegram: {
-    enabled: false,
+    enabled: true,
     botToken: '',
     chatId: ''
   },
@@ -648,7 +661,7 @@ const defaults = {
     phone: ULTRAMSG_DEFAULTS.to,
     apiToken: ULTRAMSG_DEFAULTS.token,
     phoneNumberId: ULTRAMSG_DEFAULTS.instanceId,
-    autoSendOnEnd: false
+    autoSendOnEnd: true
   },
   times: {
     breakfast: { name: 'الفطار', start: '06:30', end: '07:30' },
@@ -764,7 +777,7 @@ function normalizeState(raw) {
   }
 
   const cleanTg = {
-    enabled: false,
+    enabled: raw?.telegram?.enabled !== undefined ? Boolean(raw.telegram.enabled) : true,
     botToken: raw?.telegram?.botToken ? String(raw.telegram.botToken).trim() : '',
     chatId: raw?.telegram?.chatId ? String(raw.telegram.chatId).trim() : ''
   };
@@ -773,7 +786,7 @@ function normalizeState(raw) {
     phone: raw?.whatsapp?.phone ? String(raw.whatsapp.phone).replace(/[^\d]/g, '') : ULTRAMSG_DEFAULTS.to,
     apiToken: raw?.whatsapp?.apiToken ? String(raw.whatsapp.apiToken).trim() : ULTRAMSG_DEFAULTS.token,
     phoneNumberId: raw?.whatsapp?.phoneNumberId ? String(raw.whatsapp.phoneNumberId).trim() : ULTRAMSG_DEFAULTS.instanceId,
-    autoSendOnEnd: false
+    autoSendOnEnd: raw?.whatsapp?.autoSendOnEnd !== undefined ? Boolean(raw.whatsapp.autoSendOnEnd) : true
   };
 
   return {
@@ -971,14 +984,23 @@ function day() {
 function stamp() { return new Date().toISOString(); }
 function timeNow() { return new Date().toTimeString().slice(0, 5); }
 
+// يوم الأسبوع بتوقيت القاهرة (0 = الأحد ... 3 = الأربعاء، 4 = الخميس، 5 = الجمعة، 6 = السبت)
 function getCairoDayOfWeek() {
   const cairoNow = new Date(new Date().toLocaleString('en-US', { timeZone: ULTRAMSG_DEFAULTS.timeZone }));
   return cairoNow.getDay();
 }
 
+// الخميس (4) والجمعة (5) والسبت (6) بتوقيت القاهرة: يُرسل الحضور ويكون الإجمالي عدد الحضور
 function isThuFriOrSatCairo() {
   const w = getCairoDayOfWeek();
   return w === 4 || w === 5 || w === 6;
+}
+
+function getCairoTimeHHMM() {
+  const cairoNow = new Date(new Date().toLocaleString('en-US', { timeZone: ULTRAMSG_DEFAULTS.timeZone }));
+  const hh = String(cairoNow.getHours()).padStart(2, '0');
+  const mm = String(cairoNow.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
 }
 
 function isFriOrSat() {
@@ -1027,6 +1049,7 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+/* ===== منطق البوت والإرسال التلقائي عبر UltraMsg ===== */
 function buildMealReportMessage(mealKey, targetDay = day(), customLabel = '') {
   const rowsForDay = attendanceArray().filter(x => x.day === targetDay);
   const sendPresentMode = isThuFriOrSatCairo();
@@ -1075,28 +1098,36 @@ function buildAllMealsCountsMessage(targetDay = day()) {
   const sendPresentMode = isThuFriOrSatCairo();
 
   if (sendPresentMode) {
+    let totalPresentAllMeals = 0;
     let lines = '';
     for (const k of mealKeys) {
       const presentCount = mealTodayCount(k, rowsForDay);
-      lines += `• ${mealName(k)}: حضور (${presentCount})\n`;
+      totalPresentAllMeals += presentCount;
+      lines += `• ${mealName(k)}: ${presentCount}\n`;
     }
 
     let msg = `⚛️ ATOMERS — El Dabaa Nuclear School\n`;
-    msg += `📊 تقرير أعداد الحضور في كل الوجبات\n`;
-    msg += `📅 التاريخ: ${targetDay}\n\n`;
+    msg += `📊 إجمالي عدد الحضور في كل الوجبات\n`;
+    msg += `📅 التاريخ: ${targetDay}\n`;
+    msg += `✅ إجمالي الحضور: ${totalPresentAllMeals}\n\n`;
     msg += lines;
     return msg.trim();
   }
 
-  let msg = `⚛️ ATOMERS — El Dabaa Nuclear School\n`;
-  msg += `📊 تقرير أعداد الحضور والغياب في كل الوجبات\n`;
-  msg += `📅 التاريخ: ${targetDay}\n\n`;
-
+  let totalAbsentAllMeals = 0;
+  let lines = '';
   for (const k of mealKeys) {
     const presentCount = mealTodayCount(k, rowsForDay);
     const absentCount = Math.max(0, totalStudents - presentCount);
-    msg += `• ${mealName(k)}: حضور (${presentCount}) | غياب (${absentCount})\n`;
+    totalAbsentAllMeals += absentCount;
+    lines += `• ${mealName(k)}: ${absentCount}\n`;
   }
+
+  let msg = `⚛️ ATOMERS — El Dabaa Nuclear School\n`;
+  msg += `📊 إجمالي عدد الغياب في كل الوجبات\n`;
+  msg += `📅 التاريخ: ${targetDay}\n`;
+  msg += `❌ إجمالي الغياب: ${totalAbsentAllMeals}\n\n`;
+  msg += lines;
 
   return msg.trim();
 }
@@ -1146,10 +1177,22 @@ async function sendUltraMsgDirect(messageText, targetPhone = getManualWhatsappPh
   }
 }
 
+function getWaSentLog() {
+  try { return JSON.parse(localStorage.getItem(WA_SENT_LOG_KEY) || '{}'); } catch { return {}; }
+}
+function markWaSent(slotKey, targetDay = day()) {
+  const log = getWaSentLog();
+  log[`${targetDay}_${slotKey}`] = true;
+  localStorage.setItem(WA_SENT_LOG_KEY, JSON.stringify(log));
+}
+function isWaSent(slotKey, targetDay = day()) {
+  return Boolean(getWaSentLog()[`${targetDay}_${slotKey}`]);
+}
+
 async function sendDirectTelegramFromClient(text) {
-  const token = (state.telegram?.botToken || '').trim();
-  const chatId = (state.telegram?.chatId || '').trim();
-  if (!token || !chatId) return false;
+  const token = state.telegram?.botToken;
+  const chatId = state.telegram?.chatId;
+  if (!state.telegram?.enabled || !token || !chatId) return false;
   try {
     const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
       method: 'POST',
@@ -1162,7 +1205,7 @@ async function sendDirectTelegramFromClient(text) {
   }
 }
 
-async function triggerMealReportBots(mealKey, customLabel = '') {
+async function triggerMealReportBots(mealKey, isAuto = false, customLabel = '') {
   if (!state.times?.[mealKey]) return;
 
   const targetDay = day();
@@ -1171,36 +1214,65 @@ async function triggerMealReportBots(mealKey, customLabel = '') {
   const messageText = buildMealReportMessage(mealKey, targetDay, resolvedLabel);
   const cleanPhone = getManualWhatsappPhone();
 
-  const ultraResult = await sendUltraMsgDirect(messageText, cleanPhone);
+  const shouldSendUltraMsg = !isAuto || (state.whatsapp?.autoSendOnEnd !== false);
+  const ultraResult = shouldSendUltraMsg
+    ? await sendUltraMsgDirect(messageText, cleanPhone)
+    : { ok: false, skipped: true };
+
   const tgSent = await sendDirectTelegramFromClient(messageText);
 
   if (ultraResult.ok && tgSent) {
-    setWaStatus(`تم الإرسال يدويًا عبر UltraMsg إلى ${cleanPhone} ولبوت تيليجرام بنجاح.`, 'good');
+    setWaStatus(`تم الإرسال عبر UltraMsg إلى ${cleanPhone} ولبوت تيليجرام بنجاح.`, 'good');
   } else if (ultraResult.ok) {
-    setWaStatus(`تم إرسال (${resolvedLabel}) يدويًا عبر UltraMsg إلى ${cleanPhone} بنجاح.`, 'good');
+    setWaStatus(`تم إرسال (${resolvedLabel}) عبر UltraMsg إلى ${cleanPhone} بنجاح.`, 'good');
   } else if (tgSent) {
-    setWaStatus(`تم إرسال (${resolvedLabel}) يدويًا إلى بوت تيليجرام بنجاح.`, 'good');
-  } else {
+    setWaStatus(`تم إرسال (${resolvedLabel}) إلى بوت تيليجرام بنجاح.`, 'good');
+  } else if (!isAuto) {
     setWaStatus(`تعذر الإرسال عبر UltraMsg (${ultraResult.error || ultraResult.body || 'تحقق من حالة Instance'}).`, 'bad');
   }
 }
 
-async function triggerAllMealsCountsBot() {
+async function triggerAllMealsCountsBot(isAuto = false) {
   const targetDay = day();
   const messageText = buildAllMealsCountsMessage(targetDay);
   const cleanPhone = getManualWhatsappPhone();
 
-  const ultraResult = await sendUltraMsgDirect(messageText, cleanPhone);
+  const shouldSendUltraMsg = !isAuto || (state.whatsapp?.autoSendOnEnd !== false);
+  const ultraResult = shouldSendUltraMsg
+    ? await sendUltraMsgDirect(messageText, cleanPhone)
+    : { ok: false, skipped: true };
+
   const tgSent = await sendDirectTelegramFromClient(messageText);
 
   if (ultraResult.ok && tgSent) {
-    setWaStatus(`تم إرسال الرسالة الإجمالية يدويًا عبر UltraMsg إلى ${cleanPhone} وتيليجرام بنجاح.`, 'good');
+    setWaStatus(`تم إرسال الرسالة الإجمالية عبر UltraMsg إلى ${cleanPhone} وتيليجرام بنجاح.`, 'good');
   } else if (ultraResult.ok) {
-    setWaStatus(`تم إرسال الرسالة الإجمالية يدويًا عبر UltraMsg إلى ${cleanPhone} بنجاح.`, 'good');
+    setWaStatus(`تم إرسال الرسالة الإجمالية عبر UltraMsg إلى ${cleanPhone} بنجاح.`, 'good');
   } else if (tgSent) {
-    setWaStatus('تم إرسال الرسالة الإجمالية يدويًا إلى بوت تيليجرام بنجاح.', 'good');
-  } else {
+    setWaStatus('تم إرسال الرسالة الإجمالية إلى بوت تيليجرام بنجاح.', 'good');
+  } else if (!isAuto) {
     setWaStatus(`تعذر الإرسال عبر UltraMsg (${ultraResult.error || ultraResult.body || 'تحقق من حالة Instance'}).`, 'bad');
+  }
+}
+
+function checkMealEndForBots() {
+  if (state.forcedOpenMeal) return;
+
+  const hasTg = state.telegram?.enabled && state.telegram?.botToken && state.telegram?.chatId;
+  const hasWa = state.whatsapp?.autoSendOnEnd !== false && getManualWhatsappPhone();
+  if (!hasTg && !hasWa) return;
+
+  const dinnerSched = getEffectiveSchedule('dinner');
+  if (!dinnerSched?.end) return;
+
+  const nowCairo = getCairoTimeHHMM();
+  const todayStr = day();
+  const countsSlotKey = 'all_meals_counts_after_dinner';
+
+  // إرسال الرسالة الإجمالية تلقائيًا فقط بعد انتهاء وقت وجبة العشاء
+  if (nowCairo > dinnerSched.end && !isWaSent(countsSlotKey, todayStr)) {
+    markWaSent(countsSlotKey, todayStr);
+    triggerAllMealsCountsBot(true);
   }
 }
 
@@ -1312,6 +1384,7 @@ $('loginBtn').onclick = async () => {
       lastOpenKeySnapshot = nowOpen;
       render();
     }
+    checkMealEndForBots();
   }, 1000);
 };
 
@@ -1580,17 +1653,19 @@ function renderSettings() {
 
   if ($('tgTokenInput') && document.activeElement !== $('tgTokenInput')) $('tgTokenInput').value = state.telegram?.botToken || '';
   if ($('tgChatIdInput') && document.activeElement !== $('tgChatIdInput')) $('tgChatIdInput').value = state.telegram?.chatId || '';
+  if ($('tgEnabledToggle') && document.activeElement !== $('tgEnabledToggle')) $('tgEnabledToggle').checked = state.telegram?.enabled !== false;
 
   if ($('waPhoneInput') && document.activeElement !== $('waPhoneInput')) $('waPhoneInput').value = getManualWhatsappPhone();
   if ($('waApiTokenInput') && document.activeElement !== $('waApiTokenInput')) $('waApiTokenInput').value = getUltraMsgToken();
   if ($('waPhoneIdInput') && document.activeElement !== $('waPhoneIdInput')) $('waPhoneIdInput').value = getUltraMsgInstanceId();
+  if ($('waAutoSendToggle') && document.activeElement !== $('waAutoSendToggle')) $('waAutoSendToggle').checked = state.whatsapp?.autoSendOnEnd !== false;
 
   if ($('cloudUrl') && document.activeElement !== $('cloudUrl')) $('cloudUrl').value = getCloudUrl();
 }
 
 $('saveBotSettings').onclick = async () => {
   state.telegram = {
-    enabled: false,
+    enabled: $('tgEnabledToggle').checked,
     botToken: ($('tgTokenInput').value || '').trim(),
     chatId: ($('tgChatIdInput').value || '').trim()
   };
@@ -1598,7 +1673,7 @@ $('saveBotSettings').onclick = async () => {
     phone: ($('waPhoneInput').value || '').replace(/[^\d]/g, '') || ULTRAMSG_DEFAULTS.to,
     apiToken: ($('waApiTokenInput').value || '').trim() || ULTRAMSG_DEFAULTS.token,
     phoneNumberId: ($('waPhoneIdInput').value || '').trim() || ULTRAMSG_DEFAULTS.instanceId,
-    autoSendOnEnd: false
+    autoSendOnEnd: $('waAutoSendToggle').checked
   };
   lastRenderedSignature = JSON.stringify(state);
   if (isCloudConfigured()) {
@@ -1607,13 +1682,13 @@ $('saveBotSettings').onclick = async () => {
       cloudPut('atomers_data/whatsapp', state.whatsapp)
     ]).catch(() => {});
   }
-  setWaStatus('تم حفظ إعدادات UltraMsg وتيليجرام في السحابة (الإرسال التلقائي معطّل).', 'good');
+  setWaStatus('تم حفظ إعدادات UltraMsg وتيليجرام في السحابة بنجاح.', 'good');
 };
 
-$('testBotNow').onclick = () => triggerMealReportBots('breakfast');
-$('sendWaLunchNow').onclick = () => triggerMealReportBots('lunch');
-$('sendWaDinnerNow').onclick = () => triggerMealReportBots('dinner');
-$('sendCountsAllMealsNow').onclick = () => triggerAllMealsCountsBot();
+$('testBotNow').onclick = () => triggerMealReportBots('breakfast', false);
+$('sendWaLunchNow').onclick = () => triggerMealReportBots('lunch', false);
+$('sendWaDinnerNow').onclick = () => triggerMealReportBots('dinner', false);
+$('sendCountsAllMealsNow').onclick = () => triggerAllMealsCountsBot(false);
 
 $('saveCloudUrl').onclick = async () => {
   const url = $('cloudUrl').value.trim().replace(/\/+$/, '');
@@ -1676,11 +1751,9 @@ function renderMealSelect() {
     sel.disabled = true;
     $('scanStatusHint').textContent = `الوجبة المفتوحة حاليًا: ${mealName(openKey)}`;
     $('startCamera').disabled = false;
-    $('nativeCameraInput').disabled = false;
-    $('nativeCamLabel').classList.remove('disabled-btn');
     $('manualSearch').disabled = false;
     if (!stream) {
-      $('cameraMsg').textContent = 'اضغط "تشغيل الكاميرا المباشرة" أو استخدم زر "تصوير QR بالكاميرا (للـ APK)"';
+      $('cameraMsg').textContent = 'اضغط تشغيل الكاميرا لبدء المسح';
       setNotice(`جاهز للمسح في وجبة ${mealName(openKey)}.`, 'good');
     }
   } else {
@@ -1689,8 +1762,6 @@ function renderMealSelect() {
     sel.disabled = true;
     $('scanStatusHint').textContent = 'التسجيل غير متاح الآن — بانتظار موعد وجبة مفتوحة.';
     $('startCamera').disabled = true;
-    $('nativeCameraInput').disabled = true;
-    $('nativeCamLabel').classList.add('disabled-btn');
     $('manualSearch').disabled = true;
     $('manualResults').innerHTML = '';
     stopCamera();
@@ -1747,20 +1818,6 @@ $('manualSearch').oninput = () => {
   document.querySelectorAll('[data-manual]').forEach(b => b.onclick = () => record(b.dataset.manual, currentOpenMealKey()));
 };
 
-async function processDecodedQrText(raw) {
-  if (!raw) return false;
-  const cleanRaw = String(raw).trim();
-  if (cleanRaw.startsWith('ATOMERS:')) {
-    await record(cleanRaw.slice(8), currentOpenMealKey());
-    return true;
-  } else {
-    setNotice('رمز QR غير تابع لنظام Atomers.', 'bad');
-    showCenterFeedback(false, 'رمز غير صحيح');
-    return false;
-  }
-}
-
-/* ===== تشغيل الكاميرا المباشرة مع تدرج الصلاحيات للـ WebView / APK ===== */
 async function startCamera() {
   const openKey = currentOpenMealKey();
   if (!openKey) {
@@ -1768,42 +1825,9 @@ async function startCamera() {
     showCenterFeedback(false, 'لا توجد وجبة مفتوحة');
     return;
   }
-
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    setNotice('متصفح التطبيق (APK) لا يدعم البث المباشر — استخدم زر "تصوير QR بالكاميرا (للـ APK)" الأخضر بالأسفل.', 'bad');
-    return;
-  }
-
-  stopCamera();
-
-  const constraintsList = [
-    { video: { facingMode: { ideal: 'environment' } }, audio: false },
-    { video: { facingMode: 'environment' }, audio: false },
-    { video: true, audio: false }
-  ];
-
-  let lastErr = null;
-  for (const constraints of constraintsList) {
-    try {
-      stream = await navigator.mediaDevices.getUserMedia(constraints);
-      if (stream) break;
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-
-  if (!stream) {
-    const errDetail = lastErr ? `${lastErr.name || 'Error'}` : 'Blocked';
-    setNotice(`تعذر البث المباشر (${errDetail}) لأن أداة تحويل APK تحظر البث الداخلي — اضغط على الزر الأخضر "تصوير QR بالكاميرا (للـ APK)" وسيعمل فوراً.`, 'bad');
-    showCenterFeedback(false, 'استخدم زر الكاميرا الأخضر');
-    return;
-  }
-
   try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
     const video = $('video');
-    video.setAttribute('playsinline', 'true');
-    video.setAttribute('webkit-playsinline', 'true');
-    video.muted = true;
     video.srcObject = stream;
     video.hidden = false;
     $('cameraMsg').hidden = true;
@@ -1835,7 +1859,8 @@ async function startCamera() {
 
         if (raw) {
           scanBusy = true;
-          await processDecodedQrText(raw);
+          if (raw.startsWith('ATOMERS:')) await record(raw.slice(8), currentOpenMealKey());
+          else { setNotice('رمز QR غير تابع لنظام Atomers.', 'bad'); showCenterFeedback(false, 'رمز غير صحيح'); }
           setTimeout(() => { scanBusy = false; }, 1500);
         }
       }
@@ -1843,79 +1868,10 @@ async function startCamera() {
     }
     loop();
   } catch (e) {
-    stopCamera();
-    setNotice('حدث خطأ في عرض الفيديو — استخدم الزر الأخضر "تصوير QR بالكاميرا (للـ APK)".', 'bad');
+    setNotice('تعذر تشغيل الكاميرا. تأكد من منح الإذن وفتح الموقع عبر رابط HTTPS.', 'bad');
+    showCenterFeedback(false, 'تعذر فتح الكاميرا');
   }
 }
-
-/* ===== قراءة QR من كاميرا الهاتف الأصلية (تعمل في جميع تطبيقات APK) ===== */
-$('nativeCameraInput').onchange = async (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-
-  if (!currentOpenMealKey()) {
-    setNotice('لا توجد وجبة مفتوحة حاليًا.', 'bad');
-    e.target.value = '';
-    return;
-  }
-
-  setNotice('جاري قراءة رمز QR من الصورة...', '');
-
-  try {
-    const imgUrl = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = async () => {
-      try {
-        const canvas = document.createElement('canvas');
-        const maxDim = 1200;
-        let w = img.width;
-        let h = img.height;
-        if (w > maxDim || h > maxDim) {
-          const ratio = Math.min(maxDim / w, maxDim / h);
-          w = Math.round(w * ratio);
-          h = Math.round(h * ratio);
-        }
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(img, 0, 0, w, h);
-
-        let raw = null;
-        if ('BarcodeDetector' in window) {
-          try {
-            const detector = new BarcodeDetector({ formats: ['qr_code'] });
-            const codes = await detector.detect(canvas);
-            if (codes.length) raw = codes[0].rawValue;
-          } catch {}
-        }
-
-        if (!raw && window.jsQR) {
-          const imgData = ctx.getImageData(0, 0, w, h);
-          const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'attemptBoth' });
-          if (code) raw = code.data;
-        }
-
-        if (raw) {
-          await processDecodedQrText(raw);
-        } else {
-          setNotice('لم يتم العثور على رمز QR واضح في الصورة، حاول التقاط الصورة بوضوح أكبر.', 'bad');
-          showCenterFeedback(false, 'QR غير واضح');
-        }
-      } finally {
-        URL.revokeObjectURL(imgUrl);
-      }
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(imgUrl);
-      setNotice('تعذر قراءة الصورة الملتقطة.', 'bad');
-    };
-    img.src = imgUrl;
-  } catch {
-    setNotice('حدث خطأ أثناء معالجة صورة الكاميرا.', 'bad');
-  }
-
-  e.target.value = '';
-};
 
 function stopCamera() {
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
