@@ -136,6 +136,30 @@ main { max-width: 1020px; margin: 0 auto; }
   margin-bottom: 18px;
 }
 
+/* خلفية شفافة ومتناسقة مع ألوان الموقع لصفحة السكن */
+#dorm.dorm-bg-panel {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(56, 229, 125, .38);
+  background:
+    linear-gradient(165deg, rgba(4, 12, 31, .84), rgba(10, 24, 58, .74) 55%, rgba(4, 12, 31, .88)),
+    url("WhatsApp Image 2026-12-18 at 4.13.01 PM_3.jpeg") center / cover no-repeat;
+}
+#dorm.dorm-bg-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(850px 380px at 50% 0%, rgba(30, 91, 255, .20), transparent 70%),
+    radial-gradient(600px 320px at 15% 100%, rgba(37, 211, 102, .12), transparent 65%);
+}
+#dorm.dorm-bg-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
 h1 {
   font-size: 24px; margin-bottom: 8px;
   background: linear-gradient(90deg, var(--gold), #fff 55%, var(--cyan));
@@ -257,8 +281,165 @@ button:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow
 
 small, .muted { color: var(--silver); font-size: 12px; }
 
-#login { max-width: 440px; margin: 50px auto; }
-#login button { width: 100%; margin: 12px 0 4px; letter-spacing: 1px; }
+/* ===== بوابة الأقسام الرئيسية (الصفحة الأولى) ===== */
+#portalHome {
+  max-width: 780px;
+  margin: 28px auto;
+  text-align: center;
+  padding: 28px 24px;
+}
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+.portal-tile {
+  background: linear-gradient(155deg, rgba(255,255,255,.09), rgba(6,16,45,.75));
+  border: 1.5px solid rgba(160,190,255,.28);
+  border-radius: 22px;
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+.portal-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--tile-accent, var(--gold)), transparent);
+}
+.portal-tile:hover {
+  transform: translateY(-5px);
+  border-color: var(--tile-accent, var(--gold));
+  box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 24px rgba(245,184,46,.18);
+  background: linear-gradient(155deg, rgba(30,91,255,.22), rgba(6,16,45,.88));
+}
+.portal-icon-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.18);
+  color: var(--tile-accent, var(--gold));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 8px 20px rgba(0,0,0,.28);
+  transition: transform .22s ease;
+}
+.portal-tile:hover .portal-icon-circle {
+  transform: scale(1.07);
+}
+.portal-tile-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+}
+.portal-tile-sub {
+  font-size: 12.5px;
+  color: var(--silver);
+  line-height: 1.5;
+}
+.portal-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245,184,46,.45);
+  background: rgba(245,184,46,.12);
+  color: var(--gold-soft);
+}
+.portal-badge.open-badge {
+  border-color: rgba(37,211,102,.55);
+  background: rgba(37,211,102,.15);
+  color: #8ef5b5;
+}
+
+/* ===== شاشة الباسورد الخاصة بكل قسم ===== */
+#login { max-width: 440px; margin: 36px auto; }
+#login button#loginBtn { width: 100%; margin: 12px 0 4px; letter-spacing: 1px; }
+.login-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(30,91,255,.14);
+  border: 1px solid rgba(245,184,46,.38);
+}
+.login-section-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(245,184,46,.15);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ===== صفحة الاستفسارات المفتوحة ===== */
+#inquiriesSection {
+  max-width: 720px;
+  margin: 28px auto;
+}
+.inquiries-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+.inquiry-slot-card {
+  background: rgba(6,16,45,.66);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .2s, transform .2s;
+}
+.inquiry-slot-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.inquiry-slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.inquiry-slot-num {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold-soft);
+  background: rgba(245,184,46,.14);
+  border: 1px solid rgba(245,184,46,.4);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.inquiry-phone-box {
+  font-size: 17px;
+  font-weight: 900;
+  color: #fff;
+  direction: ltr;
+  text-align: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.05);
+  border: 1px dashed rgba(185,198,221,.35);
+  letter-spacing: 1px;
+}
 
 .headrow, .actions, .meals, .report-controls {
   display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
@@ -440,8 +621,9 @@ small, .muted { color: var(--silver); font-size: 12px; }
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .travel-rect-counter.dorm-rect-counter {
-  background: linear-gradient(135deg, rgba(37, 211, 102, .20), rgba(30, 91, 255, .26));
+  background: linear-gradient(135deg, rgba(37, 211, 102, .22), rgba(4, 12, 31, .76));
   border-color: #38e57d;
+  backdrop-filter: blur(8px);
 }
 .travel-rect-counter:hover {
   transform: translateY(-2px);
@@ -464,7 +646,8 @@ small, .muted { color: var(--silver); font-size: 12px; }
 
 .counter-detail-panel {
   margin-top: 14px;
-  background: rgba(4, 12, 31, .78);
+  background: rgba(4, 12, 31, .84);
+  backdrop-filter: blur(10px);
   border: 1px solid rgba(245, 184, 46, .42);
   border-radius: 16px;
   padding: 16px;
@@ -747,9 +930,10 @@ video { width: 100%; max-height: 340px; object-fit: cover; }
 #cameraMsg { padding: 20px; text-align: center; color: var(--silver); }
 
 .notice {
-  padding: 14px 16px; background: rgba(30,91,255,.18);
+  padding: 14px 16px; background: rgba(30,91,255,.22);
   border: 1px solid rgba(30,91,255,.45); border-right: 4px solid var(--gold);
   border-radius: 12px; margin: 12px 0; font-size: 14px; color: #fff;
+  backdrop-filter: blur(8px);
 }
 .notice.good { background: rgba(37,211,102,.18); border-color: #25d366; border-right: 4px solid #25d366; color: #9bf7be; }
 .notice.bad { background: rgba(230,57,70,.18); border-color: var(--red); border-right-color: var(--red); color: #ffa5ad; }
@@ -826,11 +1010,13 @@ center { font-size: 14px; color: white; }
   .school-layout { grid-template-columns: 1fr; }
   .grades-sidebar { position: static; }
 }
-@media (max-width: 550px) {
+@media (max-width: 580px) {
   body { padding: 12px; }
   header { padding: 16px; gap: 12px; }
   .header-logo { width: 56px; height: 56px; }
   .panel { padding: 15px; }
+  .portal-grid { grid-template-columns: 1fr; gap: 14px; }
+  .inquiries-grid { grid-template-columns: 1fr; }
   .actions > * { flex: 1; }
   .student-toolbar > * { flex: 1; }
   .classes-row { grid-template-columns: 1fr; }
@@ -878,15 +1064,135 @@ center { font-size: 14px; color: white; }
 </header>
 
 <main>
-  <!-- شاشة الدخول -->
-  <section id="login" class="panel">
-    <h1 dir="ltr">Welcome!</h1>
-    <p>تسجيل الدخول</p>
+  <!-- 1. الصفحة الرئيسية المقسمة (بوابة الأقسام الأربعة) -->
+  <section id="portalHome" class="panel">
+    <h1>مرحباً بك في نظام ATOMERS</h1>
+    <p>اختر القسم المطلوب للمتابعة:</p>
+
+    <div class="portal-grid">
+      <!-- أيقونة 1: المدرسة -->
+      <button type="button" class="portal-tile" data-portal="school" style="--tile-accent:#22d3ee">
+        <div class="portal-icon-circle" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="portal-tile-title">المدرسة</div>
+        <div class="portal-tile-sub">حضور وغياب الطابور المدرسي، السكن، والسفر</div>
+        <span class="portal-badge">🔒 يتطلب باسورد المدرسة</span>
+      </button>
+
+      <!-- أيقونة 2: المطعم -->
+      <button type="button" class="portal-tile" data-portal="admin" style="--tile-accent:#f5b82e">
+        <div class="portal-icon-circle" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+          </svg>
+        </div>
+        <div class="portal-tile-title">المطعم</div>
+        <div class="portal-tile-sub">تسجيل حضور الوجبات (الفطار، الغداء، العشاء) والتقارير</div>
+        <span class="portal-badge">🔒 يتطلب باسورد المطعم</span>
+      </button>
+
+      <!-- أيقونة 3: الإدارة -->
+      <button type="button" class="portal-tile" data-portal="designer" style="--tile-accent:#a78bfa">
+        <div class="portal-icon-circle" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </div>
+        <div class="portal-tile-title">الإدارة</div>
+        <div class="portal-tile-sub">إدارة الطلاب، طباعة QR، إعدادات المواعيد والبوت</div>
+        <span class="portal-badge">🔒 يتطلب باسورد الإدارة</span>
+      </button>
+
+      <!-- أيقونة 4: الاستفسارات -->
+      <button type="button" class="portal-tile" data-portal="inquiries" style="--tile-accent:#25d366">
+        <div class="portal-icon-circle" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div class="portal-tile-title">الاستفسارات</div>
+        <div class="portal-tile-sub">أرقام التواصل المباشر والدعم الفني للمشرفين والطلاب</div>
+        <span class="portal-badge open-badge">✓ مفتوح بدون باسورد</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. شاشة الدخول المخصصة للقسم المختار -->
+  <section id="login" class="panel" hidden>
+    <div class="headrow">
+      <h1 dir="ltr" style="margin:0">Welcome!</h1>
+      <button type="button" id="backToPortalFromLogin" class="secondary" style="padding:7px 12px;font-size:12px">رجوع للأقسام ↪</button>
+    </div>
+
+    <div class="login-section-header">
+      <div class="login-section-icon" id="loginSelectedIcon">🔒</div>
+      <div>
+        <strong id="loginSelectedTitle" style="font-size:16px;color:var(--gold);display:block">تسجيل الدخول</strong>
+        <small id="loginSelectedHint" class="muted">أدخل الباسورد المخصص لهذا القسم</small>
+      </div>
+    </div>
+
     <input id="pin" type="password" inputmode="numeric" placeholder="أدخل الباسورد">
     <button id="loginBtn">ENTER</button>
   </section>
 
-  <!-- التطبيق الرئيسي -->
+  <!-- 3. صفحة الاستفسارات (مفتوحة بدون باسورد وتحتوي على 4 أماكن للأرقام) -->
+  <section id="inquiriesSection" class="panel" hidden>
+    <div class="headrow">
+      <div>
+        <h1>الاستفسارات والتواصل</h1>
+        <p>أرقام التواصل المباشر الخاصة بالمدرسة والإشراف:</p>
+      </div>
+      <button type="button" id="backToPortalFromInquiries" class="secondary">رجوع للرئيسية ↪</button>
+    </div>
+
+    <div class="inquiries-grid">
+      <div class="inquiry-slot-card">
+        <div class="inquiry-slot-top">
+          <span class="inquiry-slot-num">📞 رقم التواصل 1</span>
+          <span class="muted">إشراف المدرسة</span>
+        </div>
+        <div class="inquiry-phone-box" id="inquiryPhone1">— يُضاف الرقم هنا —</div>
+      </div>
+
+      <div class="inquiry-slot-card">
+        <div class="inquiry-slot-top">
+          <span class="inquiry-slot-num">📞 رقم التواصل 2</span>
+          <span class="muted">إشراف السكن</span>
+        </div>
+        <div class="inquiry-phone-box" id="inquiryPhone2">— يُضاف الرقم هنا —</div>
+      </div>
+
+      <div class="inquiry-slot-card">
+        <div class="inquiry-slot-top">
+          <span class="inquiry-slot-num">📞 رقم التواصل 3</span>
+          <span class="muted">إشراف المطعم</span>
+        </div>
+        <div class="inquiry-phone-box" id="inquiryPhone3">— يُضاف الرقم هنا —</div>
+      </div>
+
+      <div class="inquiry-slot-card">
+        <div class="inquiry-slot-top">
+          <span class="inquiry-slot-num">📞 رقم التواصل 4</span>
+          <span class="muted">الدعم الفني (ATOMERS)</span>
+        </div>
+        <div class="inquiry-phone-box" id="inquiryPhone4">— يُضاف الرقم هنا —</div>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:16px">
+      💡 لإضافة الأرقام لاحقًا: ابحث في الكود عن <code>inquiryPhone1</code> إلى <code>inquiryPhone4</code> واستبدل النص برقم الهاتف المطلوب.
+    </div>
+  </section>
+
+  <!-- 4. التطبيق الرئيسي -->
   <div id="app" hidden>
     <div class="headrow" style="margin-bottom:12px">
       <div class="menu-dropdown-wrap" id="menuDropdownWrap">
@@ -900,7 +1206,7 @@ center { font-size: 14px; color: white; }
         </button>
         <div id="navDropdownMenu" class="nav-dropdown-menu" hidden></div>
       </div>
-      <button id="logoutBtn" class="secondary" style="padding:10px 14px;font-size:12px">خروج ↩</button>
+      <button id="logoutBtn" class="secondary" style="padding:10px 14px;font-size:12px">خروج للرئيسية ↩</button>
     </div>
 
     <!-- صفحة المطعم -->
@@ -1012,8 +1318,8 @@ center { font-size: 14px; color: white; }
       </div>
     </section>
 
-    <!-- صفحة السكن -->
-    <section id="dorm" class="panel page" hidden>
+    <!-- صفحة السكن (مع خلفية مبنى السكن الشفافة المتناسقة مع الألوان) -->
+    <section id="dorm" class="panel page dorm-bg-panel" hidden>
       <div class="headrow">
         <div>
           <h1>السكن — إجمالي الطلاب</h1>
@@ -1231,17 +1537,17 @@ center { font-size: 14px; color: white; }
       <div id="cloudMessage" class="notice">المزامنة اللحظية المباشرة نشطة.</div>
 
       <h2>الأمان والنسخ الاحتياطي</h2>
-      <label>تغيير باسورد المسؤول (يفتح المطعم و مسح QR — الافتراضي 7890)</label>
-      <input id="newPin" type="password" inputmode="numeric" placeholder="باسورد جديد للمسؤول (7890)">
-      <button id="savePin">حفظ باسورد المسؤول</button>
+      <label>تغيير باسورد المطعم (يفتح المطعم و مسح QR — الافتراضي 7890)</label>
+      <input id="newPin" type="password" inputmode="numeric" placeholder="باسورد جديد للمطعم (7890)">
+      <button id="savePin">حفظ باسورد المطعم</button>
 
       <label style="margin-top:14px;display:block">تغيير باسورد المدرسة (يفتح المدرسة، السكن، السفر، و مسح QR — الافتراضي 5555)</label>
       <input id="newSchoolPin" type="password" inputmode="numeric" placeholder="باسورد جديد للمدرسة (5555)">
       <button id="saveSchoolPin" class="secondary">حفظ باسورد المدرسة</button>
 
-      <label style="margin-top:14px;display:block">تغيير باسورد المصممين (يفتح الطلاب و الإعدادات — الافتراضي 1011)</label>
-      <input id="newDesignerPin" type="password" inputmode="numeric" placeholder="باسورد جديد للمصممين (1011)">
-      <button id="saveDesignerPin" class="secondary">حفظ باسورد المصممين</button>
+      <label style="margin-top:14px;display:block">تغيير باسورد الإدارة / المصممين (يفتح الطلاب و الإعدادات — الافتراضي 1011)</label>
+      <input id="newDesignerPin" type="password" inputmode="numeric" placeholder="باسورد جديد للإدارة (1011)">
+      <button id="saveDesignerPin" class="secondary">حفظ باسورد الإدارة</button>
 
       <div class="actions" style="margin-top:14px">
         <button id="backup" class="secondary">تنزيل نسخة احتياطية JSON</button>
@@ -1351,6 +1657,7 @@ let state = structuredClone(defaults);
 let stream = null, scanBusy = false, feedbackTimer = null;
 let cloudStream = null, reconnectTimer = null, scheduleWatchTimer = null, instantPollTimer = null;
 let role = null;
+let selectedPortalTarget = null;
 let lastRenderedSignature = '';
 let lastOpenSlotSnapshot = null;
 let activeCounterMealKey = null;
@@ -1361,11 +1668,70 @@ let selectedClassId = null;
 let isTravelersListOpen = false;
 let isDormListOpen = false;
 
-/* وضع رصد الهروب المباشر */
 let isEscapeAuditActive = false;
 let escapeAuditScannedIds = new Set();
 
 const $ = id => document.getElementById(id);
+
+const PORTAL_META = {
+  school: {
+    title: 'قسم المدرسة — حضور وغياب الطابور والسكن',
+    hint: 'أدخل باسورد المدرسة المخصص للدخول',
+    icon: '🏫'
+  },
+  admin: {
+    title: 'قسم المطعم — تسجيل الوجبات والتقارير',
+    hint: 'أدخل باسورد المطعم المخصص للدخول',
+    icon: '🍽️'
+  },
+  designer: {
+    title: 'قسم الإدارة — الطلاب والإعدادات',
+    hint: 'أدخل باسورد الإدارة المخصص للدخول',
+    icon: '⚙️'
+  }
+};
+
+function showPortalHome() {
+  selectedPortalTarget = null;
+  $('portalHome').hidden = false;
+  $('login').hidden = true;
+  $('inquiriesSection').hidden = true;
+  $('app').hidden = true;
+  $('pin').value = '';
+}
+
+function openPortalSection(target) {
+  if (target === 'inquiries') {
+    $('portalHome').hidden = true;
+    $('login').hidden = true;
+    $('app').hidden = true;
+    $('inquiriesSection').hidden = false;
+    return;
+  }
+
+  selectedPortalTarget = target;
+  const meta = PORTAL_META[target] || PORTAL_META.school;
+  $('loginSelectedTitle').textContent = meta.title;
+  $('loginSelectedHint').textContent = meta.hint;
+  $('loginSelectedIcon').textContent = meta.icon;
+  $('pin').value = '';
+
+  $('portalHome').hidden = true;
+  $('inquiriesSection').hidden = true;
+  $('app').hidden = true;
+  $('login').hidden = false;
+  setTimeout(() => $('pin').focus(), 80);
+}
+
+document.querySelectorAll('[data-portal]').forEach(btn => {
+  btn.onclick = () => openPortalSection(btn.dataset.portal);
+});
+
+$('backToPortalFromLogin').onclick = showPortalHome;
+$('backToPortalFromInquiries').onclick = showPortalHome;
+$('pin').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') $('loginBtn').click();
+});
 
 function showCenterFeedback(isOk, text) {
   const wrap = $('centerFeedback');
@@ -2245,9 +2611,7 @@ $('logoutBtn').onclick = () => {
   isDormListOpen = false;
   isEscapeAuditActive = false;
   escapeAuditScannedIds.clear();
-  $('pin').value = '';
-  $('app').hidden = true;
-  $('login').hidden = false;
+  showPortalHome();
 };
 
 $('loginBtn').onclick = async () => {
@@ -2268,20 +2632,35 @@ $('loginBtn').onclick = async () => {
   $('loginBtn').textContent = 'ENTER';
 
   let startTab = 'dashboard';
-  if (entered === state.designerPin || entered === '1011') {
-    role = 'designer';
-    startTab = 'students';
-  } else if (entered === state.schoolPin || entered === '5555') {
-    role = 'school';
-    startTab = 'comprehensive';
-  } else if (entered === state.pin || entered === '7890') {
-    role = 'admin';
-    startTab = 'dashboard';
+
+  if (selectedPortalTarget === 'school') {
+    if (entered === state.schoolPin || entered === '5555') {
+      role = 'school';
+      startTab = 'comprehensive';
+    } else {
+      return alert('الباسورد غير صحيح — هذا القسم مخصص لبوابة المدرسة فقط');
+    }
+  } else if (selectedPortalTarget === 'admin') {
+    if (entered === state.pin || entered === '7890') {
+      role = 'admin';
+      startTab = 'dashboard';
+    } else {
+      return alert('الباسورد غير صحيح — هذا القسم مخصص لبوابة المطعم فقط');
+    }
+  } else if (selectedPortalTarget === 'designer') {
+    if (entered === state.designerPin || entered === '1011') {
+      role = 'designer';
+      startTab = 'students';
+    } else {
+      return alert('الباسورد غير صحيح — هذا القسم مخصص لبوابة الإدارة فقط');
+    }
   } else {
-    return alert('الباسورد غير صحيح');
+    return showPortalHome();
   }
 
   $('login').hidden = true;
+  $('portalHome').hidden = true;
+  $('inquiriesSection').hidden = true;
   $('app').hidden = false;
   $('reportDate').value = day();
   lastOpenSlotSnapshot = currentOpenSlotKey();
@@ -2439,7 +2818,6 @@ async function toggleManualSchoolQueue() {
 
 $('schoolManualQueueBtn').onclick = toggleManualSchoolQueue;
 
-/* ===== منطق زر "رصد الهروب" و"انتهاء الرصد" ===== */
 function startEscapeAuditMode() {
   isEscapeAuditActive = true;
   escapeAuditScannedIds = new Set();
@@ -2512,7 +2890,6 @@ async function finishEscapeAuditMode() {
 $('schoolEscapeAuditBtn').onclick = startEscapeAuditMode;
 $('finishEscapeAuditBtn').onclick = finishEscapeAuditMode;
 
-/* تصدير Excel في صفحة المدرسة */
 function getSchoolReportBuckets() {
   const presentSet = schoolPresentIdsForToday();
   const present = [], runaway = [], home = [], pending = [];
@@ -2870,7 +3247,6 @@ function renderComprehensive() {
   });
 }
 
-/* ===== صفحة السكن المستقلة (عدد السكن بصيغة العدد/الاجمالي) ===== */
 function renderDormPage() {
   const all = studentsArray();
   const dormStudents = all;
@@ -2985,7 +3361,6 @@ $('dormRectCounter').onclick = () => {
 };
 $('dormListSearchInput').oninput = () => renderDormPage();
 
-/* ===== صفحة السفر المستقلة ===== */
 function renderTravelPage() {
   const all = studentsArray();
   const travelers = all.filter(s => isStudentMarkedTraveler(s));
@@ -3524,7 +3899,6 @@ $('sendWaLunchNow').onclick = () => triggerMealReportBots('lunch', false);
 $('sendWaDinnerNow').onclick = () => triggerMealReportBots('dinner', false);
 $('sendCountsAllMealsNow').onclick = () => triggerAllMealsCountsBot(false);
 
-/* إرسال كشف المدرسة واتساب في صفحة الإعدادات */
 $('sendSchoolWhatsappNow').onclick = async () => {
   setWaStatus('جاري إرسال كشف المدرسة عبر واتساب...');
   const waRes = await sendUltraMsgDirect(buildSchoolReportMessage(), getManualWhatsappPhone());
@@ -3548,29 +3922,29 @@ $('pushToCloud').onclick = pushAllToCloud;
 
 $('savePin').onclick = async () => {
   const p = $('newPin').value.trim();
-  if (p.length < 4) return alert('اجعل باسورد المسؤول 4 أرقام أو أكثر');
+  if (p.length < 4) return alert('اجعل باسورد المطعم 4 أرقام أو أكثر');
   state.pin = p;
   localStorage.setItem(PIN_CACHE_KEY, p);
   $('newPin').value = '';
   if (isCloudConfigured()) await cloudPut('atomers_data/pin', p).catch(() => {});
-  alert('تم تغيير باسورد المسؤول وتحديثه في السحابة');
+  alert('تم تغيير باسورد المطعم وتحديثه في السحابة');
 };
 
 $('saveDesignerPin').onclick = async () => {
   const dp = $('newDesignerPin').value.trim();
-  if (dp.length < 4) return alert('اجعل باسورد المصممين 4 أرقام أو أكثر');
-  if (dp === state.pin || dp === state.schoolPin) return alert('يفضل أن يختلف باسورد المصممين عن باقي الباسوردات');
+  if (dp.length < 4) return alert('اجعل باسورد الإدارة 4 أرقام أو أكثر');
+  if (dp === state.pin || dp === state.schoolPin) return alert('يفضل أن يختلف باسورد الإدارة عن باقي الباسوردات');
   state.designerPin = dp;
   localStorage.setItem(DESIGNER_PIN_CACHE_KEY, dp);
   $('newDesignerPin').value = '';
   if (isCloudConfigured()) await cloudPut('atomers_data/designerPin', dp).catch(() => {});
-  alert('تم تغيير باسورد المصممين وتحديثه في السحابة');
+  alert('تم تغيير باسورد الإدارة وتحديثه في السحابة');
 };
 
 $('saveSchoolPin').onclick = async () => {
   const sp = $('newSchoolPin').value.trim();
   if (sp.length < 4) return alert('اجعل باسورد المدرسة 4 أرقام أو أكثر');
-  if (sp === state.pin || sp === state.designerPin) return alert('يفضل أن يكون باسورد المدرسة مختلفًا عن باسورد المسؤول والمصممين');
+  if (sp === state.pin || sp === state.designerPin) return alert('يفضل أن يكون باسورد المدرسة مختلفًا عن باسورد المطعم والإدارة');
   state.schoolPin = sp;
   localStorage.setItem(SCHOOL_PIN_CACHE_KEY, sp);
   $('newSchoolPin').value = '';
@@ -3599,7 +3973,6 @@ $('restore').onchange = async e => {
   e.target.value = '';
 };
 
-/* ===== مسح QR الموحد (زر "انتهاء الرصد" ظاهر ومفعّل فقط عند الضغط على "رصد الهروب") ===== */
 function renderMealSelect() {
   const sel = $('mealSelect');
   const openSlot = currentOpenSlotKey();
