@@ -136,7 +136,6 @@ main { max-width: 1020px; margin: 0 auto; }
   margin-bottom: 18px;
 }
 
-/* خلفية شفافة ومتناسقة مع ألوان الموقع لصفحة السكن */
 #dorm.dorm-bg-panel {
   position: relative;
   overflow: hidden;
@@ -281,7 +280,6 @@ button:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow
 
 small, .muted { color: var(--silver); font-size: 12px; }
 
-/* ===== بوابة الأقسام الرئيسية (الصفحة الأولى) ===== */
 #portalHome {
   max-width: 780px;
   margin: 28px auto;
@@ -363,7 +361,6 @@ small, .muted { color: var(--silver); font-size: 12px; }
   color: #8ef5b5;
 }
 
-/* ===== شاشة الباسورد الخاصة بكل قسم ===== */
 #login { max-width: 440px; margin: 36px auto; }
 #login button#loginBtn { width: 100%; margin: 12px 0 4px; letter-spacing: 1px; }
 .login-section-header {
@@ -388,7 +385,6 @@ small, .muted { color: var(--silver); font-size: 12px; }
   flex-shrink: 0;
 }
 
-/* ===== صفحة الاستفسارات المفتوحة ===== */
 #inquiriesSection {
   max-width: 720px;
   margin: 28px auto;
@@ -693,6 +689,8 @@ small, .muted { color: var(--silver); font-size: 12px; }
 .student-name-present { color: #38e57d !important; font-weight: 800; }
 .student-name-runaway { color: #ff5c6c !important; font-weight: 800; }
 .student-name-absent  { color: #ff9f1c !important; font-weight: 800; }
+/* لون "في المنزل" في قائمة الفصول باللون الأبيض */
+.student-name-home    { color: #ffffff !important; font-weight: 800; }
 
 .detail-id-badge {
   background: rgba(255,255,255,.08); border: 1px solid var(--border); color: var(--gold-soft);
@@ -833,7 +831,8 @@ small, .muted { color: var(--silver); font-size: 12px; }
 }
 .mini-badge.present { border-color: rgba(37,211,102,.5); color: #8ef5b5; background: rgba(37,211,102,.14); }
 .mini-badge.absent  { border-color: rgba(255,159,28,.6); color: #ffc168; background: rgba(255,159,28,.16); }
-.mini-badge.home    { border-color: rgba(255,159,28,.75); color: #ffd180; background: rgba(255,159,28,.22); }
+/* شارة "في المنزل" باللون الأبيض */
+.mini-badge.home    { border-color: rgba(255,255,255,.78); color: #ffffff; background: rgba(255,255,255,.16); }
 .mini-badge.runaway { border-color: #ff6b78; color: #ffc2c7; background: rgba(230,57,70,.28); }
 
 .classes-row {
@@ -1034,7 +1033,7 @@ center { font-size: 14px; color: white; }
 <div id="tuesdayTravelModal" hidden role="dialog" aria-modal="true">
   <div class="travel-modal-card">
     <h3>تنبيه طابور يوم الثلاثاء</h3>
-    <p id="tuesdayTravelDesc">اختر حالة الطالب: مقيم أم مسافر (من بداية غداء الخميس حتى غداء السبت، ويعود تلقائيًا في عشاء السبت أو أي وجبة تالية).</p>
+    <p id="tuesdayTravelDesc">اختر حالة الطالب: مقيم أم مسافر (يتحول تلقائيًا إلى في المنزل من غداء الخميس حتى قبل عشاء السبت، ويعود للسكن عند المسح في عشاء السبت أو أي وجبة تالية أو طابور الأحد والاثنين).</p>
     <div class="travel-modal-btns">
       <button type="button" id="chooseResidentBtn" class="travel-btn-resident">✓ مقيم</button>
       <button type="button" id="chooseTravelerBtn" class="travel-btn-traveler">✈ مسافر</button>
@@ -1064,13 +1063,11 @@ center { font-size: 14px; color: white; }
 </header>
 
 <main>
-  <!-- 1. الصفحة الرئيسية المقسمة (بوابة الأقسام الأربعة) -->
   <section id="portalHome" class="panel">
     <h1>مرحباً بك في نظام ATOMERS</h1>
     <p>اختر القسم المطلوب للمتابعة:</p>
 
     <div class="portal-grid">
-      <!-- أيقونة 1: المدرسة -->
       <button type="button" class="portal-tile" data-portal="school" style="--tile-accent:#22d3ee">
         <div class="portal-icon-circle" aria-hidden="true">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1083,7 +1080,6 @@ center { font-size: 14px; color: white; }
         <span class="portal-badge">🔒 يتطلب باسورد المدرسة</span>
       </button>
 
-      <!-- أيقونة 2: المطعم -->
       <button type="button" class="portal-tile" data-portal="admin" style="--tile-accent:#f5b82e">
         <div class="portal-icon-circle" aria-hidden="true">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1097,7 +1093,6 @@ center { font-size: 14px; color: white; }
         <span class="portal-badge">🔒 يتطلب باسورد المطعم</span>
       </button>
 
-      <!-- أيقونة 3: الإدارة -->
       <button type="button" class="portal-tile" data-portal="designer" style="--tile-accent:#a78bfa">
         <div class="portal-icon-circle" aria-hidden="true">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1110,7 +1105,6 @@ center { font-size: 14px; color: white; }
         <span class="portal-badge">🔒 يتطلب باسورد الإدارة</span>
       </button>
 
-      <!-- أيقونة 4: الاستفسارات -->
       <button type="button" class="portal-tile" data-portal="inquiries" style="--tile-accent:#25d366">
         <div class="portal-icon-circle" aria-hidden="true">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1124,7 +1118,6 @@ center { font-size: 14px; color: white; }
     </div>
   </section>
 
-  <!-- 2. شاشة الدخول المخصصة للقسم المختار -->
   <section id="login" class="panel" hidden>
     <div class="headrow">
       <h1 dir="ltr" style="margin:0">Welcome!</h1>
@@ -1143,7 +1136,6 @@ center { font-size: 14px; color: white; }
     <button id="loginBtn">ENTER</button>
   </section>
 
-  <!-- 3. صفحة الاستفسارات (مفتوحة بدون باسورد وتحتوي على 4 أماكن للأرقام) -->
   <section id="inquiriesSection" class="panel" hidden>
     <div class="headrow">
       <div>
@@ -1192,7 +1184,6 @@ center { font-size: 14px; color: white; }
     </div>
   </section>
 
-  <!-- 4. التطبيق الرئيسي -->
   <div id="app" hidden>
     <div class="headrow" style="margin-bottom:12px">
       <div class="menu-dropdown-wrap" id="menuDropdownWrap">
@@ -1209,7 +1200,6 @@ center { font-size: 14px; color: white; }
       <button id="logoutBtn" class="secondary" style="padding:10px 14px;font-size:12px">خروج للرئيسية ↩</button>
     </div>
 
-    <!-- صفحة المطعم -->
     <section id="dashboard" class="panel page">
       <div class="headrow">
         <div>
@@ -1285,12 +1275,11 @@ center { font-size: 14px; color: white; }
       </div>
     </section>
 
-    <!-- صفحة المدرسة -->
     <section id="comprehensive" class="panel page" hidden>
       <div class="headrow">
         <div>
           <h1>المدرسة — حضور وغياب الطابور والسكن</h1>
-          <p id="schoolWindowStatus">تحديد السفر من طابور الثلاثاء يبدأ من غداء الخميس حتى غداء السبت، ويعود مقيمًا من عشاء السبت أو أي وجبة تالية.</p>
+          <p id="schoolWindowStatus">تحديد السفر من طابور الثلاثاء: يبقى في قائمة المسافرين أثناء الأربعاء والخميس، ويتحول تلقائيًا إلى (في المنزل) من غداء الخميس حتى قبل عشاء السبت، ويعود للسكن عند المسح في عشاء السبت أو أي وجبة تالية أو طابور الأحد والاثنين.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <button type="button" id="schoolEscapeAuditBtn" class="escape-audit-btn">🚨 رصد الهروب</button>
@@ -1318,7 +1307,6 @@ center { font-size: 14px; color: white; }
       </div>
     </section>
 
-    <!-- صفحة السكن (مع خلفية مبنى السكن الشفافة المتناسقة مع الألوان) -->
     <section id="dorm" class="panel page dorm-bg-panel" hidden>
       <div class="headrow">
         <div>
@@ -1351,7 +1339,6 @@ center { font-size: 14px; color: white; }
       </div>
     </section>
 
-    <!-- صفحة السفر المستقلة -->
     <section id="travel" class="panel page" hidden>
       <div class="headrow">
         <div>
@@ -1388,7 +1375,6 @@ center { font-size: 14px; color: white; }
       </div>
     </section>
 
-    <!-- صفحة مسح QR الموحدة -->
     <section id="scan" class="panel page" hidden>
       <div class="headrow">
         <div>
@@ -1416,7 +1402,6 @@ center { font-size: 14px; color: white; }
       <div id="manualResults"></div>
     </section>
 
-    <!-- إدارة الطلاب -->
     <section id="students" class="panel page" hidden>
       <h1>إدارة الطلاب</h1>
 
@@ -1477,7 +1462,6 @@ center { font-size: 14px; color: white; }
       <div id="studentList"></div>
     </section>
 
-    <!-- الإعدادات والسحابة -->
     <section id="settings" class="panel page" hidden>
       <h1>إعدادات المواعيد (المطعم والطابور المدرسي)</h1>
       <p>يمكنك تعديل أوقات الوجبات وكذلك وقت تسجيل حضور الطابور المدرسي (الافتراضي من 07:30 إلى 08:30).</p>
@@ -1521,7 +1505,7 @@ center { font-size: 14px; color: white; }
         <button id="sendWaLunchNow" class="secondary">ارسال كشف الغياب الغداء</button>
         <button id="sendWaDinnerNow" class="secondary">ارسال كشف الغياب العشاء</button>
         <button id="sendCountsAllMealsNow" class="secondary">ارسال العدد في كل الوجبات</button>
-        <button id="sendSchoolWhatsappNow" class="excel-wa-btn">📲 إرسال كشف المدرسة واتساب</button>
+        <button id="sendSchoolWhatsappNow" class="excel-wa-btn">📲 إرسال كشف المدرسة واتساب + Excel</button>
       </div>
       <div id="waSettingsMsg" class="notice">إعدادات البوت (واتساب + تليجرام) جاهزة.</div>
 
@@ -1753,7 +1737,7 @@ function promptTuesdayTravelChoice(student) {
   return new Promise(resolve => {
     pendingTuesdayChoiceResolver = resolve;
     $('tuesdayTravelDesc').textContent =
-      `الطالب: ${student.name} (${student.id}) — اختر حالته من بداية غداء الخميس: مقيم أم مسافر؟ (يعود مقيمًا تلقائيًا في عشاء السبت أو أي وجبة تالية)`;
+      `الطالب: ${student.name} (${student.id}) — اختر حالته: مقيم أم مسافر؟ (يتحول تلقائيًا إلى في المنزل من غداء الخميس حتى قبل عشاء السبت، ويعود للسكن عند المسح من عشاء السبت وما بعده)`;
     $('tuesdayTravelModal').hidden = false;
   });
 }
@@ -2148,9 +2132,26 @@ function getEffectiveSchedule(k) {
   return { name: base.name || k, start: base.start, end: base.end };
 }
 
-function isStudentAtHome(student) {
-  if (!student) return false;
-  return Boolean(student.atHome);
+/* ====== منطق السفر الجديد ======
+   - من غداء الخميس حتى قبل عشاء السبت: كل المسافرين يتحولون تلقائيًا إلى "في المنزل" مع بقاء عددهم في صفحة السفر.
+   - يمكن تحويل الطالب إلى "في المنزل" يدويًا في أي وقت كما هو.
+   - من بداية عشاء السبت وما بعده (ووجبة عشاء السبت نفسها + طابور الأحد والاثنين أو أي وجبة):
+     إذا تم المسح يُزال من "في المنزل" ومن قائمة المسافرين ويعود إلى "السكن".
+     وإذا لم يُمسح يبقى كما هو "في المنزل" وفي عدد المسافرين حتى يعود.
+*/
+function isInTravelerHomeWindow() {
+  const dow = new Date().getDay(); // 0=الأحد .. 4=الخميس, 5=الجمعة, 6=السبت
+  const now = timeNow();
+  if (dow === 4) {
+    const lunchStart = getEffectiveSchedule('lunch')?.start || '15:00';
+    return now >= lunchStart;
+  }
+  if (dow === 5) return true;
+  if (dow === 6) {
+    const dinnerStart = getEffectiveSchedule('dinner')?.start || '20:00';
+    return now < dinnerStart;
+  }
+  return false;
 }
 
 function isStudentMarkedTraveler(student) {
@@ -2158,11 +2159,18 @@ function isStudentMarkedTraveler(student) {
   return Boolean(student.travelScheduledFromThursday) || (student.dormStatus === 'away_home' && !student.atHome);
 }
 
+function isStudentAtHome(student) {
+  if (!student) return false;
+  if (student.atHome) return true;
+  if (isStudentMarkedTraveler(student) && isInTravelerHomeWindow()) return true;
+  return false;
+}
+
 function isTravelerBlockedFromMeal(student, mealKey) {
   if (!isStudentMarkedTraveler(student)) return false;
 
   const dow = new Date().getDay();
-
+  // بداية من عشاء السبت يُسمح بالمسح ويعود تلقائيًا للسكن
   if (dow === 6 && mealKey === 'dinner') return false;
   if (dow === 0 || dow === 1 || dow === 2 || dow === 3) return false;
 
@@ -2171,13 +2179,10 @@ function isTravelerBlockedFromMeal(student, mealKey) {
     const lunchStart = getEffectiveSchedule('lunch')?.start || '15:00';
     return timeNow() >= lunchStart || mealKey === 'lunch' || mealKey === 'dinner';
   }
-
   if (dow === 5) return true;
-
   if (dow === 6) {
     return mealKey === 'breakfast' || mealKey === 'lunch';
   }
-
   return false;
 }
 
@@ -2368,6 +2373,30 @@ async function sendUltraMsgDirect(messageText, targetPhone = getManualWhatsappPh
   }
 }
 
+async function sendUltraMsgDocument(base64Data, filename, captionText = '', targetPhone = getManualWhatsappPhone()) {
+  const instanceId = getUltraMsgInstanceId();
+  const token = getUltraMsgToken();
+  const to = String(targetPhone || '').replace(/[^\d]/g, '');
+  if (!instanceId || !token || !to || !base64Data) return { ok: false, error: 'بيانات UltraMsg أو الملف ناقصة' };
+
+  try {
+    const res = await fetch(`https://api.ultramsg.com/${encodeURIComponent(instanceId)}/messages/document`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        token,
+        to,
+        filename,
+        document: base64Data,
+        caption: captionText
+      })
+    });
+    return { ok: res.ok, status: res.status, body: await res.text() };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
 async function sendTelegramDirect(messageText) {
   const botToken = getTelegramBotToken();
   const chatId = getTelegramChatId();
@@ -2520,7 +2549,6 @@ function renderCounterDetailPanel() {
 
 $('closeCounterDetail').onclick = () => { activeCounterMealKey = null; renderCounterDetailPanel(); };
 
-/* ===== قائمة التنقل المنسدلة ===== */
 function getAllowedTabsForRole() {
   if (role === 'designer') {
     return [
@@ -2724,6 +2752,8 @@ function getSchoolScopeStats(filterFn, presentSet) {
 async function toggleSchoolAttendanceSlot(studentId) {
   const sid = String(studentId);
   const schoolKey = `${day()}_${sid}`;
+  const dow = new Date().getDay();
+  const isWedOrThu = (dow === 3 || dow === 4);
 
   if (state.schoolAttendance[schoolKey]) {
     delete state.schoolAttendance[schoolKey];
@@ -2737,10 +2767,13 @@ async function toggleSchoolAttendanceSlot(studentId) {
       delete state.manualRunaways[schoolKey];
     }
     if (state.students[sid]) {
-      state.students[sid].dormStatus = 'in_dorm';
-      state.students[sid].atHome = false;
-      state.students[sid].travelScheduledFromThursday = false;
-      state.students[sid].returnedAt = stamp();
+      // في الأربعاء والخميس لا يُزال الطالب من قائمة المسافرين
+      if (!isWedOrThu) {
+        state.students[sid].dormStatus = 'in_dorm';
+        state.students[sid].atHome = false;
+        state.students[sid].travelScheduledFromThursday = false;
+        state.students[sid].returnedAt = stamp();
+      }
     }
     lastRenderedSignature = JSON.stringify(state);
     render();
@@ -2748,7 +2781,7 @@ async function toggleSchoolAttendanceSlot(studentId) {
       await Promise.all([
         cloudPut(`atomers_data/schoolAttendance/${encodeURIComponent(schoolKey)}`, entry),
         cloudDelete(`atomers_data/manualRunaways/${encodeURIComponent(schoolKey)}`),
-        state.students[sid] ? cloudPut(`atomers_data/students/${encodeURIComponent(sid)}`, state.students[sid]) : Promise.resolve()
+        (!isWedOrThu && state.students[sid]) ? cloudPut(`atomers_data/students/${encodeURIComponent(sid)}`, state.students[sid]) : Promise.resolve()
       ]).catch(() => {});
     }
   }
@@ -2903,15 +2936,17 @@ function getSchoolReportBuckets() {
   return { present, runaway, home, pending };
 }
 
-function exportSchoolQueueExcelFile() {
+function buildSchoolQueueWorkbook() {
   const { present, runaway, home, pending } = getSchoolReportBuckets();
+  const travelers = studentsArray().filter(s => isStudentMarkedTraveler(s));
   const wb = XLSX.utils.book_new();
 
   const summaryRows = [
     ['تقرير الطابور المدرسي — ATOMERS', day()],
     ['إجمالي الطلاب المقيدين', studentsArray().length],
     ['عدد الطلاب الحاضرين', present.length],
-    ['عدد الطلاب الغائبين (في المنزل / مسافر)', home.length],
+    ['عدد الطلاب الغائبين (في المنزل)', home.length],
+    ['عدد المسافرين', travelers.length],
     ['عدد الهاربين في السكن المدرسي', runaway.length]
   ];
   if (pending.length) summaryRows.push(['لم يسجلوا بعد (الطابور مفتوح)', pending.length]);
@@ -2929,6 +2964,19 @@ function exportSchoolQueueExcelFile() {
     ])
   ];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(awayRows), 'الغائبين في المنزل');
+
+  const travelersRows = [
+    ['م', 'رقم الطالب', 'اسم الطالب', 'الفرقة', 'الفصل / القسم', 'الحالة'],
+    ...travelers.map((s, i) => [
+      i + 1,
+      s.id,
+      s.name,
+      getGradeLabel(s.grade || '1'),
+      getSubDivisionLabel(s.grade || '1', s.classNum || '1'),
+      'مسافر'
+    ])
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(travelersRows), 'المسافرين');
 
   const runawayRows = [
     ['م', 'رقم الطالب', 'اسم الطالب', 'الفرقة', 'الفصل / القسم', 'الحالة'],
@@ -2955,7 +3003,18 @@ function exportSchoolQueueExcelFile() {
   ];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(presentRows), 'الحاضرين');
 
+  return wb;
+}
+
+function exportSchoolQueueExcelFile() {
+  const wb = buildSchoolQueueWorkbook();
   XLSX.writeFile(wb, `atomers_school_queue_${day()}.xlsx`);
+}
+
+function buildSchoolQueueExcelBase64() {
+  const wb = buildSchoolQueueWorkbook();
+  const base64 = XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
+  return `data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,${base64}`;
 }
 
 $('schoolExportExcelBtn').onclick = () => {
@@ -2963,44 +3022,19 @@ $('schoolExportExcelBtn').onclick = () => {
   setSchoolActionStatus('✓ تم تصدير ملف Excel لكشف المدرسة بنجاح.', 'good');
 };
 
+/* رسالة الواتس المختصرة (أعداد فقط بدون أسماء) */
 function buildSchoolReportMessage() {
-  const { present, runaway, home, pending } = getSchoolReportBuckets();
-  const travelers = studentsArray().filter(s => isStudentMarkedTraveler(s));
-  const sc = getEffectiveSchedule('school_queue');
+  const { present, runaway, home } = getSchoolReportBuckets();
+  const totalCount = studentsArray().length;
 
-  const fmt = arr => arr.length
-    ? arr.map((s, i) =>
-        `${i + 1}. ${s.name} — (ID: ${s.id}) — ${getGradeLabel(s.grade || '1')} / ${getSubDivisionLabel(s.grade || '1', s.classNum || '1')}`
-      ).join('\n')
-    : 'لا يوجد';
-
-  let msg = `⚛️ ATOMERS — El Dabaa Nuclear School
-🏫 كشف الطابور المدرسي اليومي
-📅 التاريخ: ${day()} (${sc.start} – ${sc.end})
+  return `⚛️ ATOMERS — El Dabaa Nuclear School
+🏫 ملخص الطابور المدرسي اليومي
+📅 التاريخ: ${day()}
 ━━━━━━━━━━━━━━━━━━━━
-
-✅ عدد الطلاب الحاضرين: ${present.length}
-
-━━━━━━━━━━━━━━━━━━━━
-🏠 عدد الطلاب الغائبين (في المنزل): ${home.length}
-${fmt(home)}
-
-━━━━━━━━━━━━━━━━━━━━
-✈ عدد المسافرين: ${travelers.length}
-${fmt(travelers)}
-
-━━━━━━━━━━━━━━━━━━━━
-🚨 عدد الهاربين في السكن المدرسي: ${runaway.length}
-${fmt(runaway)}`;
-
-  if (pending.length) {
-    msg += `
-
-━━━━━━━━━━━━━━━━━━━━
-⏳ لم يسجلوا بعد (الطابور مفتوح): ${pending.length}
-${fmt(pending)}`;
-  }
-  return msg.trim();
+👥 العدد الإجمالي: ${totalCount}
+✅ عدد الحاضرين: ${present.length}
+🚨 عدد الهاربين: ${runaway.length}
+🏠 عدد "في المنزل": ${home.length}`.trim();
 }
 
 function renderRunawayAlertBanner(presentSet) {
@@ -3164,12 +3198,13 @@ function renderComprehensive() {
     ? absentStudents.map((st, idx) => {
         const qst = getStudentQueueStatus(st, presentSet);
         const isAway = isStudentCurrentlyAwayForQueue(st);
-        const nameColorClass = (qst === 'runaway_dorm') ? 'student-name-runaway' : 'student-name-absent';
+        let nameColorClass = (qst === 'runaway_dorm') ? 'student-name-runaway' : 'student-name-absent';
 
         let statusTag = '<span class="mini-badge absent">لم يسجل في الطابور بعد</span>';
         let extraTransferBtn = '';
 
         if (qst === 'at_home' || isAway) {
+          nameColorClass = 'student-name-home'; // اللون الأبيض
           statusTag = '<span class="mini-badge home">🏠 في المنزل</span>';
         } else if (qst === 'runaway_dorm') {
           statusTag = '<span class="mini-badge runaway">🚨 هروب في السكن</span>';
@@ -3318,7 +3353,7 @@ function renderDormPage() {
               statusBadge += ' <span class="mini-badge" style="border-color:var(--gold);color:var(--gold-soft)">✈ مسافر</span>';
             }
 
-            const nameClass = isRunaway ? 'student-name-runaway' : (isScannedMorning ? 'student-name-present' : (isAtHomeStudent ? 'student-name-absent' : ''));
+            const nameClass = isRunaway ? 'student-name-runaway' : (isScannedMorning ? 'student-name-present' : (isAtHomeStudent ? 'student-name-home' : ''));
 
             return `
               <div class="detail-list-item">
@@ -3899,13 +3934,27 @@ $('sendWaLunchNow').onclick = () => triggerMealReportBots('lunch', false);
 $('sendWaDinnerNow').onclick = () => triggerMealReportBots('dinner', false);
 $('sendCountsAllMealsNow').onclick = () => triggerAllMealsCountsBot(false);
 
+/* زر واحد يرسل الرسالة النصية المختصرة + ملف Excel الكامل عبر الواتساب */
 $('sendSchoolWhatsappNow').onclick = async () => {
-  setWaStatus('جاري إرسال كشف المدرسة عبر واتساب...');
-  const waRes = await sendUltraMsgDirect(buildSchoolReportMessage(), getManualWhatsappPhone());
-  if (waRes.ok) {
-    setWaStatus(`✓ تم إرسال كشف المدرسة عبر واتساب (${getManualWhatsappPhone()}) بنجاح.`, 'good');
+  setWaStatus('جاري إرسال ملخص المدرسة وملف Excel عبر واتساب...');
+  const phone = getManualWhatsappPhone();
+  const textMsg = buildSchoolReportMessage();
+  const excelBase64 = buildSchoolQueueExcelBase64();
+  const filename = `atomers_school_queue_${day()}.xlsx`;
+
+  const [waTextRes, waDocRes] = await Promise.all([
+    sendUltraMsgDirect(textMsg, phone),
+    sendUltraMsgDocument(excelBase64, filename, `📊 التفاصيل الكاملة لتقرير المدرسة — ${day()}`, phone)
+  ]);
+
+  if (waTextRes.ok && waDocRes.ok) {
+    setWaStatus(`✓ تم إرسال الملخص النصي وملف Excel عبر واتساب (${phone}) بنجاح.`, 'good');
+  } else if (waTextRes.ok) {
+    setWaStatus(`✓ تم إرسال الملخص النصي، لكن تعذر إرسال ملف Excel (${waDocRes.error || 'خطأ'}).`, 'bad');
+  } else if (waDocRes.ok) {
+    setWaStatus(`✓ تم إرسال ملف Excel، لكن تعذر إرسال الرسالة النصية (${waTextRes.error || 'خطأ'}).`, 'bad');
   } else {
-    setWaStatus(`تعذر إرسال كشف المدرسة عبر واتساب (${waRes.error || 'تحقق من إعدادات واتساب'}).`, 'bad');
+    setWaStatus(`تعذر الإرسال عبر واتساب (${waTextRes.error || waDocRes.error || 'تحقق من إعدادات UltraMsg'}).`, 'bad');
   }
 };
 
@@ -4058,7 +4107,9 @@ async function record(id, expectedSlot) {
   }
 
   if (openSlot === 'school_queue') {
+    const dow = new Date().getDay();
     let chosenTraveler = false;
+    let shouldUpdateStudent = false;
 
     if (isTuesday()) {
       const choice = await promptTuesdayTravelChoice(s);
@@ -4067,11 +4118,18 @@ async function record(id, expectedSlot) {
       s.atHome = false;
       s.travelScheduledFromThursday = chosenTraveler;
       if (!chosenTraveler) s.returnedAt = stamp();
+      shouldUpdateStudent = true;
+    } else if (dow === 3 || dow === 4) {
+      // الأربعاء والخميس: يتم تحضيره بشكل عادي ولا يُزال من قائمة المسافرين
+      chosenTraveler = isStudentMarkedTraveler(s);
+      shouldUpdateStudent = false;
     } else {
+      // الأحد والاثنين (أو غيرهما): إزالته من "في المنزل" ومن المسافرين وإعادته إلى "السكن"
       s.dormStatus = 'in_dorm';
       s.atHome = false;
       s.travelScheduledFromThursday = false;
       s.returnedAt = stamp();
+      shouldUpdateStudent = true;
     }
 
     const schoolKey = `${day()}_${cleanId}`;
@@ -4088,19 +4146,22 @@ async function record(id, expectedSlot) {
     const gLabel = getGradeLabel(s.grade || '1');
     const cLabel = getSubDivisionLabel(s.grade || '1', s.classNum || '1');
     const travelMsg = isTuesday()
-      ? (chosenTraveler ? ' • تم تحديده كـ (مسافر) من بداية غداء الخميس' : ' • تم تحديده كـ (مقيم)')
-      : '';
+      ? (chosenTraveler ? ' • تم تحديده كـ (مسافر)' : ' • تم تحديده كـ (مقيم)')
+      : ((dow === 3 || dow === 4) && chosenTraveler ? ' • (يبقى في قائمة المسافرين)' : '');
 
-    setNotice(`✓ تحذير أخضر: الطالب ${s.name} حضر في الطابور المدرسي (${gLabel} — ${cLabel})${travelMsg}`, 'good');
+    setNotice(`✓ تحضير الطالب: ${s.name} حضر في الطابور المدرسي (${gLabel} — ${cLabel})${travelMsg}`, 'good');
     showCenterFeedback(true, chosenTraveler ? `${s.name} • مسافر` : `${s.name} • مقيم`);
     render();
 
     if (isCloudConfigured()) {
-      Promise.all([
+      const tasks = [
         cloudPut(`atomers_data/schoolAttendance/${encodeURIComponent(schoolKey)}`, entry),
-        cloudDelete(`atomers_data/manualRunaways/${encodeURIComponent(schoolKey)}`),
-        cloudPut(`atomers_data/students/${encodeURIComponent(cleanId)}`, s)
-      ]).catch(() => {
+        cloudDelete(`atomers_data/manualRunaways/${encodeURIComponent(schoolKey)}`)
+      ];
+      if (shouldUpdateStudent) {
+        tasks.push(cloudPut(`atomers_data/students/${encodeURIComponent(cleanId)}`, s));
+      }
+      Promise.all(tasks).catch(() => {
         setNotice('تم التحضير محلياً، تعذر الرفع الفوري للسحابة.', 'bad');
       });
     }
@@ -4108,7 +4169,7 @@ async function record(id, expectedSlot) {
   }
 
   if (isTravelerBlockedFromMeal(s, openSlot)) {
-    setNotice(`الطالب ${s.name} محدد كـ (مسافر) من بداية غداء الخميس وليس له هذه الوجبة (${mealName(openSlot)}). يعود مقيمًا في عشاء السبت أو أي وجبة تالية.`, 'bad');
+    setNotice(`الطالب ${s.name} محدد كـ (مسافر) من بداية غداء الخميس وليس له هذه الوجبة (${mealName(openSlot)}). يعود مقيمًا من عشاء السبت أو أي وجبة تالية.`, 'bad');
     showCenterFeedback(false, 'مسافر • لا توجد وجبة');
     return;
   }
@@ -4120,9 +4181,10 @@ async function record(id, expectedSlot) {
     return;
   }
 
-  const wasTraveler = isStudentMarkedTraveler(s);
-  if (wasTraveler) {
+  const wasAwayOrTraveler = isStudentMarkedTraveler(s) || Boolean(s.atHome);
+  if (wasAwayOrTraveler) {
     s.dormStatus = 'in_dorm';
+    s.atHome = false;
     s.travelScheduledFromThursday = false;
     s.returnedAt = stamp();
   }
@@ -4131,14 +4193,14 @@ async function record(id, expectedSlot) {
   state.attendance[recordKey] = entry;
   lastRenderedSignature = JSON.stringify(state);
 
-  const convertedNote = wasTraveler ? ' • تم تحويل حالته تلقائيًا إلى (مقيم) ✓' : '';
+  const convertedNote = wasAwayOrTraveler ? ' • تم تحويله تلقائيًا من (في المنزل) إلى (السكن) ✓' : '';
   setNotice(`✓ تم تسجيل حضور ${s.name} في ${mealName(openSlot)}${convertedNote}`, 'good');
-  showCenterFeedback(true, wasTraveler ? `مقيم الآن: ${s.name}` : `تم تسجيل ${s.name}`);
+  showCenterFeedback(true, wasAwayOrTraveler ? `مقيم الآن: ${s.name}` : `تم تسجيل ${s.name}`);
   render();
 
   if (isCloudConfigured()) {
     const tasks = [cloudPut(`atomers_data/attendance/${encodeURIComponent(recordKey)}`, entry)];
-    if (wasTraveler) {
+    if (wasAwayOrTraveler) {
       tasks.push(cloudPut(`atomers_data/students/${encodeURIComponent(cleanId)}`, s));
     }
     Promise.all(tasks).catch(() => {
