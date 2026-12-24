@@ -689,7 +689,6 @@ small, .muted { color: var(--silver); font-size: 12px; }
 .student-name-present { color: #38e57d !important; font-weight: 800; }
 .student-name-runaway { color: #ff5c6c !important; font-weight: 800; }
 .student-name-absent  { color: #ff9f1c !important; font-weight: 800; }
-/* لون "في المنزل" في قائمة الفصول باللون الأبيض */
 .student-name-home    { color: #ffffff !important; font-weight: 800; }
 
 .detail-id-badge {
@@ -831,7 +830,6 @@ small, .muted { color: var(--silver); font-size: 12px; }
 }
 .mini-badge.present { border-color: rgba(37,211,102,.5); color: #8ef5b5; background: rgba(37,211,102,.14); }
 .mini-badge.absent  { border-color: rgba(255,159,28,.6); color: #ffc168; background: rgba(255,159,28,.16); }
-/* شارة "في المنزل" باللون الأبيض */
 .mini-badge.home    { border-color: rgba(255,255,255,.78); color: #ffffff; background: rgba(255,255,255,.16); }
 .mini-badge.runaway { border-color: #ff6b78; color: #ffc2c7; background: rgba(230,57,70,.28); }
 
@@ -998,6 +996,55 @@ video { width: 100%; max-height: 340px; object-fit: cover; }
 .bar-row { margin: 10px 0; font-size: 13px; color: var(--silver); }
 .bar-bg { background: rgba(255,255,255,.1); border-radius: 8px; height: 14px; overflow: hidden; margin-top: 5px; }
 .bar-fill { background: linear-gradient(90deg, var(--blue), var(--gold)); height: 100%; transition: width .3s; }
+
+/* ===== زر عائم مجاني لتصدير Excel (يعمل في WebView بدون أي API مدفوع) ===== */
+.fab-excel-wrap {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 9500;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.fab-excel-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  padding: 0;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, #16a34a, #1e5bff);
+  color: #fff;
+  font-size: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .45), 0 0 18px rgba(37, 211, 102, .35);
+}
+.fab-excel-menu {
+  width: 245px;
+  background: rgba(7, 17, 46, .97);
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .68);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fab-excel-menu[hidden] { display: none; }
+.fab-excel-menu button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 9px 12px;
+  font-size: 13px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .07);
+  border-color: rgba(185, 198, 221, .22);
+}
+.fab-excel-menu button:hover {
+  background: rgba(30, 91, 255, .3);
+  border-color: var(--gold);
+}
 
 footer { max-width: 1020px; margin: 22px auto 10px; text-align: left; color: var(--silver); font-size: 15px; }
 center { font-size: 14px; color: white; }
@@ -1345,7 +1392,10 @@ center { font-size: 14px; color: white; }
           <h1>صفحة السفر والإقامة</h1>
           <p>إدارة المسافرين والمقيمين يدويًا — اضغط على عداد المسافرين لعرض أو إغلاق قائمة الأسماء.</p>
         </div>
-        <span id="travelPageBadge" class="pill">مقيم / مسافر</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button type="button" id="confirmTravelWedBtn" class="travel-btn-traveler" hidden>✈ تأكيد السفر</button>
+          <span id="travelPageBadge" class="pill">مقيم / مسافر</span>
+        </div>
       </div>
 
       <div id="travelRectCounter" class="travel-rect-counter" role="button" tabindex="0" title="اضغط لعرض أو إغلاق قائمة المسافرين">
@@ -1467,21 +1517,23 @@ center { font-size: 14px; color: white; }
       <p>يمكنك تعديل أوقات الوجبات وكذلك وقت تسجيل حضور الطابور المدرسي (الافتراضي من 07:30 إلى 08:30).</p>
       <div class="meals" id="mealSettings"></div>
 
-      <h2>إعدادات البوت التلقائي (واتساب UltraMsg + تليجرام Bot)</h2>
-      <p class="muted">يرسل البوت الرسالة الإجمالية تلقائيًا بعد انتهاء وقت وجبة <b>العشاء</b> فقط: في أيام <b>الخميس – السبت</b> يرسل عدد الحضور في الفطار والغداء والعشاء، وفي باقي الأيام يرسل عدد الغياب في الفطار والغداء والعشاء.</p>
+      <h2>إعدادات البوت التلقائي (واتساب Meta Cloud API + تليجرام Bot)</h2>
+      <p class="muted">يرسل البوت الرسالة الإجمالية تلقائيًا بعد انتهاء وقت وجبة <b>العشاء</b> فقط: أزرار الفطار والغداء والعشاء وجميع الواجبات ترسل عدد الحاضرين فقط في الرسالة + ملف Excel بالعدد والأسماء عبر واتساب في نفس الضغطة.</p>
 
       <div class="bot-grid">
         <div class="bot-box">
-          <h3>💬 بوت واتساب (UltraMsg تلقائي)</h3>
+          <h3>💬 بوت واتساب (Meta Cloud API تلقائي)</h3>
           <label>رقم الواتساب المستلم (بالكود الدولي)</label>
           <input id="waPhoneInput" placeholder="201041270325" inputmode="tel" dir="ltr">
-          <label>Instance ID من UltraMsg</label>
-          <input id="waPhoneIdInput" placeholder="instance198485" dir="ltr">
-          <label>Token من UltraMsg</label>
-          <input id="waApiTokenInput" placeholder="31bx0dgylxzax07j" dir="ltr">
+          <label>Phone Number ID من Meta</label>
+          <input id="waPhoneIdInput" placeholder="أدخل Phone Number ID" dir="ltr">
+          <label>إصدار Graph API</label>
+          <input id="waGraphVersionInput" placeholder="v21.0" dir="ltr">
+          <label>Access Token من Meta (Graph API)</label>
+          <input id="waApiTokenInput" placeholder="EAA..." dir="ltr">
           <label class="check-row">
             <input type="checkbox" id="waAutoSendToggle">
-            <span>تفعيل الإرسال التلقائي لواتساب عبر UltraMsg</span>
+            <span>تفعيل الإرسال التلقائي لواتساب عبر Meta Cloud API</span>
           </label>
         </div>
 
@@ -1501,11 +1553,12 @@ center { font-size: 14px; color: white; }
 
       <div class="actions" style="margin-top:12px">
         <button id="saveBotSettings">حفظ إعدادات البوت في السحابة</button>
-        <button id="testBotNow" class="secondary">ارسال كشف الغياب الفطار</button>
-        <button id="sendWaLunchNow" class="secondary">ارسال كشف الغياب الغداء</button>
-        <button id="sendWaDinnerNow" class="secondary">ارسال كشف الغياب العشاء</button>
-        <button id="sendCountsAllMealsNow" class="secondary">ارسال العدد في كل الوجبات</button>
-        <button id="sendSchoolWhatsappNow" class="excel-wa-btn">📲 إرسال كشف المدرسة واتساب + Excel</button>
+        <button id="testBotNow" class="excel-wa-btn">🍳 إرسال الفطار (عدد + Excel)</button>
+        <button id="sendWaLunchNow" class="excel-wa-btn">🍛 إرسال الغداء (عدد + Excel)</button>
+        <button id="sendWaDinnerNow" class="excel-wa-btn">🌙 إرسال العشاء (عدد + Excel)</button>
+        <button id="sendCountsAllMealsNow" class="excel-wa-btn">📊 جميع الواجبات (عدد + Excel)</button>
+        <button id="sendTravelersWhatsappNow" class="excel-wa-btn">✈ إرسال كشف المسافرين (عدد + Excel)</button>
+        <button id="sendSchoolWhatsappNow" class="secondary">📲 إرسال كشف المدرسة واتساب + Excel</button>
       </div>
       <div id="waSettingsMsg" class="notice">إعدادات البوت (واتساب + تليجرام) جاهزة.</div>
 
@@ -1550,6 +1603,17 @@ Magdy Ayman<br/>
 Tarek Ibraheem<br/>
 , for All Atomers ⚛</footer>
 
+<div class="fab-excel-wrap" id="fabExcelWrap">
+  <div class="fab-excel-menu" id="fabExcelMenu" hidden>
+    <button type="button" data-fab-export="school">🏫 Excel المدرسة (الطابور/السكن)</button>
+    <button type="button" data-fab-export="all_meals">🍽️ Excel كل الوجبات</button>
+    <button type="button" data-fab-export="travelers">✈ Excel المسافرين</button>
+    <button type="button" data-fab-export="students">👥 Excel الطلاب</button>
+    <button type="button" data-fab-share-text">📋 مشاركة/نسخ ملخص مجاني</button>
+  </div>
+  <button type="button" class="fab-excel-btn" id="fabExcelToggle" title="تصدير Excel مجاني" aria-label="تصدير Excel">📊</button>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -1563,9 +1627,10 @@ const DESIGNER_PIN_CACHE_KEY = 'atomers_cached_designer_pin_v3';
 const SCHOOL_PIN_CACHE_KEY = 'atomers_cached_school_pin_v2';
 const WA_SENT_LOG_KEY = 'atomers_wa_sent_log_v1';
 
-const ULTRAMSG_DEFAULTS = {
-  instanceId: 'instance198485',
-  token: '31bx0dgylxzax07j',
+const META_WA_DEFAULTS = {
+  graphVersion: 'v21.0',
+  phoneNumberId: '',
+  accessToken: '',
   to: '201041270325',
   timeZone: 'Africa/Cairo'
 };
@@ -1620,9 +1685,10 @@ const defaults = {
   forcedOpenSchool: false,
   schoolTime: { name: 'الطابور المدرسي', start: '07:30', end: '08:30' },
   whatsapp: {
-    phone: ULTRAMSG_DEFAULTS.to,
-    apiToken: ULTRAMSG_DEFAULTS.token,
-    phoneNumberId: ULTRAMSG_DEFAULTS.instanceId,
+    phone: META_WA_DEFAULTS.to,
+    apiToken: META_WA_DEFAULTS.accessToken,
+    phoneNumberId: META_WA_DEFAULTS.phoneNumberId,
+    graphVersion: META_WA_DEFAULTS.graphVersion,
     autoSendOnEnd: true
   },
   telegram: {
@@ -1654,6 +1720,8 @@ let isDormListOpen = false;
 
 let isEscapeAuditActive = false;
 let escapeAuditScannedIds = new Set();
+let isTravelConfirmMode = false;
+let travelConfirmScannedIds = new Set();
 
 const $ = id => document.getElementById(id);
 
@@ -1885,9 +1953,10 @@ function normalizeState(raw) {
   }
 
   const cleanWa = {
-    phone: raw?.whatsapp?.phone ? String(raw.whatsapp.phone).replace(/[^\d]/g, '') : ULTRAMSG_DEFAULTS.to,
-    apiToken: raw?.whatsapp?.apiToken ? String(raw.whatsapp.apiToken).trim() : ULTRAMSG_DEFAULTS.token,
-    phoneNumberId: raw?.whatsapp?.phoneNumberId ? String(raw.whatsapp.phoneNumberId).trim() : ULTRAMSG_DEFAULTS.instanceId,
+    phone: raw?.whatsapp?.phone ? String(raw.whatsapp.phone).replace(/[^\d]/g, '') : META_WA_DEFAULTS.to,
+    apiToken: raw?.whatsapp?.apiToken ? String(raw.whatsapp.apiToken).trim() : '',
+    phoneNumberId: raw?.whatsapp?.phoneNumberId ? String(raw.whatsapp.phoneNumberId).trim() : '',
+    graphVersion: raw?.whatsapp?.graphVersion ? String(raw.whatsapp.graphVersion).trim() : META_WA_DEFAULTS.graphVersion,
     autoSendOnEnd: raw?.whatsapp?.autoSendOnEnd !== undefined ? Boolean(raw.whatsapp.autoSendOnEnd) : true
   };
 
@@ -2091,16 +2160,8 @@ function day() { return formatDateStr(new Date()); }
 function stamp() { return new Date().toISOString(); }
 function timeNow() { return new Date().toTimeString().slice(0, 5); }
 
-function getCairoDayOfWeek() {
-  const cairoNow = new Date(new Date().toLocaleString('en-US', { timeZone: ULTRAMSG_DEFAULTS.timeZone }));
-  return cairoNow.getDay();
-}
-function isThuFriOrSatCairo() {
-  const w = getCairoDayOfWeek();
-  return w === 4 || w === 5 || w === 6;
-}
 function getCairoTimeHHMM() {
-  const cairoNow = new Date(new Date().toLocaleString('en-US', { timeZone: ULTRAMSG_DEFAULTS.timeZone }));
+  const cairoNow = new Date(new Date().toLocaleString('en-US', { timeZone: META_WA_DEFAULTS.timeZone }));
   return `${String(cairoNow.getHours()).padStart(2, '0')}:${String(cairoNow.getMinutes()).padStart(2, '0')}`;
 }
 function isFriOrSat() {
@@ -2110,8 +2171,12 @@ function isFriOrSat() {
 function isTuesday() {
   return new Date().getDay() === 2;
 }
+function isWednesday() {
+  return new Date().getDay() === 3;
+}
 function mealName(k) {
   if (k === 'escape_audit') return 'رصد الهروب المباشر';
+  if (k === 'travel_confirm') return 'تأكيد السفر (الأربعاء)';
   if (k === 'school_queue') return state.schoolTime?.name || 'الطابور المدرسي';
   return state.times?.[k]?.name || k;
 }
@@ -2119,6 +2184,9 @@ function mealName(k) {
 function getEffectiveSchedule(k) {
   if (k === 'escape_audit') {
     return { name: 'رصد الهروب المباشر', start: 'الآن', end: 'حتى انتهاء الرصد' };
+  }
+  if (k === 'travel_confirm') {
+    return { name: 'تأكيد السفر (الأربعاء)', start: 'الآن', end: 'حتى انتهاء التأكيد' };
   }
   if (k === 'school_queue') {
     const st = state.schoolTime || defaults.schoolTime;
@@ -2132,15 +2200,8 @@ function getEffectiveSchedule(k) {
   return { name: base.name || k, start: base.start, end: base.end };
 }
 
-/* ====== منطق السفر الجديد ======
-   - من غداء الخميس حتى قبل عشاء السبت: كل المسافرين يتحولون تلقائيًا إلى "في المنزل" مع بقاء عددهم في صفحة السفر.
-   - يمكن تحويل الطالب إلى "في المنزل" يدويًا في أي وقت كما هو.
-   - من بداية عشاء السبت وما بعده (ووجبة عشاء السبت نفسها + طابور الأحد والاثنين أو أي وجبة):
-     إذا تم المسح يُزال من "في المنزل" ومن قائمة المسافرين ويعود إلى "السكن".
-     وإذا لم يُمسح يبقى كما هو "في المنزل" وفي عدد المسافرين حتى يعود.
-*/
 function isInTravelerHomeWindow() {
-  const dow = new Date().getDay(); // 0=الأحد .. 4=الخميس, 5=الجمعة, 6=السبت
+  const dow = new Date().getDay();
   const now = timeNow();
   if (dow === 4) {
     const lunchStart = getEffectiveSchedule('lunch')?.start || '15:00';
@@ -2170,7 +2231,6 @@ function isTravelerBlockedFromMeal(student, mealKey) {
   if (!isStudentMarkedTraveler(student)) return false;
 
   const dow = new Date().getDay();
-  // بداية من عشاء السبت يُسمح بالمسح ويعود تلقائيًا للسكن
   if (dow === 6 && mealKey === 'dinner') return false;
   if (dow === 0 || dow === 1 || dow === 2 || dow === 3) return false;
 
@@ -2193,6 +2253,7 @@ function isStudentCurrentlyAwayForQueue(student) {
 
 function currentOpenSlotKey() {
   if (isEscapeAuditActive) return 'escape_audit';
+  if (isTravelConfirmMode) return 'travel_confirm';
   const keys = Object.keys(state.times || {});
   if (state.forcedOpenSchool) return 'school_queue';
   if (state.forcedOpenMeal && keys.includes(state.forcedOpenMeal)) return state.forcedOpenMeal;
@@ -2245,108 +2306,135 @@ function mealPresentStudents(k, rows = todayRows()) {
   const presentSet = mealPresentIds(k, rows);
   return studentsArray().filter(s => presentSet.has(String(s.id)));
 }
-function mealAbsentStudents(k, rows = todayRows()) {
-  const presentSet = mealPresentIds(k, rows);
-  return studentsArray().filter(s => !presentSet.has(String(s.id)));
-}
 function mealTodayCount(k, rows = todayRows()) { return mealPresentIds(k, rows).size; }
 function setNotice(msg, type = '') { const e = $('scanResult'); e.textContent = msg; e.className = 'notice ' + type; }
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-/* ===== منطق البوت والإرسال التلقائي عبر UltraMsg + Telegram ===== */
-function buildMealReportMessage(mealKey, targetDay = day(), customLabel = '') {
+/* ===== رسائل وملفات Excel للوجبات والمسافرين والمدرسة ===== */
+function buildSingleMealPresentMessage(mealKey, targetDay = day()) {
   const rowsForDay = attendanceArray().filter(x => x.day === targetDay);
-  const sendPresentMode = isThuFriOrSatCairo();
-  const mTitle = customLabel || (sendPresentMode ? `كشف حضور ${mealName(mealKey)}` : `كشف غياب ${mealName(mealKey)}`);
-  const sched = getEffectiveSchedule(mealKey);
+  const totalStudents = studentsArray().length;
+  const presentCount = mealTodayCount(mealKey, rowsForDay);
+  return `⚛️ ATOMERS — El Dabaa Nuclear School
+🍽️ ${mealName(mealKey)}
+📅 التاريخ: ${targetDay}
+✅ عدد الحاضرين: ${presentCount} من ${totalStudents}`.trim();
+}
 
-  if (sendPresentMode) {
-    const presentList = mealPresentStudents(mealKey, rowsForDay);
-    let msg = `⚛️ ATOMERS — El Dabaa Nuclear School
-📋 ${mTitle}
-📅 التاريخ: ${targetDay} (${sched.start} – ${sched.end})
-✅ إجمالي الحضور: ${presentList.length}
-
-`;
-    if (!presentList.length) msg += `لا يوجد حضور مسجل في هذه الوجبة حتى الآن.`;
-    else {
-      msg += `أسماء الحاضرين:
-`;
-      presentList.forEach((s, i) => {
-        msg += `${i + 1}. ${s.name} — (ID: ${s.id})
-`;
-      });
-    }
-    return msg.trim();
-  }
-
-  const absentList = mealAbsentStudents(mealKey, rowsForDay);
-  let msg = `⚛️ ATOMERS — El Dabaa Nuclear School
-📋 ${mTitle}
-📅 التاريخ: ${targetDay} (${sched.start} – ${sched.end})
-❌ عدد الغائبين: ${absentList.length}
-
-`;
-  if (!absentList.length) msg += `✅ لا يوجد غائبون، جميع الطلاب سجلوا حضورهم.`;
-  else {
-    msg += `أسماء الغائبين:
-`;
-    absentList.forEach((s, i) => {
-      msg += `${i + 1}. ${s.name} — (ID: ${s.id})
-`;
-    });
-  }
-  return msg.trim();
+function buildMealPresentExcelBase64(mealKey, targetDay = day()) {
+  const rowsForDay = attendanceArray().filter(x => x.day === targetDay);
+  const presentList = mealPresentStudents(mealKey, rowsForDay);
+  const wb = XLSX.utils.book_new();
+  const sheetRows = [
+    [`كشف حضور ${mealName(mealKey)} — ATOMERS`, targetDay],
+    ['عدد الحاضرين', presentList.length],
+    [],
+    ['م', 'رقم الطالب', 'اسم الطالب', 'الفرقة', 'الفصل / القسم'],
+    ...presentList.map((s, i) => [
+      i + 1,
+      s.id,
+      s.name,
+      getGradeLabel(s.grade || '1'),
+      getSubDivisionLabel(s.grade || '1', s.classNum || '1')
+    ])
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheetRows), mealName(mealKey));
+  const base64 = XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
+  return `data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,${base64}`;
 }
 
 function buildAllMealsCountsMessage(targetDay = day()) {
   const rowsForDay = attendanceArray().filter(x => x.day === targetDay);
   const totalStudents = studentsArray().length;
   const mealKeys = ['breakfast', 'lunch', 'dinner'];
-  const sendPresentMode = isThuFriOrSatCairo();
-
-  if (sendPresentMode) {
-    let totalPresentAllMeals = 0, lines = '';
-    for (const k of mealKeys) {
-      const presentCount = mealTodayCount(k, rowsForDay);
-      totalPresentAllMeals += presentCount;
-      lines += `• ${mealName(k)}: ${presentCount}
-`;
-    }
-    return `⚛️ ATOMERS — El Dabaa Nuclear School
-📊 إجمالي عدد الحضور في كل الوجبات
-📅 التاريخ: ${targetDay}
-✅ إجمالي الحضور: ${totalPresentAllMeals}
-
-${lines}`.trim();
-  }
-
-  let totalAbsentAllMeals = 0, lines = '';
-  for (const k of mealKeys) {
-    const presentCount = mealTodayCount(k, rowsForDay);
-    const absentCount = Math.max(0, totalStudents - presentCount);
-    totalAbsentAllMeals += absentCount;
-    lines += `• ${mealName(k)}: ${absentCount}
-`;
-  }
+  const lines = mealKeys.map(k => `• ${mealName(k)}: ${mealTodayCount(k, rowsForDay)} من ${totalStudents}`).join('\n');
   return `⚛️ ATOMERS — El Dabaa Nuclear School
-📊 إجمالي عدد الغياب في كل الوجبات
+📊 عدد الحاضرين في كل الوجبات
 📅 التاريخ: ${targetDay}
-❌ إجمالي الغياب: ${totalAbsentAllMeals}
-
 ${lines}`.trim();
+}
+
+function buildAllMealsExcelBase64(targetDay = day()) {
+  const rowsForDay = attendanceArray().filter(x => x.day === targetDay);
+  const totalStudents = studentsArray().length;
+  const mealKeys = ['breakfast', 'lunch', 'dinner'];
+  const wb = XLSX.utils.book_new();
+
+  const summaryRows = [
+    ['تقرير جميع الوجبات (الحاضرون) — ATOMERS', targetDay],
+    ['الوجبة', 'عدد الحاضرين', 'الإجمالي'],
+    ...mealKeys.map(k => [mealName(k), mealTodayCount(k, rowsForDay), totalStudents])
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryRows), 'الملخص');
+
+  for (const k of mealKeys) {
+    const presentList = mealPresentStudents(k, rowsForDay);
+    const sheetRows = [
+      [`حضور ${mealName(k)}`, `العدد: ${presentList.length}`],
+      ['م', 'رقم الطالب', 'اسم الطالب', 'الفرقة', 'الفصل / القسم'],
+      ...presentList.map((s, i) => [
+        i + 1,
+        s.id,
+        s.name,
+        getGradeLabel(s.grade || '1'),
+        getSubDivisionLabel(s.grade || '1', s.classNum || '1')
+      ])
+    ];
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheetRows), mealName(k));
+  }
+
+  const base64 = XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
+  return `data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,${base64}`;
+}
+
+function getTravelersList() {
+  return studentsArray().filter(s => isStudentMarkedTraveler(s));
+}
+
+function buildTravelersMessage(targetDay = day()) {
+  const travelers = getTravelersList();
+  const totalStudents = studentsArray().length;
+  return `⚛️ ATOMERS — El Dabaa Nuclear School
+✈ كشف المسافرين
+📅 التاريخ: ${targetDay}
+🧳 عدد المسافرين: ${travelers.length} من ${totalStudents}`.trim();
+}
+
+function buildTravelersExcelBase64(targetDay = day()) {
+  const travelers = getTravelersList();
+  const wb = XLSX.utils.book_new();
+  const sheetRows = [
+    ['كشف المسافرين — ATOMERS', targetDay],
+    ['عدد المسافرين', travelers.length],
+    [],
+    ['م', 'رقم الطالب', 'اسم الطالب', 'الفرقة', 'الفصل / القسم', 'الحالة'],
+    ...travelers.map((s, i) => [
+      i + 1,
+      s.id,
+      s.name,
+      getGradeLabel(s.grade || '1'),
+      getSubDivisionLabel(s.grade || '1', s.classNum || '1'),
+      isStudentAtHome(s) ? 'في المنزل' : 'مسافر'
+    ])
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheetRows), 'المسافرين');
+  const base64 = XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
+  return `data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,${base64}`;
 }
 
 function getManualWhatsappPhone() {
-  return String(state.whatsapp?.phone || '').replace(/[^\d]/g, '') || ULTRAMSG_DEFAULTS.to;
+  return String(state.whatsapp?.phone || '').replace(/[^\d]/g, '') || META_WA_DEFAULTS.to;
 }
-function getUltraMsgInstanceId() {
-  return String(state.whatsapp?.phoneNumberId || '').trim() || ULTRAMSG_DEFAULTS.instanceId;
+function getMetaPhoneNumberId() {
+  return String(state.whatsapp?.phoneNumberId || '').trim();
 }
-function getUltraMsgToken() {
-  return String(state.whatsapp?.apiToken || '').trim() || ULTRAMSG_DEFAULTS.token;
+function getMetaAccessToken() {
+  return String(state.whatsapp?.apiToken || '').trim();
+}
+function getMetaGraphVersion() {
+  return String(state.whatsapp?.graphVersion || META_WA_DEFAULTS.graphVersion).trim();
 }
 function getTelegramBotToken() {
   return String(state.telegram?.botToken || '').trim();
@@ -2355,43 +2443,90 @@ function getTelegramChatId() {
   return String(state.telegram?.chatId || '').trim();
 }
 
-async function sendUltraMsgDirect(messageText, targetPhone = getManualWhatsappPhone()) {
-  const instanceId = getUltraMsgInstanceId();
-  const token = getUltraMsgToken();
+async function sendMetaWhatsAppDirect(messageText, targetPhone = getManualWhatsappPhone()) {
+  const phoneNumberId = getMetaPhoneNumberId();
+  const token = getMetaAccessToken();
+  const version = getMetaGraphVersion();
   const to = String(targetPhone || '').replace(/[^\d]/g, '');
-  if (!instanceId || !token || !to || !messageText) return { ok: false, error: 'بيانات UltraMsg ناقصة' };
+  if (!phoneNumberId || !token || !to || !messageText) {
+    return { ok: false, error: 'بيانات Meta WhatsApp (Phone Number ID أو Access Token) ناقصة' };
+  }
 
   try {
-    const res = await fetch(`https://api.ultramsg.com/${encodeURIComponent(instanceId)}/messages/chat`, {
+    const res = await fetch(`https://graph.facebook.com/${encodeURIComponent(version)}/${encodeURIComponent(phoneNumberId)}/messages`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ token, to, body: messageText })
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        messaging_product: 'whatsapp',
+        recipient_type: 'individual',
+        to,
+        type: 'text',
+        text: { preview_url: false, body: messageText }
+      })
     });
-    return { ok: res.ok, status: res.status, body: await res.text() };
+    const text = await res.text();
+    return { ok: res.ok, status: res.status, body: text };
   } catch (err) {
     return { ok: false, error: err.message };
   }
 }
 
-async function sendUltraMsgDocument(base64Data, filename, captionText = '', targetPhone = getManualWhatsappPhone()) {
-  const instanceId = getUltraMsgInstanceId();
-  const token = getUltraMsgToken();
+async function uploadMetaMediaFromBase64(base64Data, filename, mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
+  const phoneNumberId = getMetaPhoneNumberId();
+  const token = getMetaAccessToken();
+  const version = getMetaGraphVersion();
+  const rawBase64 = String(base64Data || '').includes(',') ? base64Data.split(',')[1] : String(base64Data || '');
+  const binary = atob(rawBase64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  const blob = new Blob([bytes], { type: mimeType });
+
+  const form = new FormData();
+  form.append('messaging_product', 'whatsapp');
+  form.append('file', blob, filename);
+
+  const res = await fetch(`https://graph.facebook.com/${encodeURIComponent(version)}/${encodeURIComponent(phoneNumberId)}/media`, {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${token}` },
+    body: form
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.id) {
+    throw new Error(json.error?.message || `Media upload HTTP ${res.status}`);
+  }
+  return json.id;
+}
+
+async function sendMetaWhatsAppDocument(base64Data, filename, captionText = '', targetPhone = getManualWhatsappPhone()) {
+  const phoneNumberId = getMetaPhoneNumberId();
+  const token = getMetaAccessToken();
+  const version = getMetaGraphVersion();
   const to = String(targetPhone || '').replace(/[^\d]/g, '');
-  if (!instanceId || !token || !to || !base64Data) return { ok: false, error: 'بيانات UltraMsg أو الملف ناقصة' };
+  if (!phoneNumberId || !token || !to || !base64Data) {
+    return { ok: false, error: 'بيانات Meta WhatsApp أو الملف ناقصة' };
+  }
 
   try {
-    const res = await fetch(`https://api.ultramsg.com/${encodeURIComponent(instanceId)}/messages/document`, {
+    const mediaId = await uploadMetaMediaFromBase64(base64Data, filename);
+    const res = await fetch(`https://graph.facebook.com/${encodeURIComponent(version)}/${encodeURIComponent(phoneNumberId)}/messages`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        token,
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        messaging_product: 'whatsapp',
+        recipient_type: 'individual',
         to,
-        filename,
-        document: base64Data,
-        caption: captionText
+        type: 'document',
+        document: { id: mediaId, filename, caption: captionText }
       })
     });
-    return { ok: res.ok, status: res.status, body: await res.text() };
+    const text = await res.text();
+    return { ok: res.ok, status: res.status, body: text };
   } catch (err) {
     return { ok: false, error: err.message };
   }
@@ -2418,18 +2553,6 @@ async function sendTelegramDirect(messageText) {
   }
 }
 
-async function dispatchToConfiguredBots(messageText, isAuto = false) {
-  const shouldWa = !isAuto || (state.whatsapp?.autoSendOnEnd !== false);
-  const shouldTg = (!isAuto || (state.telegram?.autoSendOnEnd !== false)) && Boolean(getTelegramBotToken() && getTelegramChatId());
-
-  const [waRes, tgRes] = await Promise.all([
-    shouldWa ? sendUltraMsgDirect(messageText, getManualWhatsappPhone()) : Promise.resolve({ ok: false, skipped: true }),
-    shouldTg ? sendTelegramDirect(messageText) : Promise.resolve({ ok: false, skipped: true })
-  ]);
-
-  return { waRes, tgRes };
-}
-
 function getWaSentLog() {
   try { return JSON.parse(localStorage.getItem(WA_SENT_LOG_KEY) || '{}'); } catch { return {}; }
 }
@@ -2442,37 +2565,83 @@ function isWaSent(slotKey, targetDay = day()) {
   return Boolean(getWaSentLog()[`${targetDay}_${slotKey}`]);
 }
 
-async function triggerMealReportBots(mealKey, isAuto = false, customLabel = '') {
+async function triggerMealReportBots(mealKey, isAuto = false) {
   if (!state.times?.[mealKey]) return;
-  const sendPresentMode = isThuFriOrSatCairo();
-  const resolvedLabel = customLabel || (sendPresentMode ? `كشف حضور ${mealName(mealKey)}` : `كشف غياب ${mealName(mealKey)}`);
-  const messageText = buildMealReportMessage(mealKey, day(), resolvedLabel);
-  const cleanPhone = getManualWhatsappPhone();
+  const todayStr = day();
+  const phone = getManualWhatsappPhone();
+  const label = mealName(mealKey);
+  const messageText = buildSingleMealPresentMessage(mealKey, todayStr);
+  const excelBase64 = buildMealPresentExcelBase64(mealKey, todayStr);
+  const filename = `atomers_${mealKey}_${todayStr}.xlsx`;
 
-  const { waRes, tgRes } = await dispatchToConfiguredBots(messageText, isAuto);
+  setWaStatus(`جاري إرسال حضور ${label} وملف Excel عبر واتساب...`);
 
-  if (waRes.ok || tgRes.ok) {
-    const targets = [];
-    if (waRes.ok) targets.push(`واتساب (${cleanPhone})`);
-    if (tgRes.ok) targets.push(`تليجرام`);
-    setWaStatus(`تم إرسال (${resolvedLabel}) عبر ${targets.join(' و ')} بنجاح.`, 'good');
-  } else if (!isAuto) {
-    setWaStatus(`تعذر الإرسال (${waRes.error || tgRes.error || 'تحقق من إعدادات البوت'}).`, 'bad');
+  const [waTextRes, waDocRes, tgRes] = await Promise.all([
+    sendMetaWhatsAppDirect(messageText, phone),
+    sendMetaWhatsAppDocument(excelBase64, filename, `📊 حضور ${label} (العدد والأسماء) — ${todayStr}`, phone),
+    (!isAuto || (state.telegram?.autoSendOnEnd !== false)) && getTelegramBotToken() && getTelegramChatId()
+      ? sendTelegramDirect(messageText)
+      : Promise.resolve({ ok: false, skipped: true })
+  ]);
+
+  if (waTextRes.ok && waDocRes.ok) {
+    setWaStatus(`✓ تم إرسال عدد حضور (${label}) وملف Excel عبر واتساب (${phone})${tgRes.ok ? ' وتليجرام' : ''} بنجاح.`, 'good');
+  } else if (waTextRes.ok) {
+    setWaStatus(`✓ تم إرسال عدد حضور (${label})، لكن تعذر إرسال Excel (${waDocRes.error || 'خطأ'}).`, 'bad');
+  } else if (waDocRes.ok) {
+    setWaStatus(`✓ تم إرسال ملف Excel لـ (${label})، لكن تعذر إرسال الرسالة (${waTextRes.error || 'خطأ'}).`, 'bad');
+  } else {
+    setWaStatus(`تعذر الإرسال لـ (${label}) (${waTextRes.error || tgRes.error || 'تحقق من إعدادات البوت'}).`, 'bad');
   }
 }
 
 async function triggerAllMealsCountsBot(isAuto = false) {
-  const messageText = buildAllMealsCountsMessage(day());
-  const cleanPhone = getManualWhatsappPhone();
-  const { waRes, tgRes } = await dispatchToConfiguredBots(messageText, isAuto);
+  const todayStr = day();
+  const phone = getManualWhatsappPhone();
+  const messageText = buildAllMealsCountsMessage(todayStr);
+  const excelBase64 = buildAllMealsExcelBase64(todayStr);
+  const filename = `atomers_all_meals_${todayStr}.xlsx`;
 
-  if (waRes.ok || tgRes.ok) {
-    const targets = [];
-    if (waRes.ok) targets.push(`واتساب (${cleanPhone})`);
-    if (tgRes.ok) targets.push(`تليجرام`);
-    setWaStatus(`تم إرسال الرسالة الإجمالية عبر ${targets.join(' و ')} بنجاح.`, 'good');
-  } else if (!isAuto) {
-    setWaStatus(`تعذر الإرسال (${waRes.error || tgRes.error || 'تحقق من إعدادات البوت'}).`, 'bad');
+  setWaStatus('جاري إرسال أعداد كل الوجبات وملف Excel عبر واتساب...');
+
+  const [waTextRes, waDocRes, tgRes] = await Promise.all([
+    sendMetaWhatsAppDirect(messageText, phone),
+    sendMetaWhatsAppDocument(excelBase64, filename, `📊 كشف جميع الوجبات (العدد والأسماء) — ${todayStr}`, phone),
+    (!isAuto || (state.telegram?.autoSendOnEnd !== false)) && getTelegramBotToken() && getTelegramChatId()
+      ? sendTelegramDirect(messageText)
+      : Promise.resolve({ ok: false, skipped: true })
+  ]);
+
+  if (waTextRes.ok && waDocRes.ok) {
+    setWaStatus(`✓ تم إرسال أعداد كل الوجبات وملف Excel عبر واتساب (${phone})${tgRes.ok ? ' وتليجرام' : ''} بنجاح.`, 'good');
+  } else if (waTextRes.ok) {
+    setWaStatus(`✓ تم إرسال رسالة كل الوجبات، لكن تعذر إرسال Excel (${waDocRes.error || 'خطأ'}).`, 'bad');
+  } else {
+    setWaStatus(`تعذر الإرسال (${waTextRes.error || tgRes.error || 'تحقق من إعدادات البوت'}).`, 'bad');
+  }
+}
+
+async function triggerTravelersWhatsapp() {
+  const todayStr = day();
+  const phone = getManualWhatsappPhone();
+  const messageText = buildTravelersMessage(todayStr);
+  const excelBase64 = buildTravelersExcelBase64(todayStr);
+  const filename = `atomers_travelers_${todayStr}.xlsx`;
+
+  setWaStatus('جاري إرسال كشف المسافرين وملف Excel عبر واتساب...');
+
+  const [waTextRes, waDocRes, tgRes] = await Promise.all([
+    sendMetaWhatsAppDirect(messageText, phone),
+    sendMetaWhatsAppDocument(excelBase64, filename, `✈ كشف المسافرين (العدد والأسماء) — ${todayStr}`, phone),
+    getTelegramBotToken() && getTelegramChatId() ? sendTelegramDirect(messageText) : Promise.resolve({ ok: false, skipped: true })
+  ]);
+
+  if (waTextRes.ok && waDocRes.ok) {
+    setWaStatus(`✓ تم إرسال عدد المسافرين وملف Excel عبر واتساب (${phone})${tgRes.ok ? ' وتليجرام' : ''} بنجاح.`, 'good');
+  } else if (waTextRes.ok) {
+    setWaStatus(`✓ تم إرسال عدد المسافرين، لكن تعذر إرسال Excel (${waDocRes.error || 'خطأ'}).`, 'bad');
+  } else {
+    setWaStatus(`تعذر إرسال كشف المسافرين (${waTextRes.error || tgRes.error || 'تحقق من إعدادات البوت'}).`, 'bad');
   }
 }
 
@@ -2611,6 +2780,10 @@ function switchTab(tab) {
     isEscapeAuditActive = false;
     escapeAuditScannedIds.clear();
   }
+  if (tab !== 'scan' && isTravelConfirmMode) {
+    isTravelConfirmMode = false;
+    travelConfirmScannedIds.clear();
+  }
 
   document.querySelectorAll('.page').forEach(x => x.hidden = x.id !== tab);
   document.querySelectorAll('#navDropdownMenu .nav-dropdown-item').forEach(x => {
@@ -2639,6 +2812,8 @@ $('logoutBtn').onclick = () => {
   isDormListOpen = false;
   isEscapeAuditActive = false;
   escapeAuditScannedIds.clear();
+  isTravelConfirmMode = false;
+  travelConfirmScannedIds.clear();
   showPortalHome();
 };
 
@@ -2767,7 +2942,6 @@ async function toggleSchoolAttendanceSlot(studentId) {
       delete state.manualRunaways[schoolKey];
     }
     if (state.students[sid]) {
-      // في الأربعاء والخميس لا يُزال الطالب من قائمة المسافرين
       if (!isWedOrThu) {
         state.students[sid].dormStatus = 'in_dorm';
         state.students[sid].atHome = false;
@@ -2938,7 +3112,7 @@ function getSchoolReportBuckets() {
 
 function buildSchoolQueueWorkbook() {
   const { present, runaway, home, pending } = getSchoolReportBuckets();
-  const travelers = studentsArray().filter(s => isStudentMarkedTraveler(s));
+  const travelers = getTravelersList();
   const wb = XLSX.utils.book_new();
 
   const summaryRows = [
@@ -3022,7 +3196,6 @@ $('schoolExportExcelBtn').onclick = () => {
   setSchoolActionStatus('✓ تم تصدير ملف Excel لكشف المدرسة بنجاح.', 'good');
 };
 
-/* رسالة الواتس المختصرة (أعداد فقط بدون أسماء) */
 function buildSchoolReportMessage() {
   const { present, runaway, home } = getSchoolReportBuckets();
   const totalCount = studentsArray().length;
@@ -3096,7 +3269,7 @@ function renderComprehensive() {
   }
 
   $('schoolWindowStatus').textContent = `موعد الطابور: (${sSched.start} – ${sSched.end}) • ${queuePassed ? 'انتهى وقت الطابور (تم تصنيف الغياب بين هروب في السكن وفي المنزل)' : 'جاري متابعة الطابور والسفر والعودة في الوجبات'}`;
-  const travelersTotalCount = studentsArray().filter(s => isStudentMarkedTraveler(s)).length;
+  const travelersTotalCount = getTravelersList().length;
   summaryBadges.innerHTML = `
     <span class="mini-badge present">حاضر الطابور: ${allStats.present} / ${inDormCount}</span>
     <span class="mini-badge">العدد الإجمالي (بعد خصم المنزل): ${inDormCount}</span>
@@ -3204,7 +3377,7 @@ function renderComprehensive() {
         let extraTransferBtn = '';
 
         if (qst === 'at_home' || isAway) {
-          nameColorClass = 'student-name-home'; // اللون الأبيض
+          nameColorClass = 'student-name-home';
           statusTag = '<span class="mini-badge home">🏠 في المنزل</span>';
         } else if (qst === 'runaway_dorm') {
           statusTag = '<span class="mini-badge runaway">🚨 هروب في السكن</span>';
@@ -3397,8 +3570,10 @@ $('dormRectCounter').onclick = () => {
 $('dormListSearchInput').oninput = () => renderDormPage();
 
 function renderTravelPage() {
+  const wedBtn = $('confirmTravelWedBtn');
+  if (wedBtn) wedBtn.hidden = !isWednesday();
   const all = studentsArray();
-  const travelers = all.filter(s => isStudentMarkedTraveler(s));
+  const travelers = getTravelersList();
   const countEl = $('travelRectCountNum');
   const outOfEl = $('travelRectOutOf');
   const hintEl = $('travelCounterHint');
@@ -3483,6 +3658,28 @@ $('travelRectCounter').onclick = () => {
   renderTravelPage();
 };
 $('travelSearchInput').oninput = renderTravelSearchResults;
+
+function startTravelConfirmMode() {
+  if (!isWednesday()) return;
+  isTravelConfirmMode = true;
+  travelConfirmScannedIds = new Set();
+  isEscapeAuditActive = false;
+  switchTab('scan');
+  setNotice('✈ وضع تأكيد السفر (الأربعاء) نشط: امسح QR كل طالب مسافر لإضافته فوراً إلى قائمة المسافرين.', 'good');
+  startCamera();
+}
+
+function finishTravelConfirmMode() {
+  if (!isTravelConfirmMode) return;
+  const count = travelConfirmScannedIds.size;
+  isTravelConfirmMode = false;
+  travelConfirmScannedIds.clear();
+  stopCamera();
+  switchTab('travel');
+  showCenterFeedback(true, `تم تأكيد سفر ${count} طالب`);
+}
+
+if ($('confirmTravelWedBtn')) $('confirmTravelWedBtn').onclick = startTravelConfirmMode;
 
 function syncClassDropdownOptions(gradeSelectId, classSelectId) {
   const gSel = $(gradeSelectId);
@@ -3896,8 +4093,9 @@ function renderSettings() {
   $('toggleForceSchoolBtn').onclick = toggleManualSchoolQueue;
 
   if ($('waPhoneInput') && document.activeElement !== $('waPhoneInput')) $('waPhoneInput').value = getManualWhatsappPhone();
-  if ($('waApiTokenInput') && document.activeElement !== $('waApiTokenInput')) $('waApiTokenInput').value = getUltraMsgToken();
-  if ($('waPhoneIdInput') && document.activeElement !== $('waPhoneIdInput')) $('waPhoneIdInput').value = getUltraMsgInstanceId();
+  if ($('waApiTokenInput') && document.activeElement !== $('waApiTokenInput')) $('waApiTokenInput').value = getMetaAccessToken();
+  if ($('waPhoneIdInput') && document.activeElement !== $('waPhoneIdInput')) $('waPhoneIdInput').value = getMetaPhoneNumberId();
+  if ($('waGraphVersionInput') && document.activeElement !== $('waGraphVersionInput')) $('waGraphVersionInput').value = getMetaGraphVersion();
   if ($('waAutoSendToggle') && document.activeElement !== $('waAutoSendToggle')) $('waAutoSendToggle').checked = state.whatsapp?.autoSendOnEnd !== false;
 
   if ($('tgBotTokenInput') && document.activeElement !== $('tgBotTokenInput')) $('tgBotTokenInput').value = getTelegramBotToken();
@@ -3909,9 +4107,10 @@ function renderSettings() {
 
 $('saveBotSettings').onclick = async () => {
   state.whatsapp = {
-    phone: ($('waPhoneInput').value || '').replace(/[^\d]/g, '') || ULTRAMSG_DEFAULTS.to,
-    apiToken: ($('waApiTokenInput').value || '').trim() || ULTRAMSG_DEFAULTS.token,
-    phoneNumberId: ($('waPhoneIdInput').value || '').trim() || ULTRAMSG_DEFAULTS.instanceId,
+    phone: ($('waPhoneInput').value || '').replace(/[^\d]/g, '') || META_WA_DEFAULTS.to,
+    apiToken: ($('waApiTokenInput').value || '').trim(),
+    phoneNumberId: ($('waPhoneIdInput').value || '').trim(),
+    graphVersion: ($('waGraphVersionInput')?.value || '').trim() || META_WA_DEFAULTS.graphVersion,
     autoSendOnEnd: $('waAutoSendToggle').checked
   };
   state.telegram = {
@@ -3933,8 +4132,8 @@ $('testBotNow').onclick = () => triggerMealReportBots('breakfast', false);
 $('sendWaLunchNow').onclick = () => triggerMealReportBots('lunch', false);
 $('sendWaDinnerNow').onclick = () => triggerMealReportBots('dinner', false);
 $('sendCountsAllMealsNow').onclick = () => triggerAllMealsCountsBot(false);
+$('sendTravelersWhatsappNow').onclick = () => triggerTravelersWhatsapp();
 
-/* زر واحد يرسل الرسالة النصية المختصرة + ملف Excel الكامل عبر الواتساب */
 $('sendSchoolWhatsappNow').onclick = async () => {
   setWaStatus('جاري إرسال ملخص المدرسة وملف Excel عبر واتساب...');
   const phone = getManualWhatsappPhone();
@@ -3943,8 +4142,8 @@ $('sendSchoolWhatsappNow').onclick = async () => {
   const filename = `atomers_school_queue_${day()}.xlsx`;
 
   const [waTextRes, waDocRes] = await Promise.all([
-    sendUltraMsgDirect(textMsg, phone),
-    sendUltraMsgDocument(excelBase64, filename, `📊 التفاصيل الكاملة لتقرير المدرسة — ${day()}`, phone)
+    sendMetaWhatsAppDirect(textMsg, phone),
+    sendMetaWhatsAppDocument(excelBase64, filename, `📊 التفاصيل الكاملة لتقرير المدرسة — ${day()}`, phone)
   ]);
 
   if (waTextRes.ok && waDocRes.ok) {
@@ -3954,7 +4153,7 @@ $('sendSchoolWhatsappNow').onclick = async () => {
   } else if (waDocRes.ok) {
     setWaStatus(`✓ تم إرسال ملف Excel، لكن تعذر إرسال الرسالة النصية (${waTextRes.error || 'خطأ'}).`, 'bad');
   } else {
-    setWaStatus(`تعذر الإرسال عبر واتساب (${waTextRes.error || waDocRes.error || 'تحقق من إعدادات UltraMsg'}).`, 'bad');
+    setWaStatus(`تعذر الإرسال عبر واتساب (${waTextRes.error || waDocRes.error || 'تحقق من إعدادات Meta Cloud API'}).`, 'bad');
   }
 };
 
@@ -4046,9 +4245,34 @@ function renderMealSelect() {
     return;
   }
 
+  if (isTravelConfirmMode) {
+    if (heading) heading.textContent = '✈ تأكيد السفر — مسح QR المسافرين (الأربعاء)';
+    if (escapeControls) escapeControls.hidden = false;
+    if (finishEscapeBtn) {
+      finishEscapeBtn.disabled = false;
+      finishEscapeBtn.textContent = '✓ انتهاء تأكيد السفر';
+      finishEscapeBtn.onclick = finishTravelConfirmMode;
+    }
+    $('escapeScannedBadge').textContent = `تم تأكيد سفر: ${travelConfirmScannedIds.size}`;
+    sel.innerHTML = `<option value="travel_confirm">✈ وضع تأكيد السفر (الأربعاء) — امسح كل مسافر لزيادة العدد</option>`;
+    sel.value = 'travel_confirm';
+    sel.disabled = true;
+    $('scanStatusHint').textContent = 'امسح QR أي طالب مسافر ليُضاف فوراً إلى قائمة وعداد المسافرين في صفحة السفر.';
+    $('startCamera').disabled = false;
+    $('manualSearch').disabled = false;
+    if (!stream) {
+      $('cameraMsg').textContent = 'اضغط تشغيل الكاميرا لبدء مسح المسافرين';
+    }
+    return;
+  }
+
   if (heading) heading.textContent = 'مسح QR — تسجيل الحضور';
   if (escapeControls) escapeControls.hidden = true;
-  if (finishEscapeBtn) finishEscapeBtn.disabled = true;
+  if (finishEscapeBtn) {
+    finishEscapeBtn.disabled = true;
+    finishEscapeBtn.textContent = '✓ انتهاء الرصد';
+    finishEscapeBtn.onclick = finishEscapeAuditMode;
+  }
 
   if (openSlot) {
     const label = mealName(openSlot);
@@ -4106,6 +4330,28 @@ async function record(id, expectedSlot) {
     return;
   }
 
+  if (openSlot === 'travel_confirm') {
+    s.dormStatus = 'away_home';
+    s.atHome = false;
+    s.travelScheduledFromThursday = true;
+    travelConfirmScannedIds.add(cleanId);
+    $('escapeScannedBadge').textContent = `تم تأكيد سفر: ${travelConfirmScannedIds.size}`;
+    lastRenderedSignature = JSON.stringify(state);
+
+    const gLabel = getGradeLabel(s.grade || '1');
+    const cLabel = getSubDivisionLabel(s.grade || '1', s.classNum || '1');
+    setNotice(`✈ تم تأكيد سفر الطالب: ${s.name} (${gLabel} — ${cLabel}) — إجمالي المسافرين الآن: ${getTravelersList().length}`, 'good');
+    showCenterFeedback(true, `مسافر: ${s.name}`);
+    render();
+
+    if (isCloudConfigured()) {
+      cloudPut(`atomers_data/students/${encodeURIComponent(cleanId)}`, s).catch(() => {
+        setNotice('تم تسجيل السفر محلياً، تعذر الرفع الفوري للسحابة.', 'bad');
+      });
+    }
+    return;
+  }
+
   if (openSlot === 'school_queue') {
     const dow = new Date().getDay();
     let chosenTraveler = false;
@@ -4120,11 +4366,15 @@ async function record(id, expectedSlot) {
       if (!chosenTraveler) s.returnedAt = stamp();
       shouldUpdateStudent = true;
     } else if (dow === 3 || dow === 4) {
-      // الأربعاء والخميس: يتم تحضيره بشكل عادي ولا يُزال من قائمة المسافرين
       chosenTraveler = isStudentMarkedTraveler(s);
       shouldUpdateStudent = false;
+    } else if (dow === 0 || dow === 1) {
+      s.dormStatus = 'in_dorm';
+      s.atHome = false;
+      s.travelScheduledFromThursday = false;
+      s.returnedAt = stamp();
+      shouldUpdateStudent = true;
     } else {
-      // الأحد والاثنين (أو غيرهما): إزالته من "في المنزل" ومن المسافرين وإعادته إلى "السكن"
       s.dormStatus = 'in_dorm';
       s.atHome = false;
       s.travelScheduledFromThursday = false;
@@ -4460,6 +4710,113 @@ $('video').hidden = true;
     renderer.render(scene, camera);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+
+<!-- ============ FREE FAB EXCEL (WEBVIEW SAFE) ============ -->
+<script>
+(function initFreeExcelFab() {
+  const wrap = document.getElementById('fabExcelWrap');
+  const toggle = document.getElementById('fabExcelToggle');
+  const menu = document.getElementById('fabExcelMenu');
+  if (!wrap || !toggle || !menu) return;
+
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menu.hidden = !menu.hidden;
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) menu.hidden = true;
+  });
+
+  function wbToBase64(wb) {
+    return XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
+  }
+
+  function downloadOrShareWorkbook(wb, filename) {
+    const base64 = wbToBase64(wb);
+    const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveBase64File === 'function') {
+      window.AndroidBridge.saveBase64File(base64, filename, mime);
+      return;
+    }
+    if (window.BlobDownloader && typeof window.BlobDownloader.download === 'function') {
+      window.BlobDownloader.download(base64, mime, filename);
+      return;
+    }
+
+    const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+    const file = new File([bytes], filename, { type: mime });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: filename }).catch(() => {
+        XLSX.writeFile(wb, filename);
+      });
+      return;
+    }
+
+    XLSX.writeFile(wb, filename);
+  }
+
+  menu.querySelectorAll('[data-fab-export]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const type = btn.dataset.fabExport;
+      const d = typeof day === 'function' ? day() : new Date().toISOString().slice(0, 10);
+      menu.hidden = true;
+
+      if (type === 'school' && typeof buildSchoolQueueWorkbook === 'function') {
+        downloadOrShareWorkbook(buildSchoolQueueWorkbook(), `atomers_school_${d}.xlsx`);
+      } else if (type === 'all_meals' && typeof studentsArray === 'function') {
+        const wb = XLSX.utils.book_new();
+        const rows = typeof attendanceArray === 'function' ? attendanceArray().filter(x => x.day === d) : [];
+        const list = studentsArray();
+        const summary = [
+          ['الوجبة', 'عدد الحاضرين', 'الإجمالي'],
+          ...['breakfast', 'lunch', 'dinner'].map(k => [
+            typeof mealName === 'function' ? mealName(k) : k,
+            new Set(rows.filter(r => r.meal === k).map(r => String(r.studentId))).size,
+            list.length
+          ])
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summary), 'الملخص');
+        downloadOrShareWorkbook(wb, `atomers_meals_${d}.xlsx`);
+      } else if (type === 'travelers' && typeof getTravelersList === 'function') {
+        const travelers = getTravelersList();
+        const wb = XLSX.utils.book_new();
+        const sheet = [
+          ['م', 'الكود', 'الاسم', 'الفرقة', 'القسم'],
+          ...travelers.map((s, i) => [i + 1, s.id, s.name, s.grade || '1', s.classNum || '1'])
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheet), 'المسافرين');
+        downloadOrShareWorkbook(wb, `atomers_travelers_${d}.xlsx`);
+      } else if (type === 'students' && typeof studentsArray === 'function') {
+        const wb = XLSX.utils.book_new();
+        const sheet = [
+          ['student_id', 'name', 'grade', 'classNum'],
+          ...studentsArray().map(s => [s.id, s.name, s.grade || '1', s.classNum || '1'])
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheet), 'Students');
+        downloadOrShareWorkbook(wb, `atomers_students_${d}.xlsx`);
+      }
+    });
+  });
+
+  const shareBtn = menu.querySelector('[data-fab-share-text]');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      menu.hidden = true;
+      const text = typeof buildAllMealsCountsMessage === 'function'
+        ? buildAllMealsCountsMessage()
+        : `ATOMERS Export - ${new Date().toISOString().slice(0, 10)}`;
+      if (navigator.share) {
+        await navigator.share({ text }).catch(() => {});
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text).catch(() => {});
+        alert('تم نسخ الملخص');
+      }
+    });
+  }
 })();
 </script>
 </body>
