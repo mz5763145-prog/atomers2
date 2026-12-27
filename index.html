@@ -997,55 +997,6 @@ video { width: 100%; max-height: 340px; object-fit: cover; }
 .bar-bg { background: rgba(255,255,255,.1); border-radius: 8px; height: 14px; overflow: hidden; margin-top: 5px; }
 .bar-fill { background: linear-gradient(90deg, var(--blue), var(--gold)); height: 100%; transition: width .3s; }
 
-/* ===== زر عائم مجاني لتصدير Excel (يعمل في WebView بدون أي API مدفوع) ===== */
-.fab-excel-wrap {
-  position: fixed;
-  left: 18px;
-  bottom: 18px;
-  z-index: 9500;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-.fab-excel-btn {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  padding: 0;
-  border: 1.5px solid var(--gold);
-  background: linear-gradient(135deg, #16a34a, #1e5bff);
-  color: #fff;
-  font-size: 24px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .45), 0 0 18px rgba(37, 211, 102, .35);
-}
-.fab-excel-menu {
-  width: 245px;
-  background: rgba(7, 17, 46, .97);
-  border: 1.5px solid var(--gold);
-  border-radius: 16px;
-  padding: 10px;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .68);
-  backdrop-filter: blur(14px);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.fab-excel-menu[hidden] { display: none; }
-.fab-excel-menu button {
-  width: 100%;
-  justify-content: flex-start;
-  padding: 9px 12px;
-  font-size: 13px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, .07);
-  border-color: rgba(185, 198, 221, .22);
-}
-.fab-excel-menu button:hover {
-  background: rgba(30, 91, 255, .3);
-  border-color: var(--gold);
-}
-
 footer { max-width: 1020px; margin: 22px auto 10px; text-align: left; color: var(--silver); font-size: 15px; }
 center { font-size: 14px; color: white; }
 
@@ -1517,23 +1468,21 @@ center { font-size: 14px; color: white; }
       <p>يمكنك تعديل أوقات الوجبات وكذلك وقت تسجيل حضور الطابور المدرسي (الافتراضي من 07:30 إلى 08:30).</p>
       <div class="meals" id="mealSettings"></div>
 
-      <h2>إعدادات البوت التلقائي (واتساب Meta Cloud API + تليجرام Bot)</h2>
+      <h2>إعدادات البوت التلقائي (واتساب UltraMsg + تليجرام Bot)</h2>
       <p class="muted">يرسل البوت الرسالة الإجمالية تلقائيًا بعد انتهاء وقت وجبة <b>العشاء</b> فقط: أزرار الفطار والغداء والعشاء وجميع الواجبات ترسل عدد الحاضرين فقط في الرسالة + ملف Excel بالعدد والأسماء عبر واتساب في نفس الضغطة.</p>
 
       <div class="bot-grid">
         <div class="bot-box">
-          <h3>💬 بوت واتساب (Meta Cloud API تلقائي)</h3>
+          <h3>💬 بوت واتساب (UltraMsg تلقائي)</h3>
           <label>رقم الواتساب المستلم (بالكود الدولي)</label>
           <input id="waPhoneInput" placeholder="201041270325" inputmode="tel" dir="ltr">
-          <label>Phone Number ID من Meta</label>
-          <input id="waPhoneIdInput" placeholder="أدخل Phone Number ID" dir="ltr">
-          <label>إصدار Graph API</label>
-          <input id="waGraphVersionInput" placeholder="v21.0" dir="ltr">
-          <label>Access Token من Meta (Graph API)</label>
-          <input id="waApiTokenInput" placeholder="EAA..." dir="ltr">
+          <label>Instance ID من UltraMsg</label>
+          <input id="waPhoneIdInput" placeholder="instance198485" dir="ltr">
+          <label>Token من UltraMsg</label>
+          <input id="waApiTokenInput" placeholder="31bx0dgylxzax07j" dir="ltr">
           <label class="check-row">
             <input type="checkbox" id="waAutoSendToggle">
-            <span>تفعيل الإرسال التلقائي لواتساب عبر Meta Cloud API</span>
+            <span>تفعيل الإرسال التلقائي لواتساب عبر UltraMsg</span>
           </label>
         </div>
 
@@ -1603,17 +1552,6 @@ Magdy Ayman<br/>
 Tarek Ibraheem<br/>
 , for All Atomers ⚛</footer>
 
-<div class="fab-excel-wrap" id="fabExcelWrap">
-  <div class="fab-excel-menu" id="fabExcelMenu" hidden>
-    <button type="button" data-fab-export="school">🏫 Excel المدرسة (الطابور/السكن)</button>
-    <button type="button" data-fab-export="all_meals">🍽️ Excel كل الوجبات</button>
-    <button type="button" data-fab-export="travelers">✈ Excel المسافرين</button>
-    <button type="button" data-fab-export="students">👥 Excel الطلاب</button>
-    <button type="button" data-fab-share-text">📋 مشاركة/نسخ ملخص مجاني</button>
-  </div>
-  <button type="button" class="fab-excel-btn" id="fabExcelToggle" title="تصدير Excel مجاني" aria-label="تصدير Excel">📊</button>
-</div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -1627,10 +1565,9 @@ const DESIGNER_PIN_CACHE_KEY = 'atomers_cached_designer_pin_v3';
 const SCHOOL_PIN_CACHE_KEY = 'atomers_cached_school_pin_v2';
 const WA_SENT_LOG_KEY = 'atomers_wa_sent_log_v1';
 
-const META_WA_DEFAULTS = {
-  graphVersion: 'v21.0',
-  phoneNumberId: '',
-  accessToken: '',
+const ULTRAMSG_DEFAULTS = {
+  instanceId: 'instance198485',
+  token: '31bx0dgylxzax07j',
   to: '201041270325',
   timeZone: 'Africa/Cairo'
 };
@@ -1685,10 +1622,9 @@ const defaults = {
   forcedOpenSchool: false,
   schoolTime: { name: 'الطابور المدرسي', start: '07:30', end: '08:30' },
   whatsapp: {
-    phone: META_WA_DEFAULTS.to,
-    apiToken: META_WA_DEFAULTS.accessToken,
-    phoneNumberId: META_WA_DEFAULTS.phoneNumberId,
-    graphVersion: META_WA_DEFAULTS.graphVersion,
+    phone: ULTRAMSG_DEFAULTS.to,
+    apiToken: ULTRAMSG_DEFAULTS.token,
+    phoneNumberId: ULTRAMSG_DEFAULTS.instanceId,
     autoSendOnEnd: true
   },
   telegram: {
@@ -1953,10 +1889,9 @@ function normalizeState(raw) {
   }
 
   const cleanWa = {
-    phone: raw?.whatsapp?.phone ? String(raw.whatsapp.phone).replace(/[^\d]/g, '') : META_WA_DEFAULTS.to,
-    apiToken: raw?.whatsapp?.apiToken ? String(raw.whatsapp.apiToken).trim() : '',
-    phoneNumberId: raw?.whatsapp?.phoneNumberId ? String(raw.whatsapp.phoneNumberId).trim() : '',
-    graphVersion: raw?.whatsapp?.graphVersion ? String(raw.whatsapp.graphVersion).trim() : META_WA_DEFAULTS.graphVersion,
+    phone: raw?.whatsapp?.phone ? String(raw.whatsapp.phone).replace(/[^\d]/g, '') : ULTRAMSG_DEFAULTS.to,
+    apiToken: raw?.whatsapp?.apiToken ? String(raw.whatsapp.apiToken).trim() : ULTRAMSG_DEFAULTS.token,
+    phoneNumberId: raw?.whatsapp?.phoneNumberId ? String(raw.whatsapp.phoneNumberId).trim() : ULTRAMSG_DEFAULTS.instanceId,
     autoSendOnEnd: raw?.whatsapp?.autoSendOnEnd !== undefined ? Boolean(raw.whatsapp.autoSendOnEnd) : true
   };
 
@@ -2160,8 +2095,12 @@ function day() { return formatDateStr(new Date()); }
 function stamp() { return new Date().toISOString(); }
 function timeNow() { return new Date().toTimeString().slice(0, 5); }
 
+function getCairoDayOfWeek() {
+  const cairoNow = new Date(new Date().toLocaleString('en-US', { timeZone: ULTRAMSG_DEFAULTS.timeZone }));
+  return cairoNow.getDay();
+}
 function getCairoTimeHHMM() {
-  const cairoNow = new Date(new Date().toLocaleString('en-US', { timeZone: META_WA_DEFAULTS.timeZone }));
+  const cairoNow = new Date(new Date().toLocaleString('en-US', { timeZone: ULTRAMSG_DEFAULTS.timeZone }));
   return `${String(cairoNow.getHours()).padStart(2, '0')}:${String(cairoNow.getMinutes()).padStart(2, '0')}`;
 }
 function isFriOrSat() {
@@ -2425,16 +2364,13 @@ function buildTravelersExcelBase64(targetDay = day()) {
 }
 
 function getManualWhatsappPhone() {
-  return String(state.whatsapp?.phone || '').replace(/[^\d]/g, '') || META_WA_DEFAULTS.to;
+  return String(state.whatsapp?.phone || '').replace(/[^\d]/g, '') || ULTRAMSG_DEFAULTS.to;
 }
-function getMetaPhoneNumberId() {
-  return String(state.whatsapp?.phoneNumberId || '').trim();
+function getUltraMsgInstanceId() {
+  return String(state.whatsapp?.phoneNumberId || '').trim() || ULTRAMSG_DEFAULTS.instanceId;
 }
-function getMetaAccessToken() {
-  return String(state.whatsapp?.apiToken || '').trim();
-}
-function getMetaGraphVersion() {
-  return String(state.whatsapp?.graphVersion || META_WA_DEFAULTS.graphVersion).trim();
+function getUltraMsgToken() {
+  return String(state.whatsapp?.apiToken || '').trim() || ULTRAMSG_DEFAULTS.token;
 }
 function getTelegramBotToken() {
   return String(state.telegram?.botToken || '').trim();
@@ -2443,90 +2379,43 @@ function getTelegramChatId() {
   return String(state.telegram?.chatId || '').trim();
 }
 
-async function sendMetaWhatsAppDirect(messageText, targetPhone = getManualWhatsappPhone()) {
-  const phoneNumberId = getMetaPhoneNumberId();
-  const token = getMetaAccessToken();
-  const version = getMetaGraphVersion();
+async function sendUltraMsgDirect(messageText, targetPhone = getManualWhatsappPhone()) {
+  const instanceId = getUltraMsgInstanceId();
+  const token = getUltraMsgToken();
   const to = String(targetPhone || '').replace(/[^\d]/g, '');
-  if (!phoneNumberId || !token || !to || !messageText) {
-    return { ok: false, error: 'بيانات Meta WhatsApp (Phone Number ID أو Access Token) ناقصة' };
-  }
+  if (!instanceId || !token || !to || !messageText) return { ok: false, error: 'بيانات UltraMsg ناقصة' };
 
   try {
-    const res = await fetch(`https://graph.facebook.com/${encodeURIComponent(version)}/${encodeURIComponent(phoneNumberId)}/messages`, {
+    const res = await fetch(`https://api.ultramsg.com/${encodeURIComponent(instanceId)}/messages/chat`, {
       method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        messaging_product: 'whatsapp',
-        recipient_type: 'individual',
-        to,
-        type: 'text',
-        text: { preview_url: false, body: messageText }
-      })
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ token, to, body: messageText })
     });
-    const text = await res.text();
-    return { ok: res.ok, status: res.status, body: text };
+    return { ok: res.ok, status: res.status, body: await res.text() };
   } catch (err) {
     return { ok: false, error: err.message };
   }
 }
 
-async function uploadMetaMediaFromBase64(base64Data, filename, mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
-  const phoneNumberId = getMetaPhoneNumberId();
-  const token = getMetaAccessToken();
-  const version = getMetaGraphVersion();
-  const rawBase64 = String(base64Data || '').includes(',') ? base64Data.split(',')[1] : String(base64Data || '');
-  const binary = atob(rawBase64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  const blob = new Blob([bytes], { type: mimeType });
-
-  const form = new FormData();
-  form.append('messaging_product', 'whatsapp');
-  form.append('file', blob, filename);
-
-  const res = await fetch(`https://graph.facebook.com/${encodeURIComponent(version)}/${encodeURIComponent(phoneNumberId)}/media`, {
-    method: 'POST',
-    headers: { 'Authorization': `Bearer ${token}` },
-    body: form
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || !json.id) {
-    throw new Error(json.error?.message || `Media upload HTTP ${res.status}`);
-  }
-  return json.id;
-}
-
-async function sendMetaWhatsAppDocument(base64Data, filename, captionText = '', targetPhone = getManualWhatsappPhone()) {
-  const phoneNumberId = getMetaPhoneNumberId();
-  const token = getMetaAccessToken();
-  const version = getMetaGraphVersion();
+async function sendUltraMsgDocument(base64Data, filename, captionText = '', targetPhone = getManualWhatsappPhone()) {
+  const instanceId = getUltraMsgInstanceId();
+  const token = getUltraMsgToken();
   const to = String(targetPhone || '').replace(/[^\d]/g, '');
-  if (!phoneNumberId || !token || !to || !base64Data) {
-    return { ok: false, error: 'بيانات Meta WhatsApp أو الملف ناقصة' };
-  }
+  if (!instanceId || !token || !to || !base64Data) return { ok: false, error: 'بيانات UltraMsg أو الملف ناقصة' };
 
   try {
-    const mediaId = await uploadMetaMediaFromBase64(base64Data, filename);
-    const res = await fetch(`https://graph.facebook.com/${encodeURIComponent(version)}/${encodeURIComponent(phoneNumberId)}/messages`, {
+    const res = await fetch(`https://api.ultramsg.com/${encodeURIComponent(instanceId)}/messages/document`, {
       method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        messaging_product: 'whatsapp',
-        recipient_type: 'individual',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        token,
         to,
-        type: 'document',
-        document: { id: mediaId, filename, caption: captionText }
+        filename,
+        document: base64Data,
+        caption: captionText
       })
     });
-    const text = await res.text();
-    return { ok: res.ok, status: res.status, body: text };
+    return { ok: res.ok, status: res.status, body: await res.text() };
   } catch (err) {
     return { ok: false, error: err.message };
   }
@@ -2553,6 +2442,18 @@ async function sendTelegramDirect(messageText) {
   }
 }
 
+async function dispatchToConfiguredBots(messageText, isAuto = false) {
+  const shouldWa = !isAuto || (state.whatsapp?.autoSendOnEnd !== false);
+  const shouldTg = (!isAuto || (state.telegram?.autoSendOnEnd !== false)) && Boolean(getTelegramBotToken() && getTelegramChatId());
+
+  const [waRes, tgRes] = await Promise.all([
+    shouldWa ? sendUltraMsgDirect(messageText, getManualWhatsappPhone()) : Promise.resolve({ ok: false, skipped: true }),
+    shouldTg ? sendTelegramDirect(messageText) : Promise.resolve({ ok: false, skipped: true })
+  ]);
+
+  return { waRes, tgRes };
+}
+
 function getWaSentLog() {
   try { return JSON.parse(localStorage.getItem(WA_SENT_LOG_KEY) || '{}'); } catch { return {}; }
 }
@@ -2577,8 +2478,8 @@ async function triggerMealReportBots(mealKey, isAuto = false) {
   setWaStatus(`جاري إرسال حضور ${label} وملف Excel عبر واتساب...`);
 
   const [waTextRes, waDocRes, tgRes] = await Promise.all([
-    sendMetaWhatsAppDirect(messageText, phone),
-    sendMetaWhatsAppDocument(excelBase64, filename, `📊 حضور ${label} (العدد والأسماء) — ${todayStr}`, phone),
+    sendUltraMsgDirect(messageText, phone),
+    sendUltraMsgDocument(excelBase64, filename, `📊 حضور ${label} (العدد والأسماء) — ${todayStr}`, phone),
     (!isAuto || (state.telegram?.autoSendOnEnd !== false)) && getTelegramBotToken() && getTelegramChatId()
       ? sendTelegramDirect(messageText)
       : Promise.resolve({ ok: false, skipped: true })
@@ -2605,8 +2506,8 @@ async function triggerAllMealsCountsBot(isAuto = false) {
   setWaStatus('جاري إرسال أعداد كل الوجبات وملف Excel عبر واتساب...');
 
   const [waTextRes, waDocRes, tgRes] = await Promise.all([
-    sendMetaWhatsAppDirect(messageText, phone),
-    sendMetaWhatsAppDocument(excelBase64, filename, `📊 كشف جميع الوجبات (العدد والأسماء) — ${todayStr}`, phone),
+    sendUltraMsgDirect(messageText, phone),
+    sendUltraMsgDocument(excelBase64, filename, `📊 كشف جميع الوجبات (العدد والأسماء) — ${todayStr}`, phone),
     (!isAuto || (state.telegram?.autoSendOnEnd !== false)) && getTelegramBotToken() && getTelegramChatId()
       ? sendTelegramDirect(messageText)
       : Promise.resolve({ ok: false, skipped: true })
@@ -2631,8 +2532,8 @@ async function triggerTravelersWhatsapp() {
   setWaStatus('جاري إرسال كشف المسافرين وملف Excel عبر واتساب...');
 
   const [waTextRes, waDocRes, tgRes] = await Promise.all([
-    sendMetaWhatsAppDirect(messageText, phone),
-    sendMetaWhatsAppDocument(excelBase64, filename, `✈ كشف المسافرين (العدد والأسماء) — ${todayStr}`, phone),
+    sendUltraMsgDirect(messageText, phone),
+    sendUltraMsgDocument(excelBase64, filename, `✈ كشف المسافرين (العدد والأسماء) — ${todayStr}`, phone),
     getTelegramBotToken() && getTelegramChatId() ? sendTelegramDirect(messageText) : Promise.resolve({ ok: false, skipped: true })
   ]);
 
@@ -4093,9 +3994,8 @@ function renderSettings() {
   $('toggleForceSchoolBtn').onclick = toggleManualSchoolQueue;
 
   if ($('waPhoneInput') && document.activeElement !== $('waPhoneInput')) $('waPhoneInput').value = getManualWhatsappPhone();
-  if ($('waApiTokenInput') && document.activeElement !== $('waApiTokenInput')) $('waApiTokenInput').value = getMetaAccessToken();
-  if ($('waPhoneIdInput') && document.activeElement !== $('waPhoneIdInput')) $('waPhoneIdInput').value = getMetaPhoneNumberId();
-  if ($('waGraphVersionInput') && document.activeElement !== $('waGraphVersionInput')) $('waGraphVersionInput').value = getMetaGraphVersion();
+  if ($('waApiTokenInput') && document.activeElement !== $('waApiTokenInput')) $('waApiTokenInput').value = getUltraMsgToken();
+  if ($('waPhoneIdInput') && document.activeElement !== $('waPhoneIdInput')) $('waPhoneIdInput').value = getUltraMsgInstanceId();
   if ($('waAutoSendToggle') && document.activeElement !== $('waAutoSendToggle')) $('waAutoSendToggle').checked = state.whatsapp?.autoSendOnEnd !== false;
 
   if ($('tgBotTokenInput') && document.activeElement !== $('tgBotTokenInput')) $('tgBotTokenInput').value = getTelegramBotToken();
@@ -4107,10 +4007,9 @@ function renderSettings() {
 
 $('saveBotSettings').onclick = async () => {
   state.whatsapp = {
-    phone: ($('waPhoneInput').value || '').replace(/[^\d]/g, '') || META_WA_DEFAULTS.to,
-    apiToken: ($('waApiTokenInput').value || '').trim(),
-    phoneNumberId: ($('waPhoneIdInput').value || '').trim(),
-    graphVersion: ($('waGraphVersionInput')?.value || '').trim() || META_WA_DEFAULTS.graphVersion,
+    phone: ($('waPhoneInput').value || '').replace(/[^\d]/g, '') || ULTRAMSG_DEFAULTS.to,
+    apiToken: ($('waApiTokenInput').value || '').trim() || ULTRAMSG_DEFAULTS.token,
+    phoneNumberId: ($('waPhoneIdInput').value || '').trim() || ULTRAMSG_DEFAULTS.instanceId,
     autoSendOnEnd: $('waAutoSendToggle').checked
   };
   state.telegram = {
@@ -4142,8 +4041,8 @@ $('sendSchoolWhatsappNow').onclick = async () => {
   const filename = `atomers_school_queue_${day()}.xlsx`;
 
   const [waTextRes, waDocRes] = await Promise.all([
-    sendMetaWhatsAppDirect(textMsg, phone),
-    sendMetaWhatsAppDocument(excelBase64, filename, `📊 التفاصيل الكاملة لتقرير المدرسة — ${day()}`, phone)
+    sendUltraMsgDirect(textMsg, phone),
+    sendUltraMsgDocument(excelBase64, filename, `📊 التفاصيل الكاملة لتقرير المدرسة — ${day()}`, phone)
   ]);
 
   if (waTextRes.ok && waDocRes.ok) {
@@ -4153,7 +4052,7 @@ $('sendSchoolWhatsappNow').onclick = async () => {
   } else if (waDocRes.ok) {
     setWaStatus(`✓ تم إرسال ملف Excel، لكن تعذر إرسال الرسالة النصية (${waTextRes.error || 'خطأ'}).`, 'bad');
   } else {
-    setWaStatus(`تعذر الإرسال عبر واتساب (${waTextRes.error || waDocRes.error || 'تحقق من إعدادات Meta Cloud API'}).`, 'bad');
+    setWaStatus(`تعذر الإرسال عبر واتساب (${waTextRes.error || waDocRes.error || 'تحقق من إعدادات UltraMsg'}).`, 'bad');
   }
 };
 
@@ -4710,113 +4609,6 @@ $('video').hidden = true;
     renderer.render(scene, camera);
   }
   requestAnimationFrame(frame);
-})();
-</script>
-
-<!-- ============ FREE FAB EXCEL (WEBVIEW SAFE) ============ -->
-<script>
-(function initFreeExcelFab() {
-  const wrap = document.getElementById('fabExcelWrap');
-  const toggle = document.getElementById('fabExcelToggle');
-  const menu = document.getElementById('fabExcelMenu');
-  if (!wrap || !toggle || !menu) return;
-
-  toggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    menu.hidden = !menu.hidden;
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!wrap.contains(e.target)) menu.hidden = true;
-  });
-
-  function wbToBase64(wb) {
-    return XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
-  }
-
-  function downloadOrShareWorkbook(wb, filename) {
-    const base64 = wbToBase64(wb);
-    const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-
-    if (window.AndroidBridge && typeof window.AndroidBridge.saveBase64File === 'function') {
-      window.AndroidBridge.saveBase64File(base64, filename, mime);
-      return;
-    }
-    if (window.BlobDownloader && typeof window.BlobDownloader.download === 'function') {
-      window.BlobDownloader.download(base64, mime, filename);
-      return;
-    }
-
-    const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
-    const file = new File([bytes], filename, { type: mime });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: filename }).catch(() => {
-        XLSX.writeFile(wb, filename);
-      });
-      return;
-    }
-
-    XLSX.writeFile(wb, filename);
-  }
-
-  menu.querySelectorAll('[data-fab-export]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const type = btn.dataset.fabExport;
-      const d = typeof day === 'function' ? day() : new Date().toISOString().slice(0, 10);
-      menu.hidden = true;
-
-      if (type === 'school' && typeof buildSchoolQueueWorkbook === 'function') {
-        downloadOrShareWorkbook(buildSchoolQueueWorkbook(), `atomers_school_${d}.xlsx`);
-      } else if (type === 'all_meals' && typeof studentsArray === 'function') {
-        const wb = XLSX.utils.book_new();
-        const rows = typeof attendanceArray === 'function' ? attendanceArray().filter(x => x.day === d) : [];
-        const list = studentsArray();
-        const summary = [
-          ['الوجبة', 'عدد الحاضرين', 'الإجمالي'],
-          ...['breakfast', 'lunch', 'dinner'].map(k => [
-            typeof mealName === 'function' ? mealName(k) : k,
-            new Set(rows.filter(r => r.meal === k).map(r => String(r.studentId))).size,
-            list.length
-          ])
-        ];
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summary), 'الملخص');
-        downloadOrShareWorkbook(wb, `atomers_meals_${d}.xlsx`);
-      } else if (type === 'travelers' && typeof getTravelersList === 'function') {
-        const travelers = getTravelersList();
-        const wb = XLSX.utils.book_new();
-        const sheet = [
-          ['م', 'الكود', 'الاسم', 'الفرقة', 'القسم'],
-          ...travelers.map((s, i) => [i + 1, s.id, s.name, s.grade || '1', s.classNum || '1'])
-        ];
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheet), 'المسافرين');
-        downloadOrShareWorkbook(wb, `atomers_travelers_${d}.xlsx`);
-      } else if (type === 'students' && typeof studentsArray === 'function') {
-        const wb = XLSX.utils.book_new();
-        const sheet = [
-          ['student_id', 'name', 'grade', 'classNum'],
-          ...studentsArray().map(s => [s.id, s.name, s.grade || '1', s.classNum || '1'])
-        ];
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheet), 'Students');
-        downloadOrShareWorkbook(wb, `atomers_students_${d}.xlsx`);
-      }
-    });
-  });
-
-  const shareBtn = menu.querySelector('[data-fab-share-text]');
-  if (shareBtn) {
-    shareBtn.addEventListener('click', async () => {
-      menu.hidden = true;
-      const text = typeof buildAllMealsCountsMessage === 'function'
-        ? buildAllMealsCountsMessage()
-        : `ATOMERS Export - ${new Date().toISOString().slice(0, 10)}`;
-      if (navigator.share) {
-        await navigator.share({ text }).catch(() => {});
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(text).catch(() => {});
-        alert('تم نسخ الملخص');
-      }
-    });
-  }
 })();
 </script>
 </body>
